@@ -500,6 +500,7 @@
     <p class="lede">One LFM2.5-1.2B-Instruct route, served by llama.cpp with the shipped chat
     template. The left terminal talks to it directly; the right terminal talks to it through
     <code>droplet bridge</code>. These are real recorded transcripts.</p>
+    <p class="lede">Update, 28 November 2026: These recordings used older downloads. On 5 August 2026 Liquid merged its own fix for all three models. Copies downloaded before then still have the old template.</p>
 
     <p class="expect">What to expect: the bridged side still ends in <strong>suite FAILED</strong>.
     Order is restored, and the strict check still catches the extra call the model makes on its
@@ -722,23 +723,23 @@ verdict: <span class="t-ok">healthy — no intervention needed</span> (1 advisor
     <p class="secnum">04</p>
     <h2 id="root-h">Fixed at the root</h2>
     <p class="lede">The permanent fix is a few corrected lines in the chat templates
-    themselves. All three fixes exist, are proven live, and are being submitted upstream.</p>
+    themselves. We submitted our three fixes on 3 August 2026. Liquid merged its own fix on 5 August. All three of our requests are now closed.</p>
 
     <ul class="fixes">
       <li>
         <span class="fix-name">LFM2.5-1.2B-Instruct template</span>
         <span class="fix-what">renders past assistant tool calls, so the model keeps its memory of its own actions; the model's own extra call can still fail the strict check</span>
-        <span class="fix-status">Fix prepared and reproduced</span>
+        <span class="fix-status">Replaced by Liquid's fix</span>
       </li>
       <li>
         <span class="fix-name">LFM2-24B-A2B template</span>
         <span class="fix-what">the same history repair, and six-step chains complete ordered 3/3 · exact 3/3 direct, with no bridge</span>
-        <span class="fix-status">Fix prepared and reproduced</span>
+        <span class="fix-status">Replaced by Liquid's fix</span>
       </li>
       <li>
         <span class="fix-name">LFM2.5-1.2B-Thinking template</span>
         <span class="fix-what">the model's thinking arrives separated in its own reasoning_content field, and the leak is gone</span>
-        <span class="fix-status">Fix prepared and reproduced</span>
+        <span class="fix-status">Replaced by Liquid's fix</span>
       </li>
     </ul>
 
@@ -746,8 +747,7 @@ verdict: <span class="t-ok">healthy — no intervention needed</span> (1 advisor
     all three models. On the 24B, the verify suite then passes directly, exact on both scores.
     On the 1.2B, the chains run in order and the template is no longer at fault (ordered 3/3,
     exact 0/3 in our runs), but the strict check can still fail because the model adds a call
-    of its own, the same leftover you see through the bridge. If these fixes merge, the
-    bridge's history repair retires, and that is the plan.</p>
+    of its own, the same leftover you see through the bridge. With Liquid's fixed templates, these models keep earlier tool calls without the bridge.</p>
   </div>
 </section>
 

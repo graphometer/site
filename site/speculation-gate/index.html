@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: llama.cpp default speculation: slower prose on a 397B model">
 <meta property="article:published_time" content="2026-08-11">
-<meta property="article:modified_time" content="2026-11-21">
+<meta property="article:modified_time" content="2026-11-28">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="llama.cpp default speculation: slower prose on a 397B model">
@@ -213,7 +213,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/speculation-gate/#page","url":"https://graphometer.ai/speculation-gate/","headline":"llama.cpp default speculation: slower prose on a 397B model","mainEntityOfPage":"https://graphometer.ai/speculation-gate/","datePublished":"2026-08-11","dateModified":"2026-11-21","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"On one RTX 5090, llama.cpp's default draft cutoff slowed prose 19.8% on a 397B model versus no speculation; cutoffs of 0.50 to 0.90 sped it up 18.6% to 22.8%.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/speculation-gate.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/speculation-gate/#page","url":"https://graphometer.ai/speculation-gate/","headline":"llama.cpp default speculation: slower prose on a 397B model","mainEntityOfPage":"https://graphometer.ai/speculation-gate/","datePublished":"2026-08-11","dateModified":"2026-11-28","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"On one RTX 5090, llama.cpp's default draft cutoff slowed prose 19.8% on a 397B model versus no speculation; cutoffs of 0.50 to 0.90 sped it up 18.6% to 22.8%.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/speculation-gate.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -276,6 +276,7 @@
       </ol>
       <h3 id="ab-test">A short A/B test</h3>
       <p>Use your real prompts, split into prose and structured. Run the same prompts with and without the setting you are testing. Start a fresh server process for each setting. Do not repeat a prompt within a session: reused prompts can skip the cutoff (llama.cpp issue #26100). Pin temperature and seed. Compare writing speeds prompt by prompt.</p>
+      <p>Update, 28 November 2026: llama.cpp closed issue #26100 as &ldquo;not planned&rdquo; in September. The issue records no fix for repeated prompts skipping the cutoff.</p>
     </section>
 
     <section id="found">

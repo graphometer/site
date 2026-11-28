@@ -131,10 +131,12 @@ table.speeds td:nth-child(2){font-weight:700}
   .results{list-style:none; max-width:820px}
   .results li{padding:20px 0; border-bottom:1px solid var(--line)}
   .results .kind{font-family:var(--sans); font-size:12px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--red)}
+  .results .kind time{text-transform:none; letter-spacing:normal}
   .results h2{font-family:var(--sans); font-weight:800; font-size:clamp(20px,2.4vw,24px); line-height:1.25; margin:4px 0 6px}
   .results h2 a{text-decoration:none}
   .results h2 a:hover{text-decoration:underline}
   .results p{font-size:17px; line-height:1.55}
+  .results h2, .results p{overflow-wrap:anywhere}
   .results .where{font-family:var(--sans); font-size:14px; color:var(--grey); margin-top:6px}
   .results mark{background:#f3dfa6; color:inherit; padding:0 1px}
   .nojs{font-family:var(--sans); margin-top:16px}
@@ -145,7 +147,7 @@ table.speeds td:nth-child(2){font-weight:700}
 </head>
 <body>
 
-<a class="skip" href="#q">Skip to the search box</a>
+<a id="skip" class="skip" href="#q">Skip to the search box</a>
 
 <header class="mast">
   <div class="wrap">
@@ -183,11 +185,12 @@ table.speeds td:nth-child(2){font-weight:700}
   <section class="finder" aria-label="Search">
     <form id="finder" action="#" role="search">
       <label for="q" style="flex-basis:100%">Search every page on this site</label>
-      <input id="q" type="search" autocomplete="off" spellcheck="false">
+      <input id="q" type="search" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
       <button type="submit">Search</button>
     </form>
     <p class="nojs" id="nojs">Search needs JavaScript. Find pages through the site menu and these lists: <a href="../studies/">Studies</a>, <a href="../models/">Model guides</a>, <a href="../incident-reports/">Incident reports</a>, <a href="../field-cards/">Field cards</a>, <a href="../tools/">Tools</a> and <a href="../downloads/">Downloads</a>.</p>
     <p class="count" id="count" role="status" aria-live="polite"></p>
+    <p id="browse" hidden>Browse <a href="../models/">Model guides</a>, <a href="../studies/">Studies</a>, <a href="../incident-reports/">Incident reports</a>, <a href="../field-cards/">Field cards</a>, <a href="../tools/">Tools</a> or <a href="../downloads/">Downloads</a>.</p>
     <ol class="results" id="results"></ol>
   </section>
 
@@ -204,110 +207,247 @@ table.speeds td:nth-child(2){font-weight:700}
 <script>
 (function () {
   "use strict";
-  var input = document.getElementById("q"), form = document.getElementById("finder"),
-      list = document.getElementById("results"), count = document.getElementById("count");
+  const input = document.getElementById("q"), form = document.getElementById("finder");
+  const list = document.getElementById("results"), count = document.getElementById("count");
+  const browse = document.getElementById("browse"), pageTitle = document.title;
   document.getElementById("nojs").hidden = true;
-  var pages = null, loading = null, timer = null;
+  let pages, loading, timer;
 
-  function fold(s) {
-    return (s || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
-      .replace(/[\u2018\u2019]/g, "'").replace(/[^\p{L}\p{N}.']+/gu, " ").replace(/(^|\s)[.']+|[.']+(?=\s|$)/g, " ")
-      .replace(/\s+/g, " ").trim();
+  const stop = new Set("a an and are as at be best by can do does for from how i in is it of on or should that the to what which with you".split(" "));
+  const aliases = {
+    hemingway: ["hemmingway"], modles: ["models"], gemeni: ["gemini"], mistrial: ["mistral"],
+    pricing: ["price", "cost"], cheapest: ["price", "cost"], cost: ["price"], fast: ["speed"], dataset: ["data"]
+  };
+  const rawTokens = /[\p{L}\p{N}][\p{L}\p{M}\p{N}]*(?:(?:[.'’‘]|,(?=\d{3}(?:\D|$)))[\p{L}\p{N}][\p{L}\p{M}\p{N}]*)*/gu;
+  function normalize(s) {
+    return s.toLowerCase().normalize("NFKD").replace(/\p{M}/gu, "").replace(/[‘’]/g, "'").replace(/,/g, "");
   }
+  function fold(s) { return (s || "").match(rawTokens)?.map(normalize).join(" ") || ""; }
+  function compact(s) { return s.replace(/[ .]/g, ""); }
   function esc(s) {
-    return s.replace(/[&<>"]/g, function (c) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; });
+    return s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+  }
+  function query(q) {
+    const phrase = fold(q).replace(/\b(fine tuning|empty response|blank answer)\b/g,
+      m => m === "fine tuning" ? "fine tune" : "empty answer");
+    const all = phrase.split(" ").filter(Boolean), rest = all.filter(w => !stop.has(w));
+    const words = [...new Set(rest.length ? rest : all)];
+    return words.map(w => [w, ...(Object.prototype.hasOwnProperty.call(aliases, w) ? aliases[w] : [])]);
+  }
+  function compounds(fields) {
+    const joined = new Set();
+    for (const field of fields) {
+      const tokens = field.split(" ");
+      for (let i = 0; i < tokens.length; i++) {
+        let compound = "";
+        for (const token of tokens.slice(i, i + 4)) {
+          compound += compact(token);
+          if (compound !== token) joined.add(compound);
+        }
+      }
+    }
+    return joined;
+  }
+  function entry(p) {
+    const route = fold(p.u), name = fold(p.n), menu = fold(p.menu);
+    const topics = (p.topics || []).map(fold);
+    const h1 = fold(p.t), label = fold(p.l);
+    const slug = fold(p.u.split("/").filter(Boolean).pop());
+    const names = [name, menu, slug, ...topics].filter(Boolean);
+    const maker = p.n ? fold((p.l || "").split("·")[1]) : "";
+    const titles = [h1, fold(p.tt), name, route, menu, maker, ...topics].filter(Boolean);
+    const headings = p.h.map(fold);
+    const keys = fields => fields.flatMap(n => [compact(n), compact(query(n).map(g => g[0]).join(" "))]);
+    return {p, h1, titles: titles.join(" | "), label, desc: fold(p.d),
+      heads: headings.join(" | "), kind: fold(p.k), body: fold(p.x),
+      joinedTitles: compounds(titles), joinedHeads: compounds([...headings, label]),
+      names, family: compact(name.split(" ")[0]), keys: keys(names), cardKeys: name ? keys([name]) : [],
+      topicWords: topics.filter(Boolean).map(n => query(n).map(g => g[0])), nameTokens: names.join(" ").split(" ")};
   }
   function load() {
     if (!loading) {
-      loading = fetch("pages.json").then(function (r) {
-        if (!r.ok) throw new Error(r.status);
+      loading = fetch("pages.json").then(r => {
+        if (!r.ok) throw Error("page list");
         return r.json();
-      }).then(function (d) {
-        pages = d.pages.map(function (p) {
-          return {p: p, t: " " + fold(p.t) + " ", d: " " + fold(p.d) + " ", h: " " + fold(p.h.join(" ")) + " ",
-                  k: " " + fold(p.k) + " ", x: " " + fold(p.x) + " "};
-        });
-      });
+      }).then(data => {
+        pages = data.pages.filter(p => /^\/(?!\/)/.test(p.u) && !/[\\\s]/.test(p.u)).map(entry);
+      }).catch(err => { loading = null; throw err; });
     }
     return loading;
   }
-  function hits(hay, w) {
-    var n = 0, i = hay.indexOf(w);
-    while (i !== -1 && n < 5) { n++; i = hay.indexOf(w, i + w.length); }
+  function position(text, word, from = 0) {
+    let i = text.indexOf(word, from);
+    if (word.length <= 3) {
+      while (i > 0 && /[\p{L}\p{N}]$/u.test(text.slice(Math.max(0, i - 2), i))) {
+        i = text.indexOf(word, i + 1);
+      }
+    }
+    return i;
+  }
+  function hits(text, word, cap = 5) {
+    let n = 0, at = position(text, word);
+    while (at >= 0 && ++n < cap) at = position(text, word, at + word.length);
     return n;
   }
-  function wordStart(hay, w) { return hay.indexOf(" " + w) !== -1; }
-  function score(e, words, phrase) {
-    var total = 0;
-    for (var i = 0; i < words.length; i++) {
-      var w = words[i];
-      var s = hits(e.t, w) * 10 + hits(e.d, w) * 4 + hits(e.h, w) * 3 + hits(e.k, w) * 2 + hits(e.x, w);
-      if (!s) return 0;
-      if (wordStart(e.t, w)) s += 6;
-      total += s;
+  function wordScore(e, w) {
+    const title = hits(e.h1, w), named = position(e.titles, w) >= 0;
+    const key = w.length > 3 ? compact(w) : "";
+    const joined = !named && e.joinedTitles.has(key);
+    const inTitle = named || joined;
+    const startsWord = (" " + e.h1).includes(" " + w);
+    const bodyHits = hits(e.body, w, 8);
+    const titleScore = title * 10 + (startsWord ? 6 : 0) + (named && !title ? 8 : 0) + (joined ? 6 : 0);
+    const headingScore = hits(e.heads, w) * 3 + (e.joinedHeads.has(key) ? 2 : 0);
+    const weight = titleScore + headingScore + hits(e.desc, w) * 4 + hits(e.kind, w) * 2 +
+      (title ? 0 : hits(e.label, w) * 3) + Math.min(bodyHits, 5) + bodyHits / 8;
+    return {inTitle, weight};
+  }
+  function scoresFor(forms) {
+    return pages.map(e => {
+      let best = {inTitle: false, weight: 0};
+      for (const w of forms) {
+        const next = wordScore(e, w);
+        if (next.inTitle > best.inTitle || (next.inTitle === best.inTitle && next.weight > best.weight)) best = next;
+      }
+      return best;
+    });
+  }
+  function rank(groups) {
+    // Each query word contributes once, even if several aliases match the same page.
+    const scores = groups.map(group => {
+      const scores = scoresFor(group);
+      if (scores.some(s => s.weight)) return scores;
+      const w = group[0];
+      const stems = ["ing", "ed", "es", "s"].filter(s => w.endsWith(s) && w.length - s.length >= 2)
+        .map(s => w.slice(0, -s.length));
+      group.push(...stems);
+      return stems.length ? scoresFor(stems) : scores;
+    });
+    const phrase = groups.map(g => g[0]).join(" "), key = compact(phrase);
+    const singleKeys = groups.length === 1 ? groups[0].map(compact) : [];
+    const joinedPhrase = phrase.replace(/ /g, "");
+    const found = pages.map((e, i) => {
+      const terms = scores.map(s => s[i]);
+      const equivalent = e.topicWords.some(words => words.length === groups.length &&
+        words.every(w => groups.some(g => g.includes(w))) && groups.every(g => words.some(w => g.includes(w))));
+      const exact = e.names.includes(phrase) || e.names.includes(joinedPhrase) || equivalent ||
+        singleKeys.some(k => e.keys.includes(k));
+      const card = e.cardKeys.includes(key);
+      const family = /\d/.test(key) && e.family === key;
+      const compound = groups.length > 1 && terms.some(s => !s.inTitle) && e.nameTokens.includes(key);
+      const matched = card || exact || family || compound ? groups.length : terms.filter(s => s.weight).length;
+      let weight = terms.reduce((sum, s) => sum + s.weight, 0);
+      if (groups.length > 1) {
+        weight += hits(e.body, phrase, 16) / 4;
+        if (e.h1.includes(phrase)) weight += 25;
+        else if (compound || e.h1.startsWith(phrase.replace(/ /g, ".")) ||
+          e.titles.includes(phrase) || e.desc.includes(phrase) || e.heads.includes(phrase)) weight += 10;
+        else if (e.body.includes(phrase)) weight += 5;
+      }
+      return {e, matched, card, family, exact, titles: compound ? groups.length : terms.filter(s => s.inTitle).length, weight,
+        guide: e.p.k === "Model guide"};
+    });
+    const most = Math.max(0, ...found.map(f => f.matched));
+    return found.filter(f => most && f.matched === most).sort((a, b) =>
+      b.card - a.card || b.exact - a.exact || b.family - a.family || b.titles - a.titles || b.weight - a.weight || b.guide - a.guide);
+  }
+
+  // Look up a folded token in its original spelling so marks and excerpts use the same boundaries.
+  function spans(text, words, firstOnly) {
+    const ranges = [];
+    for (const m of text.matchAll(rawTokens)) {
+      const token = normalize(m[0]);
+      for (const w of words) {
+        let at = position(token, w);
+        while (at >= 0) {
+          // Only tokens with accents, grouping commas or compatibility characters need an offset map.
+          let start = at, end = at + w.length;
+          if (token.length !== m[0].length) {
+            const offsets = [];
+            let offset = 0;
+            for (const ch of m[0]) {
+              for (let i = 0; i < normalize(ch).length; i++) offsets.push(offset);
+              offset += ch.length;
+            }
+            offsets.push(offset);
+            start = offsets[start]; end = offsets[end];
+          }
+          ranges.push([m.index + start, m.index + end]);
+          if (firstOnly) return ranges;
+          at = position(token, w, at + w.length);
+        }
+      }
     }
-    if (words.length > 1) {
-      if (e.t.indexOf(phrase) !== -1) total += 25;
-      else if (e.d.indexOf(phrase) !== -1 || e.h.indexOf(phrase) !== -1) total += 10;
-      else if (e.x.indexOf(phrase) !== -1) total += 5;
-    }
-    return total;
+    return ranges;
   }
   function snippet(p, words) {
-    var src = p.x || p.d || "";
-    var low = src.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "");
-    if (low.length !== src.length) low = src.toLowerCase();
-    var at = -1;
-    for (var i = 0; i < words.length && at === -1; i++) at = low.indexOf(words[i]);
-    if (at === -1) return "";
-    var start = Math.max(0, at - 90), end = Math.min(src.length, at + 170);
-    while (start > 0 && src[start] !== " ") start--;
+    const src = p.x || "";
+    const range = spans(src, words, true)[0];
+    if (!range) return "";
+    let start = Math.max(0, range[0] - 90), end = Math.min(src.length, range[1] + 165);
+    while (start && src[start - 1] !== " ") start--;
     while (end < src.length && src[end] !== " ") end++;
-    return (start > 0 ? "\u2026 " : "") + src.slice(start, end).trim() + (end < src.length ? " \u2026" : "");
+    const excerpt = src.slice(start, end).trim();
+    if (p.d && (excerpt.includes(p.d) || p.d.includes(excerpt))) return "";
+    return (start ? "… " : "") + excerpt + (end < src.length ? " …" : "");
   }
   function marked(text, words) {
-    var ws = words.filter(function (w) { return w.length > 1; })
-      .map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); });
-    if (!ws.length) return esc(text);
-    return text.split(new RegExp("(" + ws.join("|") + ")", "i")).map(function (part, i) {
-      return i % 2 ? "<mark>" + esc(part) + "</mark>" : esc(part);
-    }).join("");
+    const ranges = spans(text, words, false).sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+    let html = "", end = 0;
+    for (const [a, b] of ranges) {
+      if (a < end) continue;
+      html += esc(text.slice(end, a)) + "<mark>" + esc(text.slice(a, b)) + "</mark>";
+      end = b;
+    }
+    return html + esc(text.slice(end));
+  }
+  const dates = new Intl.DateTimeFormat("en-GB", {day: "numeric", month: "long", year: "numeric", timeZone: "UTC"});
+  function resultDate(day) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) return "";
+    const date = new Date(day + "T00:00:00Z");
+    if (!Number.isFinite(date.getTime())) return "";
+    return ' · <time datetime="' + esc(day) + '">' + dates.format(date) + '</time>';
   }
   function show(q) {
-    var phrase = fold(q), words = phrase ? phrase.split(" ") : [];
-    list.innerHTML = "";
-    if (!words.length) { count.textContent = ""; return; }
-    var found = [];
-    for (var i = 0; i < pages.length; i++) {
-      var s = score(pages[i], words, phrase);
-      if (s) found.push([s, pages[i].p]);
-    }
-    found.sort(function (a, b) { return b[0] - a[0]; });
-    count.textContent = found.length === 0 ? "No pages found." :
-      found.length === 1 ? "1 page found." : found.length + " pages found.";
-    var html = "";
-    found.forEach(function (f) {
-      var p = f[1], snip = snippet(p, words);
-      html += '<li><div class="kind">' + esc(p.k) + '</div><h2><a href="' + esc(p.u) + '">' + marked(p.t, words) +
-        "</a></h2>" + (p.d ? "<p>" + marked(p.d, words) + "</p>" : "") +
+    const groups = query(q), found = groups.length ? rank(groups) : [];
+    const words = [...new Set(groups.flat())];
+    browse.hidden = !q.trim() || found.length > 0;
+    count.textContent = !q.trim() ? "" : !found.length ? "No pages found." :
+      found.length + (found.length === 1 ? " page found." : " pages found.") +
+      (found[0].matched < groups.length ? " No page has every word. These pages match the most words." : "");
+    list.innerHTML = found.map(({e: {p}}) => {
+      const snip = snippet(p, words), day = p.m || p.p;
+      return '<li><div class="kind">' + esc(p.k) + resultDate(day) +
+        '</div><h2><a href="' + esc(p.u) + '">' + marked(p.t, words) + "</a></h2>" +
+        (p.d ? "<p>" + marked(p.d, words) + "</p>" : "") +
         (snip ? '<p class="where">' + marked(snip, words) + "</p>" : "") + "</li>";
+    }).join("");
+  }
+  function run(writeHash) {
+    const q = input.value.trim();
+    document.title = q ? q + " | " + pageTitle : pageTitle;
+    if (writeHash) {
+      try { history.replaceState(null, "", location.pathname + (q ? "#q=" + encodeURIComponent(q) : "")); }
+      catch (_) { /* The browser can limit address changes during typing. */ }
+    }
+    if (pages || !q) { show(q); return; }
+    count.textContent = "Loading the page list…";
+    load().then(() => show(input.value)).catch(() => {
+      if (input.value.trim()) count.textContent = "The page list did not load. Press Search to try again.";
     });
-    list.innerHTML = html;
   }
-  function run(push) {
-    var q = input.value;
-    var url = location.pathname + (q.trim() ? "#q=" + encodeURIComponent(q.trim()) : "");
-    if (push) history.replaceState(null, "", url);
-    if (pages) { show(q); return; }
-    count.textContent = "Loading the page list\u2026";
-    load().then(function () { show(input.value); })
-      .catch(function () { count.textContent = "The page list did not load. Reload the page to try again."; });
+  function fromAddress() {
+    clearTimeout(timer);
+    input.value = new URLSearchParams(location.hash.slice(1)).get("q") || "";
+    run(false);
   }
-  input.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(function () { run(true); }, 120); });
-  form.addEventListener("submit", function (ev) { ev.preventDefault(); clearTimeout(timer); run(true); });
-  var start = new URLSearchParams(location.hash.slice(1)).get("q");
-  if (start) { input.value = start; run(false); } else { load().catch(function () {}); }
-  input.focus();
+  input.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => run(true), 120); });
+  form.addEventListener("submit", ev => { ev.preventDefault(); clearTimeout(timer); run(true); });
+  document.getElementById("skip").addEventListener("click", ev => { ev.preventDefault(); input.focus(); });
+  window.addEventListener("hashchange", fromAddress);
+  fromAddress();
+  if (!input.value) load().catch(() => {});
+  if (!window.matchMedia("(any-pointer: coarse)").matches) input.focus();
 })();
 </script>
 

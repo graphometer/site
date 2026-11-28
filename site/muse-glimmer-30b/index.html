@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: Muse Glimmer 30B: draft length 16, not 3, in llama.cpp">
 <meta property="article:published_time" content="2026-08-16">
-<meta property="article:modified_time" content="2026-11-21">
+<meta property="article:modified_time" content="2026-11-28">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muse Glimmer 30B: draft length 16, not 3, in llama.cpp">
@@ -219,7 +219,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/muse-glimmer-30b/#page","url":"https://graphometer.ai/muse-glimmer-30b/","headline":"Muse Glimmer 30B: draft length 16, not 3, in llama.cpp","mainEntityOfPage":"https://graphometer.ai/muse-glimmer-30b/","datePublished":"2026-08-16","dateModified":"2026-11-21","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"On one RTX 5090, raising the draft length from 3 to 16 tokens gave 2.17 times the throughput across six structured prompts.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/muse-glimmer-30b.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/muse-glimmer-30b/#page","url":"https://graphometer.ai/muse-glimmer-30b/","headline":"Muse Glimmer 30B: draft length 16, not 3, in llama.cpp","mainEntityOfPage":"https://graphometer.ai/muse-glimmer-30b/","datePublished":"2026-08-16","dateModified":"2026-11-28","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"On one RTX 5090, raising the draft length from 3 to 16 tokens gave 2.17 times the throughput across six structured prompts.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/muse-glimmer-30b.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -674,8 +674,7 @@ common_speculative_impl_draft_dflash: requested draft size (n_max=16, n_min=0) e
         call each, no interval computed. The context, thinking and template
         rows are single calls.</li>
         <li><strong>One request at a time.</strong> Everything ran with
-        <code>--parallel 1</code>. Upstream llama.cpp issue #27117, open at the
-        time of writing, reports <code>draft-dflash</code> acceptance
+        <code>--parallel 1</code>. Upstream llama.cpp issue #27117, closed as &ldquo;not planned&rdquo; in October 2026, reports <code>draft-dflash</code> acceptance
         collapsing under concurrent sequences, with sustained speed below no
         drafting in the reporter's own 16-way rows, on AMD hardware through
         ROCm; its author states they cannot test CUDA. Meta's documented

@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: Two llama.cpp settings for MoE models bigger than your GPU">
 <meta property="article:published_time" content="2026-11-21">
-<meta property="article:modified_time" content="2026-11-21">
+<meta property="article:modified_time" content="2026-11-28">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Two llama.cpp settings for MoE models bigger than your GPU">
@@ -212,7 +212,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/llamacpp-expert-cache/#page","url":"https://graphometer.ai/llamacpp-expert-cache/","headline":"Two llama.cpp settings for MoE models bigger than your GPU","mainEntityOfPage":"https://graphometer.ai/llamacpp-expert-cache/","datePublished":"2026-11-21","dateModified":"2026-11-21","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Running a mixture-of-experts model too big for your GPU in llama.cpp? Two settings, --load-mode dio and the expert cache, measured on one RTX 5090.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/llamacpp-expert-cache.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/llamacpp-expert-cache/#page","url":"https://graphometer.ai/llamacpp-expert-cache/","headline":"Two llama.cpp settings for MoE models bigger than your GPU","mainEntityOfPage":"https://graphometer.ai/llamacpp-expert-cache/","datePublished":"2026-11-21","dateModified":"2026-11-28","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Running a mixture-of-experts model too big for your GPU in llama.cpp? Two settings, --load-mode dio and the expert cache, measured on one RTX 5090.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/llamacpp-expert-cache.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -299,7 +299,7 @@
         <li><strong>Make the cache as big as fits, with room to spare.</strong>
         Too small could be slower than none (<a href="#sizing">sizing</a>).</li>
         <li><strong>Use a build with both flags</strong>, such as release
-        b12015.</li>
+        b12015. Update, 28 November 2026: llama.cpp also publishes numbered releases: <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.0.0">v1.0.0</a> on 13 November and <a href="https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.0">v1.1.0</a> on 26 November. The b-numbered builds are now listed as pre-releases.</li>
         <li><strong>Compare output only with the same placement:</strong> under
         <code>--fit on</code>, two starts can write different text
         (<a href="#output">output checks</a>).</li>
@@ -629,6 +629,7 @@
       added <code>--moe-cache-cpu-share auto</code> (this flag is not in release
       b12015), which lets the CPU compute some cache misses instead of uploading
       them.</p>
+      <p>Update, 28 November 2026: <a href="https://github.com/ggml-org/llama.cpp/pull/31286">Pull request #31286</a> closed without merging on 8 November. Starting with v1.0.0, <code>--moe-cache-cpu-share F</code> sets the share of cache misses the CPU handles, from 0 to 1. The <a href="https://github.com/ggml-org/llama.cpp/blob/v1.1.0/docs/moe-cache.md">released guide</a> includes a tuning script. We tested <code>auto</code> and have not retested with the released flag.</p>
       <div class="data-wrap">
       <table class="data">
         <thead><tr><th>Model, cache</th><th>Release or installed build</th><th>Pull request build, with CPU sharing</th></tr></thead>
