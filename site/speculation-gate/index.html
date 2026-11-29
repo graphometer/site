@@ -3,23 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>llama.cpp default speculation: slower prose on a 397B model</title>
+<title>Qwen3.5-397B-A17B: llama.cpp default slowed prose, sped JSON</title>
 <meta name="description" content="On one RTX 5090, llama.cpp's default draft cutoff slowed prose 19.8% on a 397B model versus no speculation; cutoffs of 0.50 to 0.90 sped it up 18.6% to 22.8%.">
 <link rel="canonical" href="https://graphometer.ai/speculation-gate/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Graphometer">
-<meta property="og:title" content="llama.cpp default speculation: slower prose on a 397B model">
+<meta property="og:title" content="Qwen3.5-397B-A17B: llama.cpp default slowed prose, sped JSON">
 <meta property="og:description" content="On one RTX 5090, llama.cpp's default draft cutoff slowed prose 19.8% on a 397B model versus no speculation; cutoffs of 0.50 to 0.90 sped it up 18.6% to 22.8%.">
 <meta property="og:url" content="https://graphometer.ai/speculation-gate/">
 <meta property="og:image" content="https://graphometer.ai/og/speculation-gate.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Graphometer: llama.cpp default speculation: slower prose on a 397B model">
+<meta property="og:image:alt" content="Graphometer: Qwen3.5-397B-A17B: llama.cpp default slowed prose, sped JSON">
 <meta property="article:published_time" content="2026-08-11">
 <meta property="article:modified_time" content="2026-11-28">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="llama.cpp default speculation: slower prose on a 397B model">
+<meta name="twitter:title" content="Qwen3.5-397B-A17B: llama.cpp default slowed prose, sped JSON">
 <meta name="twitter:description" content="On one RTX 5090, llama.cpp's default draft cutoff slowed prose 19.8% on a 397B model versus no speculation; cutoffs of 0.50 to 0.90 sped it up 18.6% to 22.8%.">
 <meta name="twitter:image" content="https://graphometer.ai/og/speculation-gate.png">
 <link rel="alternate" type="application/atom+xml" title="Graphometer updates" href="https://graphometer.ai/feed.xml">
@@ -213,7 +213,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/speculation-gate/#page","url":"https://graphometer.ai/speculation-gate/","headline":"llama.cpp default speculation: slower prose on a 397B model","mainEntityOfPage":"https://graphometer.ai/speculation-gate/","datePublished":"2026-08-11","dateModified":"2026-11-28","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"On one RTX 5090, llama.cpp's default draft cutoff slowed prose 19.8% on a 397B model versus no speculation; cutoffs of 0.50 to 0.90 sped it up 18.6% to 22.8%.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/speculation-gate.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/speculation-gate/#page","url":"https://graphometer.ai/speculation-gate/","headline":"Qwen3.5-397B-A17B: llama.cpp default slowed prose, sped JSON","mainEntityOfPage":"https://graphometer.ai/speculation-gate/","datePublished":"2026-08-11","dateModified":"2026-11-28","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"On one RTX 5090, llama.cpp's default draft cutoff slowed prose 19.8% on a 397B model versus no speculation; cutoffs of 0.50 to 0.90 sped it up 18.6% to 22.8%.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/speculation-gate.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -250,7 +250,7 @@
 
     <div class="hero">
       <div class="eyebrow">Measured study &middot; one 397B model, one RTX 5090 workstation</div>
-      <h1 itemprop="headline">llama.cpp default speculation: <em>slower prose</em> on a 397B model</h1>
+      <h1 itemprop="headline">Qwen3.5-397B-A17B: llama.cpp default <em>slowed prose</em>, sped JSON</h1>
       <p class="subtitle">On one RTX&nbsp;5090 workstation running Qwen3.5-397B-A17B with roughly 127&nbsp;GB of its weights in system RAM, with llama.cpp's default draft cutoff, speculative decoding (the model's own built-in drafter guesses a few words ahead, then the model checks the guesses) wrote prose 19.8% slower than no speculation and structured output 22.5% faster, in one run (160 measurements across five settings).</p>
       <div class="note"><span class="label">In short</span>
         <ul class="plain">
