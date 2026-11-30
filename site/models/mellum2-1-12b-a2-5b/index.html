@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mellum2.1 Thinking fixed 47 of 64 Python functions</title>
+<meta name="description" content="On our graphics card the faster Instruct model fixed 18 of the same 64 functions. Thinking also got more decisions right at our simulated booking desk.">
+<link rel="canonical" href="https://graphometer.ai/models/mellum2-1-12b-a2-5b/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Graphometer">
+<meta property="og:title" content="Mellum2.1 Thinking fixed 47 of 64 Python functions">
+<meta property="og:description" content="On our graphics card the faster Instruct model fixed 18 of the same 64 functions. Thinking also got more decisions right at our simulated booking desk.">
+<meta property="og:url" content="https://graphometer.ai/models/mellum2-1-12b-a2-5b/">
+<meta property="article:author" content="Grant Williams">
+<meta property="og:image" content="https://graphometer.ai/og/models.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphometer: Model guides">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://graphometer.ai/og/models.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#faf7f2; --ink:#141414; --red:#a6332e; --grey:#5f5a50; --pale:#efe9de; --line:#d9d2c4;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper)}
+  body{background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:19px; line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--ink); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible{outline:3px solid var(--red); outline-offset:3px; border-radius:2px}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px}
+  @media (max-width:520px){.wrap{padding:0 16px}}
+  .skip{position:absolute; left:-9999px; top:0; font-family:var(--sans); font-weight:800; font-size:14px;
+    background:var(--ink); color:var(--paper); padding:10px 18px; z-index:10}
+  .skip:focus{left:8px; top:8px}
+
+  /* masthead, slim */
+  .mast{background:var(--ink); color:var(--paper); padding:18px 0 0}
+  .mast .nameplate{display:flex; align-items:center; gap:14px; padding-bottom:16px; text-decoration:none; color:var(--paper)}
+  .mast .nameplate svg{width:44px; height:44px; flex:none}
+  .mast .wordmark{font-family:var(--sans); font-weight:900; letter-spacing:-.03em; font-size:30px; line-height:1}
+  .mast nav{border-top:2px solid var(--paper); display:flex; flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto; text-align:center; font-family:var(--sans); font-weight:800; font-size:13px;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--paper); text-decoration:none;
+    padding:13px 14px; border-left:1px solid #3a3a3a}
+  .mast nav a:first-child{border-left:0}
+  .mast nav a:hover, .mast nav a[aria-current]{background:var(--paper); color:var(--ink)}
+  .mast nav a:focus-visible{outline-color:var(--paper); outline-offset:-3px}
+  @media (max-width:620px){
+    .mast nav a{flex:1 1 40%; border-top:1px solid #3a3a3a}
+    .mast nav a:nth-child(-n+2){border-top:0}
+    .mast nav a:nth-child(odd){border-left:0}
+  }
+
+  /* top of the page: the card beside the headline */
+  .top{display:grid; grid-template-columns:330px minmax(0,1fr); gap:52px; align-items:start;
+    padding:44px 0 44px; border-bottom:3px solid var(--ink)}
+  @media (max-width:860px){.top{grid-template-columns:1fr; gap:30px; padding-top:30px}}
+  .label{font-family:var(--sans); font-size:12.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--red); margin-bottom:14px}
+  .label a{color:inherit; text-decoration:none}
+  .label a:hover{text-decoration:underline}
+  .top h1{font-family:var(--sans); font-weight:900; letter-spacing:-.03em; font-size:clamp(36px,5vw,62px);
+    line-height:1.02; margin-bottom:18px}
+  .top .standfirst{font-size:clamp(20px,2vw,23px); line-height:1.5; max-width:30em; margin-bottom:26px}
+  .short{border:2px solid var(--ink); background:#fffdf8; padding:20px 24px 12px; max-width:40em}
+  .short h2{font-family:var(--sans); font-size:13px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+    margin-bottom:10px}
+  .short ul{list-style:none}
+  .short li{position:relative; padding:0 0 12px 24px; font-size:18px; line-height:1.5}
+  .short li::before{content:""; position:absolute; left:0; top:.55em; width:10px; height:10px; background:var(--red)}
+  .byline{font-family:var(--sans); font-size:13.5px; font-weight:700; color:var(--grey); margin-top:18px}
+
+  /* the card */
+  .card{--c:#141414; background:#fffdf8; border:2px solid var(--ink); border-radius:18px; padding:12px;
+    box-shadow:8px 8px 0 var(--ink); max-width:360px}
+  @media (max-width:860px){.card{margin:0 auto; width:100%}}
+  .card .band{display:flex; justify-content:space-between; align-items:center; font-family:var(--sans);
+    font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; padding:2px 6px 10px}
+  .card .band .no{color:var(--grey)}
+  .card .face{position:relative; background:var(--c); color:#fff; border-radius:10px; aspect-ratio:5/4;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; overflow:hidden}
+  .card .face svg{position:absolute; inset:0; width:100%; height:100%; opacity:.16}
+  .card .face .fam{position:relative; font-family:var(--sans); font-weight:800; font-size:16px; letter-spacing:.26em;
+    text-transform:uppercase; padding-left:.26em}
+  .card .face b{position:relative; font-family:var(--sans); font-weight:900; letter-spacing:-.05em; font-size:104px; line-height:.95}
+  .card .name{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:30px; line-height:1.1; margin:14px 6px 2px}
+  .card .pos{font-family:var(--sans); font-size:16px; font-weight:700; color:var(--grey); margin:0 6px 12px}
+  .card dl{border-top:2px solid var(--ink); margin:0 6px}
+  .card dl div{display:flex; justify-content:space-between; gap:14px; align-items:baseline; padding:9px 0;
+    border-bottom:1px solid var(--line)}
+  .card dl div:last-child{border-bottom:0}
+  .card .cardnote{font-family:var(--sans); font-size:12px; line-height:1.45; color:var(--grey); margin:10px 8px 4px; padding-top:9px; border-top:1px solid var(--line)}
+  .card dt{font-family:var(--sans); font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); flex:none}
+  .card dd{font-family:var(--sans); font-size:15.5px; font-weight:800; text-align:right; line-height:1.3}
+
+  /* reading column */
+  .read{max-width:760px; padding-bottom:10px}
+  .read section{padding-top:46px}
+  .read h2{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:clamp(26px,3.2vw,36px);
+    line-height:1.08; margin-bottom:16px}
+  .read h2::before{content:""; display:inline-block; width:14px; height:14px; background:var(--red); margin-right:12px}
+  .read p{margin-bottom:16px}
+  .read h3{font-family:var(--sans); font-weight:800; font-size:20px; line-height:1.3; margin:0 0 6px}
+  .jobs{list-style:none}
+  .jobs li{border-top:1px solid var(--line); padding:16px 0}
+  .jobs li:last-child{border-bottom:1px solid var(--line)}
+  .jobs p{margin:0}
+  .catch{border-left:5px solid var(--ink); padding:2px 0 2px 20px; margin:0 0 26px}
+  .catch p{margin:0}
+  .quote{border:2px solid var(--ink); background:var(--ink); color:var(--paper); padding:26px 28px 22px}
+  .quote p{font-size:21px; line-height:1.5; font-style:italic; margin-bottom:12px}
+  .quote span{font-family:var(--sans); font-size:12.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#c9c2b4}
+  details{border-top:1px solid var(--line)}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer; list-style:none; display:flex; align-items:center; min-height:54px; padding:8px 0;
+    font-family:var(--sans); font-weight:800; font-size:18px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; margin-left:auto; padding-left:14px; color:var(--red); font-size:26px; font-weight:700; line-height:1}
+  details[open] summary::after{content:"\2212"}
+  summary:hover{color:var(--red)}
+  details .in{padding:2px 0 16px}
+  details .in p{font-size:17.5px; margin-bottom:10px}
+  details table{border-collapse:collapse; width:100%; font-family:var(--sans); font-size:16px; margin:4px 0 12px}
+  details th, details td{text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  details th{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--grey)}
+  .links{list-style:none}
+  .links li{border-top:1px solid var(--line)}
+  .links li:last-child{border-bottom:1px solid var(--line)}
+  .links a{display:flex; align-items:center; min-height:54px; padding:8px 0; font-family:var(--sans); font-weight:800;
+    font-size:17.5px; line-height:1.3; text-decoration:none}
+  .links a::after{content:"\2192"; margin-left:auto; padding-left:12px; color:var(--red)}
+  .links span{display:block; font-family:var(--serif); font-weight:400; font-size:16px; color:var(--grey)}
+  .checked{font-family:var(--sans); font-size:13.5px; font-weight:700; color:var(--grey); margin-top:14px}
+
+  footer{margin-top:64px; border-top:6px solid var(--ink); padding:36px 0 60px}
+  footer .fa{font-family:var(--sans); font-weight:800; font-size:16px; margin-bottom:16px}
+  footer p{font-size:14px; line-height:1.55; color:var(--grey); max-width:70ch; margin:0 0 10px}
+  .hazard{height:18px; margin:26px 0 0; background:repeating-linear-gradient(-45deg,#141414 0 16px,#f2c200 16px 32px)}
+  .card.caution{--c:#f2c200}
+  .card.caution .face{background:repeating-linear-gradient(-45deg,#141414 0 18px,#f2c200 18px 36px); color:#141414}
+  .card.caution .face .fam, .card.caution .face b{background:#f2c200; color:#141414; padding:0 .35em}
+  .card.caution .face b{line-height:1.05}
+  .card.caution .band .no{color:var(--red)}
+  .cautionstrip{display:flex; gap:14px; align-items:stretch; border:2px solid var(--ink); background:#fff6cf; margin:0 0 22px; max-width:40em; font-family:var(--sans); font-size:15px; font-weight:700; line-height:1.4}
+  .cautionstrip::before{content:""; flex:none; width:26px; background:repeating-linear-gradient(-45deg,#141414 0 8px,#f2c200 8px 16px)}
+  .cautionstrip p{margin:0; padding:11px 14px 11px 0}
+  .cautionstrip a{color:var(--ink)}
+  table.log{border-collapse:collapse; width:100%; max-width:46em; margin:6px 0 22px; font-size:17px}
+  table.log th{font-family:var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase; text-align:left; color:var(--grey); padding:8px 12px 8px 0; border-bottom:2px solid var(--ink)}
+  table.log td{vertical-align:top; padding:10px 12px 10px 0; border-bottom:1px solid var(--line)}
+  table.log td:first-child{font-family:var(--sans); font-weight:800; font-size:14px; white-space:nowrap; width:7.5em}
+
+.speed{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--ink,#141414);background:rgba(0,0,0,.04);font-size:15.5px;line-height:1.5}
+table.speeds td:nth-child(2){font-weight:700}
+@media(max-width:560px){table.speeds{font-size:13.5px}table.speeds th,table.speeds td{padding:8px 6px}table.speeds th:nth-child(2),table.speeds td:nth-child(2){display:none}table.speeds a{overflow-wrap:anywhere}table.speeds{table-layout:fixed;width:100%}table.speeds th:nth-child(1){width:46%}table.speeds th:nth-child(3){width:24%}table.speeds td{overflow-wrap:anywhere}table.speeds td:first-child,table.speeds td:first-child a{white-space:normal}}
+</style>
+<style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
+<meta name="author" content="Grant Williams">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/models/mellum2-1-12b-a2-5b/#page","url":"https://graphometer.ai/models/mellum2-1-12b-a2-5b/","name":"Mellum2.1 Thinking fixed 47 of 64 Python functions","dateModified":"2026-11-30","description":"On our graphics card the faster Instruct model fixed 18 of the same 64 functions. Thinking also got more decisions right at our simulated booking desk.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/models.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to the guide</a>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mastrow">
+    <a class="nameplate" href="../../">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
+        <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+        <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+      </svg>
+      <span class="wordmark">Graphometer</span>
+    </a>
+    <a class="mastsearch" href="../../search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="../../models/" aria-current="true">Model guides</a>
+      <a href="../../studies/">Studies</a>
+      <a href="../../incident-reports/">Incident reports</a>
+      <a href="../../robots/">Robots</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../downloads/">Downloads</a>
+      <a href="../../method/">Method</a>
+      <a href="../../about/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" itemscope itemtype="https://schema.org/Article">
+
+  <div class="top">
+
+    <div class="card" style="--c:#55662b" aria-label="Mellum2.1-12B-A2.5B at a glance">
+      <div class="band"><span>JetBrains</span><span class="no">No. 54</span></div>
+      <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Mellum</span><b>2.1</b></div>
+      <p class="name">Mellum2.1-12B-A2.5B</p>
+      <p class="pos">Instruct replied faster. Thinking fixed more functions.</p>
+      <dl>
+        <div><dt>Test</dt><dd>Python repairs and customer rules at a fictional booking desk</dd></div>
+        <div><dt>Model files</dt><dd>12.93 GB each on disk</dd></div>
+        <div><dt>Ran on</dt><dd>One RTX 5090 graphics card with 32 GB. We also ran Instruct on an ASUS Z13 laptop using only its processor.</dd></div>
+        <div><dt>License</dt><dd>Apache 2.0</dd></div>
+      </dl>
+    </div>
+
+    <div>
+      <p class="label"><a href="../">Model guides</a> · JetBrains · At home</p>
+      <h1 itemprop="headline">Mellum2.1 Thinking fixed 47 of 64 Python functions</h1>
+      <p class="standfirst">JetBrains&rsquo; Mellum2.1-12B-A2.5B-Instruct answers code questions directly. On our graphics card it usually replied in under a second. Mellum2.1-12B-A2.5B-Thinking typically took tens of seconds but fixed more Python functions and got more booking decisions right. Instruct ran on a laptop processor.</p>
+      <div class="short">
+        <h2>In short</h2>
+        <ul>
+          <li><strong>What JetBrains designed each model to do</strong> JetBrains lists “small fixes” and “questions about code” as uses for Instruct. For “long, difficult tasks that benefit from reasoning before acting” it recommends Thinking. JetBrains trained the models separately. We also allowed Thinking to write longer replies. These tests cannot tell us how much of the difference came from thinking alone.</li>
+          <li><strong>Thinking fixed 47 functions on the first run</strong> We gave each model 64 short Python functions to repair. Instruct fixed 18 on the first run. We then repeated the same 64 tasks with one fresh answer per task. Thinking fixed 48 on the repeat and Instruct fixed 16.</li>
+          <li><strong>Which time met the customer&rsquo;s rules?</strong> At our fictional booking desk a customer could request a time in a preferred wing and set a spending limit. A time in the right wing could still cost too much. Given the available times, Thinking made the right decision in 151 of 192 cases. Instruct did so in 32. Nothing was actually booked.</li>
+        </ul>
+      </div>
+      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span>, who runs Graphometer · Facts checked 30 November 2026</p>
+    </div>
+
+  </div>
+
+  <div class="read">
+
+
+    <section id="good">
+      <h2>What our tests showed</h2>
+      <div class="catch">
+        <h3>Instruct ran on the laptop processor alone</h3>
+        <p>We gave Instruct the same 64 functions twice on an ASUS Z13. It returned working code on 42 of those 128 attempts. For the first 32 functions on the first run, a typical reply took 8.0 seconds on the laptop and 0.6 seconds on the card. We tested Thinking only on the card.</p>
+      </div>
+      <div class="catch">
+        <h3>Both models could look up the available times</h3>
+        <p>For 48 extra requests we left out the list of times. Both models asked for the list correctly every time. Once they had it, Thinking made the right decision on 38 of 48 requests and Instruct on nine of 48.</p>
+      </div>
+    </section>
+
+    <section id="wrong">
+      <h2>What to watch for</h2>
+      <div class="catch">
+        <h3>Instruct often asked the customer to pick</h3>
+        <p>Instruct asked the customer to choose in 105 of the 192 cases where we supplied the list. The best times were tied in only 29 of those cases. When just one time qualified for a new booking, Instruct still asked the customer to pick in 46 of 48 cases.</p>
+      </div>
+      <div class="catch">
+        <h3>Thinking sometimes chose the wrong time</h3>
+        <p>When we supplied the list, Thinking would have made or changed a booking incorrectly in 36 of 192 cases. It asked the customer to choose once when it should have changed a booking. Four other requests ended without a decision.</p>
+      </div>
+      <p>These tests did not cover work across files in a real project, code completion in an editor or languages other than Python.</p>
+    </section>
+
+    <section id="facts">
+      <h2>The facts</h2>
+      <details>
+        <summary>How many repairs worked by 10, 30 and 60 seconds?</summary>
+        <div class="in">
+          <p>Each function processed receipts. We made the 64 tasks from eight sets of receipt rules. We planted one to three bugs in each function and gave the model the rules to follow. None of the examples in the question exposed the bugs. The model had to find them by reading the rules and return the whole function without using tools. We tested the code on inputs the model had never seen. Every result had to be right.</p><p>We timed each reply separately. The table counts first-run repairs that passed every test and came back within the time shown.</p><table><tr><th>Working repairs</th><th>By 10 seconds</th><th>By 30 seconds</th><th>By 60 seconds</th><th>At the end</th></tr><tr><td>Instruct</td><td>18</td><td>18</td><td>18</td><td>18</td></tr><tr><td>Thinking</td><td>5</td><td>44</td><td>47</td><td>47</td></tr></table><p>Typical times here are medians, halfway down the list of waits from shortest to longest. Across both runs the typical repair reply on the card took 0.6 seconds for Instruct and 19.5 seconds for Thinking. That includes failed repairs. The most common failure was code that ran but gave a wrong answer on a hidden input. This happened on 75 of 128 attempts for Instruct and 30 of 128 for Thinking.</p>
+        </div>
+      </details>
+      <details>
+        <summary>What counted as a correct booking decision?</summary>
+        <div class="in">
+          <p>A customer could specify how long a booking had to last or ask for a time that did not overlap an existing booking. The model had to reserve the qualifying time or change a named booking as requested. If times were equally good it had to ask the customer to choose. If none met the rules it had to say so.</p><p>We checked the action and the customer account. We also checked the time chosen or the reason for leaving the booking alone. Each of the 192 requests came up once per model. With the list supplied, the typical reply took 0.2 seconds for Instruct and 14.7 seconds for Thinking on the card.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How much graphics memory was in use?</summary>
+        <div class="in">
+          <p>We tested the two Mellum models on 28 and 29 November 2026. We loaded one model at a time on an RTX 5090 with 32 GB of memory. Just after we loaded Instruct the whole card showed 14,937 mebibytes (MiB) in use. After we loaded Thinking it showed 14,944 MiB. Other desktop programs were included in each reading. We measured once per model after loading. Peak use while answering and the minimum memory needed are unknown.</p><p>The two downloads were 12.93 GB each. In their names 12B means 12 billion parameters, the stored numbers that shape a model&rsquo;s answers. A2.5B means the model uses 2.5 billion of those numbers to produce each piece of text.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How did our settings compare with the maker&rsquo;s?</summary>
+        <div class="in">
+          <p>We used llama.cpp, a program that runs model files on your own computer. JetBrains offers a larger file that preserves more of the original model&rsquo;s detail and recommends a smaller download. We used the larger file for each model. We followed the recommended settings for choosing the next small piece of text, called a token.</p><p>We allowed 65,536 tokens for the question and reply together. JetBrains lists 131,072. Every question fit easily. We did not test long inputs. We limited each reply to 16,384 tokens for Instruct and 49,152 for Thinking. The JetBrains examples allow 81,920. Thinking reached its limit before giving an answer on two repair attempts and two booking requests. All counted as misses.</p><p>We timed one request at a time without the optional feature JetBrains provides to speed up replies.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How did a larger model do on the same tasks?</summary>
+        <div class="in">
+          <p>Qwen3.8-27B has 27 billion parameters, more than twice as many as either Mellum model. We tried two downloads of Qwen. The larger file was 20.22 GB and the smaller was 17.56 GB. JetBrains compares Mellum with the earlier Mellum2 and with Qwen3.5 9B and Gemma 4 E4B. We did not run those models or repeat the maker&rsquo;s own agent tests, where models can run commands and work with files.</p><p>With thinking switched off the larger Qwen file fixed 40 of 64 functions on the first run. We compared the models task by task after the run. Thinking fixed 14 functions that Qwen missed. Qwen fixed seven that Thinking missed. With so few cases separating them, chance could explain the gap.</p><p>With thinking on, the larger Qwen file fixed 62 of 64 functions on the first run and the smaller file fixed 63 of 64. Mellum2.1 Thinking returned all 47 of its working repairs within 60 seconds each. The larger Qwen file returned 18 that quickly and the smaller file returned 17. With thinking on, we repeated only the first 32 functions for each Qwen file.</p><p>With thinking on, each Qwen file got 191 of the 192 booking decisions right. We set the difficulty using separate practice requests. The smaller Qwen file got every practice request right at every level we tried, so the test could not show whether another model could do better.</p>
+        </div>
+      </details>
+      <p class="checked">We ran each repair on hidden inputs. A separate program checked the answer key for the booking requests.</p>
+    </section>
+
+    <section id="more">
+      <h2>Read more</h2>
+      <ul class="links">
+        <li><a href="https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct"><div>Mellum2.1-12B-A2.5B-Instruct on Hugging Face<span>The maker&rsquo;s own page, with its own results.</span></div></a></li>
+        <li><a href="https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking"><div>Mellum2.1-12B-A2.5B-Thinking on Hugging Face<span>The maker&rsquo;s own page, with its own results.</span></div></a></li>
+        <li><a href="https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking-GGUF"><div>JetBrains&rsquo; own files for llama.cpp<span>The kind of file we ran. The Instruct files are in a sister folder.</span></div></a></li>
+        <li><a href="../qwen3-8-27b/"><div>Qwen3.8-27B<span>The larger model we ran beside it.</span></div></a></li>
+      </ul>
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fa">Graphometer is Grant Williams&rsquo;s project, at <a href="https://grantwilliams.ai">grantwilliams.ai</a> · <a href="../../about/">About</a></p>
+    <p>Graphometer is an independent lab. We ran these tests on our own machines and have no affiliation with JetBrains. This site is static. No cookies. No ads. Visit counts only.</p>
+    <p class="related-sites" style="margin-top:14px">Related sites: <a href="https://grantwilliams.ai">grantwilliams.ai</a> · <a href="https://hearth.grantwilliams.ai">The Hearth</a> · <a href="https://friendsof4o.com">Friends of 4o</a> · <a href="https://aisteward.ai">AI Steward</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

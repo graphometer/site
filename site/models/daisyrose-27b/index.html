@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our tests couldn’t tell DaisyRose-27B and Qwen apart</title>
+<meta name="description" content="DaisyRose-27B got all 192 room booking decisions right. Qwen missed one. On small Python repairs each model fixed a bug the other missed.">
+<link rel="canonical" href="https://graphometer.ai/models/daisyrose-27b/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Graphometer">
+<meta property="og:title" content="Our tests couldn’t tell DaisyRose-27B and Qwen apart">
+<meta property="og:description" content="DaisyRose-27B got all 192 room booking decisions right. Qwen missed one. On small Python repairs each model fixed a bug the other missed.">
+<meta property="og:url" content="https://graphometer.ai/models/daisyrose-27b/">
+<meta property="article:author" content="Grant Williams">
+<meta property="og:image" content="https://graphometer.ai/og/models.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphometer: Model guides">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://graphometer.ai/og/models.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#faf7f2; --ink:#141414; --red:#a6332e; --grey:#5f5a50; --pale:#efe9de; --line:#d9d2c4;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper)}
+  body{background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:19px; line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--ink); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible{outline:3px solid var(--red); outline-offset:3px; border-radius:2px}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px}
+  @media (max-width:520px){.wrap{padding:0 16px}}
+  .skip{position:absolute; left:-9999px; top:0; font-family:var(--sans); font-weight:800; font-size:14px;
+    background:var(--ink); color:var(--paper); padding:10px 18px; z-index:10}
+  .skip:focus{left:8px; top:8px}
+
+  /* masthead, slim */
+  .mast{background:var(--ink); color:var(--paper); padding:18px 0 0}
+  .mast .nameplate{display:flex; align-items:center; gap:14px; padding-bottom:16px; text-decoration:none; color:var(--paper)}
+  .mast .nameplate svg{width:44px; height:44px; flex:none}
+  .mast .wordmark{font-family:var(--sans); font-weight:900; letter-spacing:-.03em; font-size:30px; line-height:1}
+  .mast nav{border-top:2px solid var(--paper); display:flex; flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto; text-align:center; font-family:var(--sans); font-weight:800; font-size:13px;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--paper); text-decoration:none;
+    padding:13px 14px; border-left:1px solid #3a3a3a}
+  .mast nav a:first-child{border-left:0}
+  .mast nav a:hover, .mast nav a[aria-current]{background:var(--paper); color:var(--ink)}
+  .mast nav a:focus-visible{outline-color:var(--paper); outline-offset:-3px}
+  @media (max-width:620px){
+    .mast nav a{flex:1 1 40%; border-top:1px solid #3a3a3a}
+    .mast nav a:nth-child(-n+2){border-top:0}
+    .mast nav a:nth-child(odd){border-left:0}
+  }
+
+  /* top of the page: the card beside the headline */
+  .top{display:grid; grid-template-columns:330px minmax(0,1fr); gap:52px; align-items:start;
+    padding:44px 0 44px; border-bottom:3px solid var(--ink)}
+  @media (max-width:860px){.top{grid-template-columns:1fr; gap:30px; padding-top:30px}}
+  .label{font-family:var(--sans); font-size:12.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--red); margin-bottom:14px}
+  .label a{color:inherit; text-decoration:none}
+  .label a:hover{text-decoration:underline}
+  .top h1{font-family:var(--sans); font-weight:900; letter-spacing:-.03em; font-size:clamp(36px,5vw,62px);
+    line-height:1.02; margin-bottom:18px}
+  .top .standfirst{font-size:clamp(20px,2vw,23px); line-height:1.5; max-width:30em; margin-bottom:26px}
+  .short{border:2px solid var(--ink); background:#fffdf8; padding:20px 24px 12px; max-width:40em}
+  .short h2{font-family:var(--sans); font-size:13px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+    margin-bottom:10px}
+  .short ul{list-style:none}
+  .short li{position:relative; padding:0 0 12px 24px; font-size:18px; line-height:1.5}
+  .short li::before{content:""; position:absolute; left:0; top:.55em; width:10px; height:10px; background:var(--red)}
+  .byline{font-family:var(--sans); font-size:13.5px; font-weight:700; color:var(--grey); margin-top:18px}
+
+  /* the card */
+  .card{--c:#141414; background:#fffdf8; border:2px solid var(--ink); border-radius:18px; padding:12px;
+    box-shadow:8px 8px 0 var(--ink); max-width:360px}
+  @media (max-width:860px){.card{margin:0 auto; width:100%}}
+  .card .band{display:flex; justify-content:space-between; align-items:center; font-family:var(--sans);
+    font-size:12px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; padding:2px 6px 10px}
+  .card .band .no{color:var(--grey)}
+  .card .face{position:relative; background:var(--c); color:#fff; border-radius:10px; aspect-ratio:5/4;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; overflow:hidden}
+  .card .face svg{position:absolute; inset:0; width:100%; height:100%; opacity:.16}
+  .card .face .fam{position:relative; font-family:var(--sans); font-weight:800; font-size:16px; letter-spacing:.26em;
+    text-transform:uppercase; padding-left:.26em}
+  .card .face b{position:relative; font-family:var(--sans); font-weight:900; letter-spacing:-.05em; font-size:104px; line-height:.95}
+  .card .name{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:30px; line-height:1.1; margin:14px 6px 2px}
+  .card .pos{font-family:var(--sans); font-size:16px; font-weight:700; color:var(--grey); margin:0 6px 12px}
+  .card dl{border-top:2px solid var(--ink); margin:0 6px}
+  .card dl div{display:flex; justify-content:space-between; gap:14px; align-items:baseline; padding:9px 0;
+    border-bottom:1px solid var(--line)}
+  .card dl div:last-child{border-bottom:0}
+  .card .cardnote{font-family:var(--sans); font-size:12px; line-height:1.45; color:var(--grey); margin:10px 8px 4px; padding-top:9px; border-top:1px solid var(--line)}
+  .card dt{font-family:var(--sans); font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--grey); flex:none}
+  .card dd{font-family:var(--sans); font-size:15.5px; font-weight:800; text-align:right; line-height:1.3}
+
+  /* reading column */
+  .read{max-width:760px; padding-bottom:10px}
+  .read section{padding-top:46px}
+  .read h2{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:clamp(26px,3.2vw,36px);
+    line-height:1.08; margin-bottom:16px}
+  .read h2::before{content:""; display:inline-block; width:14px; height:14px; background:var(--red); margin-right:12px}
+  .read p{margin-bottom:16px}
+  .read h3{font-family:var(--sans); font-weight:800; font-size:20px; line-height:1.3; margin:0 0 6px}
+  .jobs{list-style:none}
+  .jobs li{border-top:1px solid var(--line); padding:16px 0}
+  .jobs li:last-child{border-bottom:1px solid var(--line)}
+  .jobs p{margin:0}
+  .catch{border-left:5px solid var(--ink); padding:2px 0 2px 20px; margin:0 0 26px}
+  .catch p{margin:0}
+  .quote{border:2px solid var(--ink); background:var(--ink); color:var(--paper); padding:26px 28px 22px}
+  .quote p{font-size:21px; line-height:1.5; font-style:italic; margin-bottom:12px}
+  .quote span{font-family:var(--sans); font-size:12.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:#c9c2b4}
+  details{border-top:1px solid var(--line)}
+  details:last-of-type{border-bottom:1px solid var(--line)}
+  summary{cursor:pointer; list-style:none; display:flex; align-items:center; min-height:54px; padding:8px 0;
+    font-family:var(--sans); font-weight:800; font-size:18px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+"; margin-left:auto; padding-left:14px; color:var(--red); font-size:26px; font-weight:700; line-height:1}
+  details[open] summary::after{content:"\2212"}
+  summary:hover{color:var(--red)}
+  details .in{padding:2px 0 16px}
+  details .in p{font-size:17.5px; margin-bottom:10px}
+  details table{border-collapse:collapse; width:100%; font-family:var(--sans); font-size:16px; margin:4px 0 12px}
+  details th, details td{text-align:left; padding:9px 12px 9px 0; border-bottom:1px solid var(--line); vertical-align:top}
+  details th{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--grey)}
+  .links{list-style:none}
+  .links li{border-top:1px solid var(--line)}
+  .links li:last-child{border-bottom:1px solid var(--line)}
+  .links a{display:flex; align-items:center; min-height:54px; padding:8px 0; font-family:var(--sans); font-weight:800;
+    font-size:17.5px; line-height:1.3; text-decoration:none}
+  .links a::after{content:"\2192"; margin-left:auto; padding-left:12px; color:var(--red)}
+  .links span{display:block; font-family:var(--serif); font-weight:400; font-size:16px; color:var(--grey)}
+  .checked{font-family:var(--sans); font-size:13.5px; font-weight:700; color:var(--grey); margin-top:14px}
+
+  footer{margin-top:64px; border-top:6px solid var(--ink); padding:36px 0 60px}
+  footer .fa{font-family:var(--sans); font-weight:800; font-size:16px; margin-bottom:16px}
+  footer p{font-size:14px; line-height:1.55; color:var(--grey); max-width:70ch; margin:0 0 10px}
+  .hazard{height:18px; margin:26px 0 0; background:repeating-linear-gradient(-45deg,#141414 0 16px,#f2c200 16px 32px)}
+  .card.caution{--c:#f2c200}
+  .card.caution .face{background:repeating-linear-gradient(-45deg,#141414 0 18px,#f2c200 18px 36px); color:#141414}
+  .card.caution .face .fam, .card.caution .face b{background:#f2c200; color:#141414; padding:0 .35em}
+  .card.caution .face b{line-height:1.05}
+  .card.caution .band .no{color:var(--red)}
+  .cautionstrip{display:flex; gap:14px; align-items:stretch; border:2px solid var(--ink); background:#fff6cf; margin:0 0 22px; max-width:40em; font-family:var(--sans); font-size:15px; font-weight:700; line-height:1.4}
+  .cautionstrip::before{content:""; flex:none; width:26px; background:repeating-linear-gradient(-45deg,#141414 0 8px,#f2c200 8px 16px)}
+  .cautionstrip p{margin:0; padding:11px 14px 11px 0}
+  .cautionstrip a{color:var(--ink)}
+  table.log{border-collapse:collapse; width:100%; max-width:46em; margin:6px 0 22px; font-size:17px}
+  table.log th{font-family:var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase; text-align:left; color:var(--grey); padding:8px 12px 8px 0; border-bottom:2px solid var(--ink)}
+  table.log td{vertical-align:top; padding:10px 12px 10px 0; border-bottom:1px solid var(--line)}
+  table.log td:first-child{font-family:var(--sans); font-weight:800; font-size:14px; white-space:nowrap; width:7.5em}
+
+.speed{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--ink,#141414);background:rgba(0,0,0,.04);font-size:15.5px;line-height:1.5}
+table.speeds td:nth-child(2){font-weight:700}
+@media(max-width:560px){table.speeds{font-size:13.5px}table.speeds th,table.speeds td{padding:8px 6px}table.speeds th:nth-child(2),table.speeds td:nth-child(2){display:none}table.speeds a{overflow-wrap:anywhere}table.speeds{table-layout:fixed;width:100%}table.speeds th:nth-child(1){width:46%}table.speeds th:nth-child(3){width:24%}table.speeds td{overflow-wrap:anywhere}table.speeds td:first-child,table.speeds td:first-child a{white-space:normal}}
+</style>
+<style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
+<meta name="author" content="Grant Williams">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/models/daisyrose-27b/#page","url":"https://graphometer.ai/models/daisyrose-27b/","name":"Our tests couldn’t tell DaisyRose-27B and Qwen apart","dateModified":"2026-11-30","description":"DaisyRose-27B got all 192 room booking decisions right. Qwen missed one. On small Python repairs each model fixed a bug the other missed.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/models.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to the guide</a>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mastrow">
+    <a class="nameplate" href="../../">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
+        <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+        <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+      </svg>
+      <span class="wordmark">Graphometer</span>
+    </a>
+    <a class="mastsearch" href="../../search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="../../models/" aria-current="true">Model guides</a>
+      <a href="../../studies/">Studies</a>
+      <a href="../../incident-reports/">Incident reports</a>
+      <a href="../../robots/">Robots</a>
+      <a href="../../tools/">Tools</a>
+      <a href="../../downloads/">Downloads</a>
+      <a href="../../method/">Method</a>
+      <a href="../../about/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" itemscope itemtype="https://schema.org/Article">
+
+  <div class="top">
+
+    <div class="card" style="--c:#5b3a5e" aria-label="DaisyRose-27B at a glance">
+      <div class="band"><span>RadixArk</span><span class="no">No. 56</span></div>
+      <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">DaisyRose</span><b>27B</b></div>
+      <p class="name">DaisyRose-27B</p>
+      <p class="pos">No clear winner on bookings or Python fixes</p>
+      <dl>
+        <div><dt>Test</dt><dd>Room booking decisions and small Python repairs</dd></div>
+        <div><dt>Model files</dt><dd>DaisyRose, 17.69 GB. Qwen, 17.56 GB.</dd></div>
+        <div><dt>Ran on</dt><dd>One RTX 5090 with 32 GB. We measured memory after loading. Peak use and the smallest card that can run DaisyRose are still unknown.</dd></div>
+        <div><dt>License</dt><dd>Apache 2.0</dd></div>
+      </dl>
+    </div>
+
+    <div>
+      <p class="label"><a href="../">Model guides</a> · RadixArk · At home</p>
+      <h1 itemprop="headline">Our tests couldn’t tell DaisyRose-27B and Qwen apart</h1>
+      <p class="standfirst">RadixArk built DaisyRose-27B on Qwen3.8-27B for jobs that take many steps. We asked both models to choose meeting rooms and fix short Python functions. Neither test tells you how DaisyRose would handle a long project on its own.</p>
+      <div class="short">
+        <h2>In short</h2>
+        <ul>
+          <li><strong>What it took to run DaisyRose at home.</strong> On our 32 GB RTX 5090 graphics card, we ran the 17.69 GB version of DaisyRose that RadixArk recommends. With DaisyRose loaded, the whole card typically had 21.4 GiB in use. That included other programs. A GiB is slightly larger than a GB. The typical wait for a booking decision was 34.2 seconds with DaisyRose and about the same with Qwen. Half the answers came back quicker and half took longer.</li>
+          <li><strong>Qwen left little room for a higher booking score.</strong> The 17.56 GB version of Qwen got every practice request right at every difficulty we tried. Then we gave both models 192 new requests. Each request came with a list of available rooms. DaisyRose got all 192 decisions right. Qwen got 191 right.</li>
+          <li><strong>Working Python fixes took longer.</strong> DaisyRose fixed all of the first 32 functions we gave it. The typical wait for those working fixes was 90.6 seconds, about a minute and a half. Across all 64 functions on the first try, DaisyRose returned 62 working fixes and Qwen returned 63. Each fixed something the other missed.</li>
+        </ul>
+      </div>
+      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span>, who runs Graphometer · Facts checked 30 November 2026</p>
+    </div>
+
+  </div>
+
+  <div class="read">
+
+
+    <section id="good">
+      <h2>What our tests showed</h2>
+      <div class="catch">
+        <h3>The models disagreed on one booking request</h3>
+        <p>A customer wanted to move an existing booking. DaisyRose chose the only slot that met the rules (R5481). Qwen also tried to move the booking but chose R1065. Nothing was actually booked. When several slots tied, both models asked the customer to choose.</p>
+      </div>
+    </section>
+
+    <section id="wrong">
+      <h2>What to watch for</h2>
+      <div class="catch">
+        <h3>Even code that runs can be wrong</h3>
+        <p>DaisyRose spent 387 seconds on a function with a single bug. The code it sent back ran but gave the wrong answer on an input we had kept hidden. That was one of the two first-try repairs that failed.</p>
+      </div>
+      <div class="catch">
+        <h3>What can we tell about the extra training?</h3>
+        <p>RadixArk gave DaisyRose extra training. Both models use rounded numbers to save space, but they keep more detail in different places. They also give the program different instructions for laying out a conversation. We didn&rsquo;t measure whether those instructions affected the answers. These scores can&rsquo;t tell us what the extra training changed on its own.</p>
+      </div>
+      <p>We did not test code in languages other than Python or ask the models to interpret pictures.</p>
+    </section>
+
+    <section id="facts">
+      <h2>The facts</h2>
+      <details>
+        <summary>How did the booking test work?</summary>
+        <div class="in">
+          <p>Each request came with a list of rooms and rules about things like cost and duration. To earn credit the model had to act for the right customer and choose the right slot. If no slot qualified or several tied, it had to hold off and say why. Before scoring, we chose which version of Qwen to compare with DaisyRose. Each model got one try per request.</p><table><tr><th>Decisions right</th><th>DaisyRose</th><th>Qwen</th></tr><tr><td>First set</td><td>96 of 96</td><td>95 of 96</td></tr><tr><td>Second set</td><td>96 of 96</td><td>96 of 96</td></tr><tr><td>Both sets</td><td>192 of 192</td><td>191 of 192</td></tr></table><p>Even a perfect run leaves room for misses on new cases. For requests made and run the same way, we estimate 98.1% to 100.0% correct for DaisyRose and 97.1% to 100.0% for Qwen. Over many such tests, at least 95% of the ranges calculated this way would include the true success rate.</p><p>On 48 separate requests both models looked up the available slots themselves and made the right decision every time.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How many working fixes came back by each deadline?</summary>
+        <div class="in">
+          <p>We put bugs in short Python functions built from eight patterns. The broken code still passed the examples we showed the models. Each model had to read the written rules and send back a function that worked on every input we kept hidden.</p><table><tr><th>First try</th><th>By 10 seconds</th><th>By 30 seconds</th><th>By 60 seconds</th><th>At the end</th></tr><tr><td>DaisyRose</td><td>0</td><td>2</td><td>11</td><td>62 of 64</td></tr><tr><td>Qwen</td><td>0</td><td>1</td><td>17</td><td>63 of 64</td></tr></table><p>We asked for fresh fixes for the first 32 functions. DaisyRose went from 32 working fixes on those tasks to 31 on the repeat. Qwen went from 31 to 29. One more working fix on the first try is too little to choose a model by.</p>
+        </div>
+      </details>
+      <details>
+        <summary>How fast did DaisyRose write on this setup?</summary>
+        <div class="in">
+          <p>On the Python repairs DaisyRose typically wrote 74 tokens (words or parts of words) per second. We timed every attempt, including the repeat. The clock started when we sent the question. The count included the model&rsquo;s written thinking as well as the code. We sent one request at a time.</p><p>We ran both models in llama.cpp, a program for running models on your own computer. Each used its default extra-high setting for thinking through a problem. There was room for 65,536 tokens in total, including the question. Within that space the model could use up to 49,152 tokens to think and answer. No reply reached that limit.</p>
+        </div>
+      </details>
+      <details>
+        <summary>Which version of DaisyRose did RadixArk test?</summary>
+        <div class="in">
+          <p>RadixArk says it used “reinforcement learning only”, meaning DaisyRose learned from rewards. The maker describes “about 1,200 curated long-horizon agent tasks”, jobs where the model works through many steps. Its published scores are for the full-size model. We ran its recommended compressed file (Q4_K_XL) beside Unsloth&rsquo;s 17.56 GB compressed copy of Qwen3.8-27B (UD-Q4_K_XL). We did not run any of RadixArk&rsquo;s tests.</p>
+        </div>
+      </details>
+      <p class="checked">Graphometer checked the booking answer key with a separate program and ran the proposed fixes on hidden inputs. RadixArk supplied the description of its training.</p>
+    </section>
+
+    <section id="more">
+      <h2>Read more</h2>
+      <ul class="links">
+        <li><a href="https://huggingface.co/RadixArk/DaisyRose-27B"><div>DaisyRose-27B on Hugging Face<span>The maker&rsquo;s own page, with its own results.</span></div></a></li>
+        <li><a href="https://huggingface.co/RadixArk/DaisyRose-27B-GGUF"><div>RadixArk&rsquo;s files for llama.cpp<span>The kind of file we ran.</span></div></a></li>
+        <li><a href="../qwen3-8-27b/"><div>Qwen3.8-27B<span>The model DaisyRose is built from, and our yardstick here.</span></div></a></li>
+        <li><a href="../ternary-bonsai-2-5-27b/"><div>Ternary Bonsai 2.5 27B<span>A much smaller model built on Qwen3.8-27B that we ran on the same tests.</span></div></a></li>
+      </ul>
+    </section>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fa">Graphometer is Grant Williams&rsquo;s project, at <a href="https://grantwilliams.ai">grantwilliams.ai</a> · <a href="../../about/">About</a></p>
+    <p>Graphometer is independent of RadixArk. We tested DaisyRose on our own desktop. This site is static. No cookies. No ads. Visit counts only.</p>
+    <p class="related-sites" style="margin-top:14px">Related sites: <a href="https://grantwilliams.ai">grantwilliams.ai</a> · <a href="https://hearth.grantwilliams.ai">The Hearth</a> · <a href="https://friendsof4o.com">Friends of 4o</a> · <a href="https://aisteward.ai">AI Steward</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
