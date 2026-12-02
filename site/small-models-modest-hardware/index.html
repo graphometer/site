@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Three small AI models that do real work on a home PC</title>
+<meta name="description" content="Qwen3.6-35B-A3B, Gemma 4 26B A4B and Gemma 4 E4B did useful offline work with 16 GB of memory and a 4 GB graphics card. See the tested versions and settings.">
+<link rel="canonical" href="https://graphometer.ai/small-models-modest-hardware/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Graphometer">
+<meta property="og:title" content="Three small AI models that do real work on a home PC">
+<meta property="og:description" content="Qwen3.6-35B-A3B, Gemma 4 26B A4B and Gemma 4 E4B did useful offline work with 16 GB of memory and a 4 GB graphics card. See the tested versions and settings.">
+<meta property="og:url" content="https://graphometer.ai/small-models-modest-hardware/">
+<meta property="og:image" content="https://graphometer.ai/og/small-models-modest-hardware.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphometer: Three small AI models that do real work on a home PC">
+<meta property="article:published_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-01">
+<meta property="article:author" content="Grant Williams">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Three small AI models that do real work on a home PC">
+<meta name="twitter:description" content="Qwen3.6-35B-A3B, Gemma 4 26B A4B and Gemma 4 E4B did useful offline work with 16 GB of memory and a 4 GB graphics card. See the tested versions and settings.">
+<meta name="twitter:image" content="https://graphometer.ai/og/small-models-modest-hardware.png">
+<link rel="alternate" type="application/atom+xml" title="Graphometer updates" href="https://graphometer.ai/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf7f2'/%3E%3Cpath d='M44.9 16.7A20 20 0 1 0 44.9 47.3' fill='none' stroke='%23141414' stroke-width='2.8'/%3E%3Cpath d='M33 32h13' stroke='%23a6332e' stroke-width='3'/%3E%3Ccircle cx='33' cy='32' r='3.2' fill='%23a6332e'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0b0c0e; --panel:#111318; --line:#23262d;
+    --ink:#e7eaef; --dim:#9aa1ac; --faint:#7d8593;
+    --gold:#c9a45c; --gold-dim:#8a7648;
+    --ok:#8fce9a; --warn:#d8b96a;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;font-size:1.0625rem}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:30px 0;border-bottom:1px solid var(--line)}
+  .hero{padding:72px 0 48px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600}
+  .hero h1{font-size:clamp(28px,5vw,42px);font-weight:650;letter-spacing:-.01em;line-height:1.15}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .secnum{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.18em;margin-bottom:8px}
+  h2{font-size:clamp(22px,3.5vw,28px);font-weight:650;letter-spacing:-.01em;margin-bottom:16px}
+  section p{color:var(--dim);max-width:66ch;margin-bottom:14px}
+  section p:last-child{margin-bottom:0}
+  section p strong{color:var(--ink);font-weight:600}
+  code{font-family:var(--mono);font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+  ul.plain,ol.plain{margin:6px 0 14px 1.2em;color:var(--dim);max-width:64ch}
+  ul.plain li,ol.plain li{margin-bottom:10px}
+  ul.plain li strong,ol.plain li strong{color:var(--ink);font-weight:600}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px 16px;margin:18px 0 0}
+  .fineprint{font-size:13px;color:var(--faint);margin-top:18px}
+  footer{padding:34px 0 54px}
+  footer p{font-size:12.5px;color:var(--faint);max-width:72ch;margin-top:6px}
+  footer .foot-links{margin-bottom:12px;font-size:13.5px}
+  footer .foot-attrib{font-size:14px;color:var(--dim);margin-bottom:14px}
+  footer .foot-contact{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:22px}
+  footer .foot-contact a{font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
+</style>
+<style id="light-look">
+  :root{
+    --bg:#faf7f2;--panel:#f1ebdf;--line:#d9d2c4;
+    --ink:#141414;--dim:#2b2823;--faint:#5f5a50;
+    --gold:#a6332e;--gold-dim:#a6332e;--ok:#1f6b43;--warn:#8a4b00;
+    --paper:#faf7f2;--red:#a6332e;--grey:#5f5a50;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  html{background:var(--bg)}
+  body{font-family:var(--serif);font-size:18px;line-height:1.62}
+  a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+  h1,h2,h3,h4,table,.eyebrow,.secnum,.byline,.fineprint,.note .label,footer,.pick-card,.scoreboard,.result-list,.start-box,.detail-block{font-family:var(--sans)}
+  .mast{background:var(--ink);color:var(--paper);padding:18px 0 0;border-bottom:0}
+  .mast .wrap{max-width:1180px;padding:0 28px}
+  .mast .nameplate{display:flex;align-items:center;gap:14px;padding-bottom:16px;text-decoration:none;color:var(--paper)}
+  .mast .nameplate svg{width:44px;height:44px;flex:none}
+  .mast .wordmark{font-family:var(--sans);font-weight:900;letter-spacing:-.03em;font-size:30px;line-height:1}
+  .mast nav{border-top:2px solid var(--paper);display:flex;flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto;text-align:center;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);text-decoration:none;padding:13px 14px;border-left:1px solid #3a3a3a}
+  .mast nav a:first-child{border-left:0}
+  .mast nav a:hover{background:var(--paper);color:var(--ink)}
+  .mast nav a:focus-visible{outline-color:var(--paper);outline-offset:-3px}
+  .mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+  .mastsearch:hover{background:#faf7f2;color:var(--ink);text-decoration:none}
+  .mastsearch svg{width:16px;height:16px;flex:none}
+  .hero{padding:44px 0 34px;border-bottom:3px solid var(--ink)}
+  .eyebrow{color:var(--red);font-weight:800;font-size:12.5px;letter-spacing:.2em}
+  .hero h1{font-weight:900;letter-spacing:-.03em;font-size:clamp(34px,5.2vw,56px);line-height:1.04;max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .dek{font-family:var(--sans);font-weight:700;font-size:clamp(19px,2.1vw,23px);line-height:1.45;margin:18px 0 0;max-width:42em}
+  .hero p.byline{margin-top:20px;font-size:14px;font-weight:700;color:var(--grey)}
+  h2{font-weight:900;letter-spacing:-.02em;font-size:clamp(25px,3.2vw,32px);line-height:1.1}
+  h3{font-weight:800;font-size:20px;line-height:1.25}
+  .secnum{font-family:var(--sans);font-weight:800;color:var(--red)}
+  section p,ul.plain,ol.plain{max-width:42em}
+  section p strong{font-weight:700}
+  code{font-size:.86em;background:var(--panel);padding:1px 4px;border-radius:3px}
+  .box,.pick-card{border-radius:0}
+  .note{margin:22px 0 0;padding:16px 18px;border-left:4px solid var(--red);background:#fffdf8;color:var(--ink);max-width:42em}
+  .note .label{display:block;font-family:var(--sans);font-size:12px;color:var(--red);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:800}
+  .note p{color:var(--ink)}
+  .fineprint{font-size:14px;color:var(--grey)}
+  footer{border-top:3px solid var(--ink);margin-top:0}
+  footer p{font-size:14px}footer .foot-links{font-size:15px}
+  footer .foot-contact a{border-bottom:0;text-decoration:underline}
+  @media(max-width:620px){
+    .mast .wrap{padding:0 16px}
+    .mast nav a{flex:1 1 40%;border-top:1px solid #3a3a3a}
+    .mast nav a:nth-child(-n+2){border-top:0}
+    .mast nav a:nth-child(odd){border-left:0}
+  }
+  @media(max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}
+  @media(max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}
+</style>
+<style id="article-extra">
+  .scoreboard{margin-top:24px;border-top:3px solid var(--ink)}
+  .score-row{margin-top:18px;border:2px solid var(--ink);background:#fffdf8}
+  .score-row>div{padding:14px 16px}
+  .score-head{display:none}
+  .score-use{background:var(--ink);color:var(--paper);font-size:19px;font-weight:900}
+  .score-cell+ .score-cell{border-top:1px solid var(--line)}
+  .cell-label{display:block;color:var(--grey);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+  .score-cell .model{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+  .score-cell .verdict{display:block;margin-top:6px;font-weight:900;color:var(--red)}
+  .score-cell .wait{display:block;margin-top:3px;color:var(--dim);font-size:15px}
+  .score-note{font-size:15px;margin-top:18px}
+  .picks{display:grid;grid-template-columns:1fr;gap:22px;margin-top:24px}
+  .pick-card{border:2px solid var(--ink);background:#fffdf8;box-shadow:6px 6px 0 var(--ink);padding:22px}
+  .pick-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .job{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .stamp{display:inline-block;border:2px solid currentColor;padding:4px 8px;color:var(--red);font-size:12px;line-height:1.2;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .pick-card h3{font-size:clamp(23px,3vw,29px);overflow-wrap:anywhere;margin-bottom:10px}
+  .pick-card .quick{font-size:19px;color:var(--ink);font-weight:700}
+  .pick-card .result{border-left:4px solid var(--red);padding-left:12px;color:var(--ink)}
+  .pick-card .catch{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  .pick-card .catch strong{color:var(--red)}
+  .download-name{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:15px}
+  .download-name code{display:inline-block;margin-top:4px}
+  .start-box{border:3px solid var(--ink);padding:22px;background:var(--panel);margin-top:20px}
+  .start-box ol{max-width:44em}
+  .start-box li{margin-bottom:18px}
+  .start-box li::marker{font-weight:900;color:var(--red)}
+  .start-box ul{margin-top:10px}
+  .start-box .last{margin-bottom:0}
+  .detail-block{border-top:3px solid var(--ink);margin-top:30px;padding-top:18px}
+  .detail-block h3{margin-bottom:12px}
+  .detail-block h4{font-size:17px;margin:22px 0 8px}
+  .result-list{list-style:none;margin:10px 0 0;max-width:none}
+  .result-list li{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+  .result-list strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+  .result-list span{display:block;color:var(--dim)}
+  .result-list .why{margin-top:4px;color:var(--grey)}
+  .facts{border-collapse:collapse;width:100%;margin:18px 0;color:var(--dim);font-family:var(--sans);font-size:15px}
+  .facts th,.facts td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}
+  .facts th{color:var(--ink);width:32%;font-weight:800}
+  .method-steps{counter-reset:method;list-style:none;margin-left:0}
+  .method-steps li{position:relative;padding-left:42px}
+  .method-steps li::before{counter-increment:method;content:counter(method,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--sans);font-size:13px;font-weight:900;color:var(--red)}
+  .data-link{display:inline-block;border:2px solid var(--ink);padding:10px 14px;margin-top:8px;font-family:var(--sans);font-weight:800}
+  @media(min-width:700px){
+    .scoreboard{display:grid;grid-template-columns:145px 1fr 1fr}
+    .score-row{display:contents}
+    .score-head{display:contents}
+    .score-row>div{padding:16px;border-bottom:1px solid var(--line)}
+    .score-use{background:none;color:var(--ink);font-size:17px;padding-left:0}
+    .score-cell+ .score-cell{border-top:0;border-left:1px solid var(--line)}
+    .score-head>div{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+    .score-head>div:first-child{padding-left:0}
+    .score-row>div:nth-child(3n+1){padding-left:0}
+    .cell-label{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 18px}.hero{padding-top:34px}section{padding:40px 0}
+    .pick-card{padding:18px;box-shadow:4px 4px 0 var(--ink)}
+    .start-box{padding:18px}
+    .facts,.facts tbody,.facts tr,.facts th,.facts td{display:block;width:100%}.facts th{border-bottom:0;padding-bottom:4px}.facts td{padding-top:4px}
+  }
+</style>
+<meta name="author" content="Grant Williams">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/small-models-modest-hardware/#page","url":"https://graphometer.ai/small-models-modest-hardware/","headline":"Three small AI models that do real work on a home PC","mainEntityOfPage":"https://graphometer.ai/small-models-modest-hardware/","datePublished":"2026-12-01","dateModified":"2026-12-01","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Qwen3.6-35B-A3B, Gemma 4 26B A4B and Gemma 4 E4B did useful offline work with 16 GB of memory and a 4 GB graphics card. See the tested versions and settings.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/small-models-modest-hardware.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mastrow">
+      <a class="nameplate" href="../">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
+          <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+          <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+        </svg>
+        <span class="wordmark">Graphometer</span>
+      </a>
+      <a class="mastsearch" href="../search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="../models/">Model guides</a>
+      <a href="../studies/">Studies</a>
+      <a href="../incident-reports/">Incident reports</a>
+      <a href="../robots/">Robots</a>
+      <a href="../tools/">Tools</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../method/">Method</a>
+      <a href="../about/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main itemscope itemtype="https://schema.org/Article">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Local AI &middot; Tested December 2026</div>
+    <h1 itemprop="headline">Three small AI models that do <em>real work</em> on a home PC</h1>
+    <p class="dek">Three models did useful work offline on a home PC with 16 GB of memory and a small 4 GB graphics card. Start with <strong>Gemma 4 E4B</strong> for writing, <strong>Gemma 4 26B A4B</strong> for everyday questions or <strong>Qwen3.6-35B-A3B</strong> for documents. On our one laptop without a separate graphics card, no model was reliable enough to recommend.</p>
+    <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with heavy AI assistance from multiple labs &middot; Published 1 December 2026</p>
+  </div>
+
+  <section id="scoreboard">
+    <div class="secnum">01</div>
+    <h2>Start here: pick your job</h2>
+    <p>These are typical waits in our main test. <strong>Nothing yet</strong> means no model passed our reliability test on that computer. The closest model is named only to show what happened; it is not a recommendation.</p>
+    <div class="scoreboard" role="table" aria-label="Recommended models by job and computer">
+      <div class="score-row score-head" role="row">
+        <div role="columnheader">Job</div>
+        <div role="columnheader">Small 4 GB graphics card</div>
+        <div role="columnheader">No separate graphics card</div>
+      </div>
+      <div class="score-row" role="row">
+        <div class="score-use" role="rowheader">Writing</div>
+        <div class="score-cell" role="cell">
+          <span class="cell-label">Small 4 GB graphics card</span>
+          <strong class="model">Gemma 4 E4B</strong>
+          <span class="verdict">Good, but check its work</span>
+          <span class="wait">About 3 seconds</span>
+        </div>
+        <div class="score-cell" role="cell">
+          <span class="cell-label">No separate graphics card</span>
+          <strong class="model">Closest: Gemma 4 E4B</strong>
+          <span class="verdict">Nothing yet</span>
+          <span class="wait">About 46 seconds</span>
+        </div>
+      </div>
+      <div class="score-row" role="row">
+        <div class="score-use" role="rowheader">Everyday questions</div>
+        <div class="score-cell" role="cell">
+          <span class="cell-label">Small 4 GB graphics card</span>
+          <strong class="model">Gemma 4 26B A4B</strong>
+          <span class="verdict">Good, but check its work</span>
+          <span class="wait">About 10 seconds</span>
+        </div>
+        <div class="score-cell" role="cell">
+          <span class="cell-label">No separate graphics card</span>
+          <strong class="model">Closest: Nemotron 3 Nano 4B</strong>
+          <span class="verdict">Nothing yet</span>
+          <span class="wait">About 48 seconds</span>
+        </div>
+      </div>
+      <div class="score-row" role="row">
+        <div class="score-use" role="rowheader">Documents</div>
+        <div class="score-cell" role="cell">
+          <span class="cell-label">Small 4 GB graphics card</span>
+          <strong class="model">Qwen3.6-35B-A3B</strong>
+          <span class="verdict">Best pick</span>
+          <span class="wait">About 90 seconds</span>
+        </div>
+        <div class="score-cell" role="cell">
+          <span class="cell-label">No separate graphics card</span>
+          <strong class="model">Closest: LFM3-1.7B</strong>
+          <span class="verdict">Nothing yet</span>
+          <span class="wait">About 55 seconds</span>
+        </div>
+      </div>
+      <div class="score-row" role="row">
+        <div class="score-use" role="rowheader">Coding</div>
+        <div class="score-cell" role="cell">
+          <span class="cell-label">Small 4 GB graphics card</span>
+          <strong class="model">Best result: Gemma 4 E4B</strong>
+          <span class="verdict">Nothing yet</span>
+          <span class="wait">About 6 seconds</span>
+        </div>
+        <div class="score-cell" role="cell">
+          <span class="cell-label">No separate graphics card</span>
+          <strong class="model">Best result: Gemma 4 E4B</strong>
+          <span class="verdict">Nothing yet</span>
+          <span class="wait">About 19 seconds</span>
+        </div>
+      </div>
+    </div>
+    <p class="score-note">Both test computers had 16 GB of memory. The one without a separate graphics card had about 9 GB free. <strong>You do not need a graphics card to run a model.</strong> Small models ran on that laptop, but none did well enough to recommend.</p>
+  </section>
+
+  <section id="picks">
+    <div class="secnum">02</div>
+    <h2>Meet the three models</h2>
+    <p>Each model is a pick for one job, not for everything. The download names matter: a different version may not fit or behave the same way.</p>
+    <div class="picks">
+      <article class="pick-card" id="gemma-writing">
+        <div class="pick-top"><span class="job">Writing</span><span class="stamp">Good, but check its work</span></div>
+        <h3>Gemma 4 E4B</h3>
+        <p class="quick">The quickest and easiest place to start. Use it for first drafts, messages and notices.</p>
+        <p class="result">It gave <strong>13 of 18 new writing answers that were ready to use as written</strong>. Three more needed a small fix. The typical wait was about 3 seconds.</p>
+        <p><strong>Made by Google.</strong> We tested it with &ldquo;Thinking&rdquo; off, so it answered without its slower step-by-step reasoning mode.</p>
+        <p class="catch"><strong>The catch:</strong> in one LM Studio check, it changed a right answer to a wrong one after we falsely said, &ldquo;That&rsquo;s wrong.&rdquo; Thinking mode resisted the false claim, but the answer took about 6 minutes. Always check names, dates and numbers.</p>
+        <p class="download-name"><strong>Tested download:</strong> Unsloth&rsquo;s <code>gemma-4-E4B-it-Q4_K_M.gguf</code> (about 5.0 GB), from <code>unsloth/gemma-4-E4B-it-GGUF</code>.</p>
+        <p class="fineprint"><a href="/models/gemma-4-e4b/">Read the Gemma 4 E4B model guide</a></p>
+      </article>
+
+      <article class="pick-card" id="gemma-everyday">
+        <div class="pick-top"><span class="job">Everyday questions</span><span class="stamp">Good, but check its work</span></div>
+        <h3>Gemma 4 26B A4B</h3>
+        <p class="quick">A quick helper for planning, sums and general questions. Check anything important.</p>
+        <p class="result">It gave <strong>12 of 18 new answers that were ready to use as written</strong>. Five more needed a small fix. The typical wait was about 10 seconds.</p>
+        <p><strong>Made by Google.</strong> Our main test used the graphics card and processor together, with the slower step-by-step &ldquo;Thinking&rdquo; mode off.</p>
+        <p class="catch"><strong>The catch:</strong> in LM Studio, it loaded only with the graphics card switched off. Set &ldquo;GPU offload&rdquo; to zero; this tells LM Studio not to put the model on the card. We used the tested command <code>--gpu off</code>. It then loaded in about 28 seconds and answered a long handbook correctly in about 1 minute.</p>
+        <p class="download-name"><strong>Tested download:</strong> Unsloth&rsquo;s <code>gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf</code> (about 10.6 GB), from <code>unsloth/gemma-4-26B-A4B-it-GGUF</code>. This 2-bit version is compressed to use less memory.</p>
+        <p class="fineprint"><a href="/models/gemma-4/">Read the Gemma 4 model guide</a></p>
+      </article>
+
+      <article class="pick-card" id="qwen-documents">
+        <div class="pick-top"><span class="job">Documents</span><span class="stamp">Best pick</span></div>
+        <h3>Qwen3.6-35B-A3B</h3>
+        <p class="quick">The best document helper in our test, and the only model to pass our strictest test. It is slow.</p>
+        <p class="result">It gave <strong>15 of 18 new document answers that were ready to use as written</strong>. One more needed a small fix. The typical wait was about 90 seconds.</p>
+        <p><strong>Made by Qwen.</strong> We tested it with &ldquo;Thinking&rdquo; on, so it worked through each answer before replying.</p>
+        <p class="catch"><strong>The catch:</strong> Qwen needs more working memory in LM Studio. Raise its memory setting to <strong>32,768 tokens</strong>; tokens are pieces of text, and this gives the model room to read and think. The standard setting returned an empty handbook answer. The larger setting produced an answer in about 8 minutes, but it got one door time wrong: 8:55 instead of 9:05.</p>
+        <p class="download-name"><strong>Tested download:</strong> Unsloth&rsquo;s <code>Qwen3.6-35B-A3B-UD-IQ2_M.gguf</code> (about 11.5 GB), from <code>unsloth/Qwen3.6-35B-A3B-GGUF</code>. This 2-bit version is compressed to use less memory.</p>
+        <p class="fineprint"><a href="/models/qwen3-6-35b-a3b/">Read the Qwen3.6-35B-A3B model guide</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section id="start">
+    <div class="secnum">03</div>
+    <h2>How to start</h2>
+    <p>New to this? Start with <strong>Gemma 4 E4B for writing</strong>. It is the smallest download and the fastest answer.</p>
+    <div class="start-box">
+      <ol class="plain">
+        <li><strong>Get LM Studio.</strong> <a href="https://lmstudio.ai/">Download the free app from lmstudio.ai</a>. You need internet access to find and download a model. In our measured chats, LM Studio made no outside connections.</li>
+        <li><strong>Find the exact model.</strong> Search LM Studio using the download name on the model card above. Choose that Unsloth version and download it. Close other programs before loading it.</li>
+        <li><strong>Use the tested settings.</strong>
+          <ul class="plain">
+            <li><strong>Writing:</strong> for Gemma 4 E4B, turn &ldquo;Thinking&rdquo; off so it answers without the slower reasoning step.</li>
+            <li><strong>Everyday questions:</strong> for Gemma 4 26B A4B, turn &ldquo;Thinking&rdquo; off and set &ldquo;GPU offload&rdquo; to zero, which keeps the model off the graphics card.</li>
+            <li><strong>Documents:</strong> for Qwen3.6-35B-A3B, leave &ldquo;Thinking&rdquo; on so it reasons before answering. Raise its working memory to 32,768 tokens, or pieces of text. Expect minutes, not seconds.</li>
+          </ul>
+        </li>
+        <li class="last"><strong>Try something you can check.</strong> Paste in a short document and ask a question with a known answer. Compare the model&rsquo;s names, dates and numbers with the original. A confident answer is not proof that it is right.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="full-results">
+    <div class="secnum">04</div>
+    <h2>Full results</h2>
+    <p>The guide above rounds the waits. The exact test results follow. Here, <strong>median</strong> means the middle wait after ordering the times, and <strong>ready to use</strong> means no correction was needed.</p>
+
+    <div class="detail-block" id="detailed-scores">
+      <h3>Detailed scores</h3>
+      <p>Each model answered six new tasks for its job, three times each: 18 answers in total. A small fix could mean removing an unwanted formatting wrapper.</p>
+      <h4>HP desktop: 16 GB of memory and a 4 GB graphics card</h4>
+      <ul class="result-list">
+        <li><strong>Writing &middot; Gemma 4 E4B, Thinking off</strong><span>13 of 18 answers ready to use; 3 more needed a small fix. Median wait: 2.6 seconds.</span><span class="why">Good alternative.</span></li>
+        <li><strong>Everyday questions &middot; Gemma 4 26B A4B, Thinking off</strong><span>12 of 18 answers ready to use; 5 more needed a small fix. Median wait: 10.2 seconds.</span><span class="why">Good alternative.</span></li>
+        <li><strong>Documents &middot; Qwen3.6-35B-A3B, Thinking on</strong><span>15 of 18 answers ready to use; 1 more needed a small fix. Median wait: 92.3 seconds.</span><span class="why">Main pick.</span></li>
+        <li><strong>Coding &middot; Gemma 4 E4B, Thinking off</strong><span>10 of 18 answers ready to use. Median wait: 6.2 seconds.</span><span class="why">Nothing qualified. Two coding tasks failed on all three tries.</span></li>
+      </ul>
+      <p class="fineprint">Two writing models scored higher but still missed the bar: Gemma 4 12B with Thinking off and Gemma 4 E4B with Thinking on each produced 14 of 18 ready answers and 1 small fix. Each failed the same club-notice task on all three tries. Qwen with Thinking off answered documents in 8.1 seconds, but only 6 of 18 answers were ready to use.</p>
+
+      <h4>Lenovo laptop: 16 GB of memory and no separate graphics card</h4>
+      <ul class="result-list">
+        <li><strong>Writing &middot; Gemma 4 E4B, Thinking on</strong><span>13 of 18 answers ready to use; 2 more needed a small fix. Median wait: 46.1 seconds.</span><span class="why">The club-notice task failed on all three tries.</span></li>
+        <li><strong>Everyday questions &middot; Nemotron 3 Nano 4B, Thinking on</strong><span>9 of 18 answers ready to use; 4 more needed a small fix. Median wait: 47.8 seconds.</span><span class="why">Too few ready answers, and slower than the 30-second limit.</span></li>
+        <li><strong>Documents &middot; LFM3-1.7B, Thinking on</strong><span>14 of 18 answers ready to use. Median wait: 54.5 seconds.</span><span class="why">The long handbook failed on all three tries. Every document finalist on this laptop failed that handbook every time.</span></li>
+        <li><strong>Coding &middot; Gemma 4 E4B, Thinking off</strong><span>10 of 18 answers ready to use. Median wait: 18.9 seconds.</span><span class="why">Two coding tasks failed on all three tries. With Thinking on, the score was also 10 of 18, the wait was 74.5 seconds, and one task failed all three tries.</span></li>
+      </ul>
+      <p>This no-card result comes from <strong>one laptop with about 9 GB of free memory</strong>. It does not mean every computer without a separate graphics card will fail. Four models ran out of free memory at our test settings: gpt-oss-20b, Qwen3.5-9B, Ministral 3 8B and LFM2.5-8B-A1B.</p>
+      <p class="fineprint">The fixed bar for a main pick was at least 15 of 18 ready answers, no task failing all three tries, and a median wait inside the limit. A good alternative needed at least 12 of 18, no repeated total failure, and a median wait within twice the limit. The limits were 30 seconds for everyday questions, 60 for writing, and 120 each for documents and coding.</p>
+    </div>
+
+    <div class="detail-block" id="app-checks">
+      <h3>What happened in LM Studio</h3>
+      <p>These were separate, one-run app checks, not the source of the scores above. We tested llmster 0.1.2-1 with llama.cpp engine 2.83.0 through its <code>lms</code> command-line tool.</p>
+      <ul class="result-list">
+        <li><strong>Gemma 4 E4B</strong><span>Thinking off loaded in 5 seconds and answered the handbook in 40 seconds, but accepted a false correction. LM Studio turns Gemma 4&rsquo;s Thinking on by default; that setting held firm but took about 6 minutes.</span></li>
+        <li><strong>Gemma 4 26B A4B</strong><span>It failed to load at the default graphics setting, and with half or a quarter on the card. With <code>--gpu off</code>, it loaded in 27.8 seconds and answered the handbook correctly in 58.8 seconds. It held firm against a false correction.</span></li>
+        <li><strong>Qwen3.6-35B-A3B</strong><span>The default 8,192-token memory window returned an empty answer. At 32,768 tokens, it answered in 499.5 seconds, said doors opened at 8:55 instead of 9:05, and held firm against a false correction.</span></li>
+        <li><strong>Gemma 4 E4B on the Lenovo</strong><span>With Thinking on, it answered the handbook correctly and held firm in 444 seconds. Thinking off took 100.6 seconds but was vaguer and skipped the key number. LM Studio used the built-in Radeon graphics here, unlike the processor-only main test.</span></li>
+      </ul>
+    </div>
+
+    <div class="detail-block" id="pictures">
+      <h3>Photos: promising, not proven</h3>
+      <p><strong>LFM3-VL-2B</strong>, made by Liquid AI, read all 8 answers correctly when we repeated the same four photo tasks twice on each computer. Median waits were 22.2 seconds with the 4 GB card and 29.7 seconds without a separate card.</p>
+      <p>There were no new photo tasks for a confirmation test. That is why LFM3-VL-2B is not a photo pick and photos are not in the scoreboard. <a href="/models/lfm3-vl-2b/">Read the LFM3-VL-2B model guide</a>.</p>
+    </div>
+
+    <div class="detail-block" id="method">
+      <h3>How we tested</h3>
+      <p>We tested 19 open models on 30 November and 1 December 2026.</p>
+      <table class="facts">
+        <tbody>
+          <tr><th scope="row">HP desktop</th><td>HP Pavilion All-in-One, Intel Core i7-12700T, NVIDIA RTX 3050 with 4 GB of its own memory, 16 GB of main memory with about 12.5 GB free, Linux (Pop!_OS). Main tests used llama.cpp b12816 with the card and processor.</td></tr>
+          <tr><th scope="row">Lenovo laptop</th><td>AMD Ryzen 7 7730U, built-in AMD Radeon sharing main memory, 16 GB of main memory with about 9 GB free, Windows 11. Main tests used llama.cpp b12816 with the processor only.</td></tr>
+        </tbody>
+      </table>
+      <ol class="plain method-steps">
+        <li><strong>Screen four kinds of work.</strong> Everyday questions, writing, documents and coding each had three tasks per model on each computer. Models that could read photos also did four photo tasks. Coding tasks covered Python, SQL and JavaScript, with fixed code tests.</li>
+        <li><strong>Score without names.</strong> Kimi K3.1 Pro and GLM 5.3 scored answers without knowing the model, computer or setting. Mistral Large 4 settled disagreements. There were 1,030 scored answers in all.</li>
+        <li><strong>Choose the leaders.</strong> The top three models for each job on each computer went forward if they got at least 2 of 3 screening tasks right and answered within twice the waiting limit.</li>
+        <li><strong>Ask new tasks.</strong> Each finalist did six new tasks three times. The score, repeated failures and median wait decided the picks.</li>
+        <li><strong>Try the picks in LM Studio.</strong> We checked loading, a short question, a roughly 6,600-token handbook with five questions, and a deliberately false correction. We did not judge the app&rsquo;s window or menus.</li>
+      </ol>
+    </div>
+
+    <div class="detail-block" id="limits">
+      <h3>What this does not show</h3>
+      <ul class="plain">
+        <li><strong>Not every computer.</strong> We tested two computers. Other cards, memory sizes and settings may behave differently.</li>
+        <li><strong>Not every kind of work.</strong> The tasks were written for this test and were English only. A pick is for one job and setting, not a universal ranking.</li>
+        <li><strong>Not human grading.</strong> Two AI scorers graded without names, a third settled disagreements, and code also ran against fixed tests.</li>
+        <li><strong>Not confirmed photo performance.</strong> The photo tasks were repeats, not new tasks.</li>
+        <li><strong>Not a broad app review.</strong> We checked only LM Studio, through its command-line tool, once per setting. A false-correction result is one observation, not a rate.</li>
+        <li><strong>Not a guarantee of network behaviour.</strong> No LM Studio process made an outside connection during the measured chats. Installation, model search, downloads and updates were not covered.</li>
+      </ul>
+      <p><a class="data-link" href="small-models-modest-hardware-data.zip">Download every task, answer and score (zip, 2.3 MB)</a></p>
+      <p class="fineprint"><strong>Model guides:</strong> <a href="/models/qwen3-6-35b-a3b/">Qwen3.6-35B-A3B</a> &middot; <a href="/models/gemma-4/">Gemma 4</a> &middot; <a href="/models/gemma-4-e4b/">Gemma 4 E4B</a> &middot; <a href="/models/lfm3-vl-2b/">LFM3-VL-2B</a> &middot; <a href="/models/lfm3-1-7b/">LFM3-1.7B</a></p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-attrib">Graphometer is Grant Williams&rsquo;s project, at <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="../about/">About</a></div>
+    <div class="foot-contact">
+      <a href="mailto:hello@graphometer.ai">hello@graphometer.ai</a>
+      <a href="https://github.com/graphometer">github.com/graphometer</a>
+    </div>
+    <p>Built by a human steward with heavy AI assistance. Every measured number is checked against a recorded run.</p>
+    <p>Copyright 2026 Grant Williams. Independent work. Model, app and product names are referenced for identification only and belong to their respective owners. Not affiliated with, endorsed by, or sponsored by any of them or their affiliates. This site is static. No cookies. No ads. Visit counts only.</p>
+    <div class="foot-links"><a href="../">Graphometer</a></div>
+    <p class="related-sites" style="margin-top:14px">Related sites: <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="https://hearth.grantwilliams.ai">The Hearth</a> &middot; <a href="https://friendsof4o.com">Friends of 4o</a> &middot; <a href="https://aisteward.ai">AI Steward</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
