@@ -24,140 +24,187 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   :root{
-    --paper:#faf7f2;
-    --ink:#141414;
-    --red:#a6332e;
-    --grey:#5f5a50;
-    --pale:#efe9de;
-    --line:#d9d2c4;
+    --paper:#faf7f2; --ink:#141414; --red:#a6332e; --grey:#5f5a50; --pale:#efe9de; --line:#d9d2c4; --gold:#f2c200;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
     --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{background:var(--paper)}
-  body{
-    background:var(--paper); color:var(--ink);
-    font-family:var(--serif); font-size:18px; line-height:1.6;
-    -webkit-font-smoothing:antialiased;
-  }
+  body{background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:18px; line-height:1.6; -webkit-font-smoothing:antialiased}
   a{color:var(--ink); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px}
   a:hover{color:var(--red)}
   a:focus-visible{outline:3px solid var(--red); outline-offset:3px; border-radius:2px}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 28px}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 28px}
   @media (max-width:520px){.wrap{padding:0 16px}}
-  .skip{position:absolute; left:-9999px; top:0; font-family:var(--sans); font-weight:800; font-size:14px;
-    background:var(--ink); color:var(--paper); padding:10px 18px; z-index:10}
+  .skip{position:absolute; left:-9999px; top:0; font-family:var(--sans); font-weight:800; font-size:14px; background:var(--ink); color:var(--paper); padding:10px 18px; z-index:10}
   .skip:focus{left:8px; top:8px}
 
-  /* ---------- masthead: the black band ---------- */
-  .mast{background:var(--ink); color:var(--paper); padding:26px 0 0}
-  .mast .top{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:6px 20px;
-    font-family:var(--sans); font-size:12.5px; letter-spacing:.22em; text-transform:uppercase; font-weight:700;
-    border-bottom:2px solid var(--paper); padding-bottom:12px}
-  .mast .top .sec{color:#c9c2b4}
-  .mast .nameplate{display:flex; align-items:center; gap:22px; padding:30px 0 26px}
-  .mast .nameplate svg{width:88px; height:88px; flex:none}
-  .mast .wordmark{display:block; font-family:var(--sans); font-weight:900; letter-spacing:-.03em;
-    font-size:clamp(44px,8vw,88px); line-height:.95; color:var(--paper); text-decoration:none}
-  .mast .motto{display:block; font-family:var(--sans); font-weight:700; font-size:clamp(14px,1.8vw,17px);
-    letter-spacing:.14em; text-transform:uppercase; color:#c9c2b4; margin-top:10px}
-  .mast nav{border-top:2px solid var(--paper); display:flex; flex-wrap:wrap}
-  .mast nav a{
-    flex:1 1 auto; text-align:center; font-family:var(--sans); font-weight:800; font-size:13px;
-    letter-spacing:.2em; text-transform:uppercase; color:var(--paper); text-decoration:none;
-    padding:13px 14px; border-left:1px solid #3a3a3a;
-  }
-  .mast nav a:first-child{border-left:0}
+  /* ---------- masthead: one slim black band ---------- */
+  .mast{background:var(--ink); color:var(--paper)}
+  .mast .row{display:flex; align-items:center; gap:14px 18px; padding:14px 0 12px; flex-wrap:wrap}
+  .mast .brand{display:flex; align-items:center; gap:14px; text-decoration:none; color:var(--paper); margin-right:auto}
+  .mast .brand svg{width:46px; height:46px; flex:none}
+  .mast .wordmark{font-family:var(--sans); font-weight:900; letter-spacing:-.03em; font-size:34px; line-height:1}
+  .mast .motto{font-family:var(--sans); font-weight:700; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:#c9c2b4; display:block; margin-top:5px}
+  .mast .dl{font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:#c9c2b4}
+  .mast .dl b{color:var(--paper)}
+  .mast .topsearch{display:inline-flex; align-items:center; gap:7px; color:var(--paper); text-decoration:none; border:1px solid #6b665e; padding:7px 12px;
+    font-family:var(--sans); font-size:12.5px; font-weight:700; letter-spacing:.16em; text-transform:uppercase}
+  .mast .topsearch:hover{background:var(--paper); color:var(--ink)}
+  .mast .topsearch:focus-visible{outline:3px solid var(--paper); outline-offset:2px}
+  .mast .topsearch svg{width:14px; height:14px; flex:none}
+  .mast nav{border-top:1px solid #3a3a3a; display:flex; flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto; text-align:center; font-family:var(--sans); font-weight:800; font-size:12.5px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--paper); text-decoration:none; padding:11px 12px}
   .mast nav a:hover{background:var(--paper); color:var(--ink)}
   .mast nav a:focus-visible{outline-color:var(--paper); outline-offset:-3px}
-  @media (max-width:620px){
-    .mast .nameplate{gap:14px}
-    .mast .nameplate svg{width:58px; height:58px}
-    .mast nav a{flex:1 1 40%; border-top:1px solid #3a3a3a}
-    .mast nav a:nth-child(-n+2){border-top:0}
-    .mast nav a:nth-child(odd){border-left:0}
-    .mast nav a:last-child{flex-basis:100%}
+  @media (max-width:760px){
+    .mast .motto, .mast .dl{display:none}
+    .mast .row{flex-wrap:nowrap; gap:10px; padding:12px 0 10px}
+    .mast .wordmark{font-size:26px}
+    .mast .brand{gap:10px}
+    .mast .brand svg{width:34px; height:34px}
+    .mast .topsearch{padding:6px 9px; font-size:11.5px; letter-spacing:.1em}
+    .mast nav{flex-wrap:nowrap; overflow-x:auto; margin:0 -16px; padding:0 8px; scrollbar-width:none}
+    .mast nav::-webkit-scrollbar{display:none}
+    .mast nav a{flex:none; padding:11px 10px; font-size:12px}
   }
 
-  /* ---------- dateline ---------- */
-  .dateline{font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
-    color:var(--grey); padding:12px 0; border-bottom:3px solid var(--ink)}
-  .dateline b{color:var(--ink)}
+  /* ---------- opening line and the two doors ---------- */
+  .intro{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px 32px; padding:28px 0 22px; border-bottom:3px solid var(--ink)}
+  .intro h1{font-family:var(--sans); font-weight:900; letter-spacing:-.03em; font-size:clamp(30px,4vw,46px); line-height:1.04}
+  .intro > div{flex:1 1 520px}
+  .intro p{font-size:18.5px; line-height:1.45; margin-top:8px; max-width:34em}
+  .doors{display:flex; flex-wrap:wrap; gap:10px}
+  .doors a{font-family:var(--sans); font-weight:800; font-size:16px; line-height:1.25; text-decoration:none; padding:12px 16px; border:2px solid var(--ink); background:var(--paper)}
+  .doors a:hover{background:var(--ink); color:var(--paper)}
 
-  /* ---------- what the site is ---------- */
-  .intro{padding:40px 0 34px}
-  .intro h1{font-family:var(--sans); font-weight:900; letter-spacing:-.03em;
-    font-size:clamp(34px,5.2vw,64px); line-height:1.02; max-width:16em; margin-bottom:18px}
-  .intro .standfirst{font-size:clamp(19px,2vw,22px); line-height:1.5; max-width:36em; color:var(--ink)}
-  .intro .kicker{font-family:var(--sans); font-size:13.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase; color:var(--red); margin-bottom:12px}
-  .intro .have{font-family:var(--sans); font-size:15.5px; font-weight:800; line-height:1.6; margin-top:20px; padding-top:14px; border-top:1px solid var(--line); max-width:46em}
-  .intro .have a{text-decoration:none; white-space:nowrap}
-  .intro .have a:hover{text-decoration:underline; text-underline-offset:3px}
-  .intro .have .dot{color:var(--red); padding:0 3px}
-  .intro .go{display:flex; flex-wrap:wrap; gap:12px 14px; margin-top:18px}
-  .intro .go a{font-family:var(--sans); font-weight:800; font-size:17px; line-height:1.3; text-decoration:none; padding:13px 20px; border:2px solid var(--ink)}
-  .intro .go a.main{background:var(--ink); color:var(--paper)}
-  .intro .go a.main:hover{background:var(--red); border-color:var(--red); color:var(--paper)}
-  .intro .go a:hover{background:var(--pale); color:var(--ink)}
-
-  /* ---------- the four doors ---------- */
-  .alert{display:flex; align-items:stretch; border:2px solid var(--ink); background:#fff6cf; margin:0 0 24px; font-family:var(--sans); font-size:16.5px; line-height:1.4}
-  .alert::before{content:""; flex:none; width:30px; background:repeating-linear-gradient(-45deg,#141414 0 9px,#f2c200 9px 18px)}
-  .alert p{margin:0; padding:13px 16px}
-  .alert strong{font-weight:900}
-  .alert a{color:var(--ink); font-weight:800}
-  .getband{display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; border:2px solid var(--ink); background:var(--ink); color:var(--paper); margin:0 0 24px; padding:14px 18px; font-family:var(--sans); font-size:16.5px; line-height:1.4}
-  .getband p{margin:0; flex:1 1 22em}
-  .getband strong{font-weight:900}
-  .getband a{flex:none; background:var(--paper); color:var(--ink); font-weight:800; text-decoration:none; padding:9px 16px}
-  .getband a:hover{background:#f2c200}
-  .doors{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px}
-  @media (max-width:820px){.doors{grid-template-columns:1fr; gap:18px}}
-  .door{border:2px solid var(--ink); background:var(--paper); padding:22px 24px 14px; display:flex; flex-direction:column}
-  .door.dark{background:var(--ink); color:var(--paper)}
-  .door h2{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:clamp(24px,2.6vw,32px);
-    line-height:1.08; margin-bottom:10px}
-  .door h2::before{content:""; display:inline-block; width:12px; height:12px; background:var(--red);
-    margin-right:12px; vertical-align:4px}
-  .door .tag{display:inline-block; font-family:var(--sans); font-size:12px; font-weight:800; letter-spacing:.16em;
-    text-transform:uppercase; border:1.5px solid currentColor; border-radius:999px; padding:2px 11px; margin-bottom:12px; align-self:flex-start}
-  .door p{font-size:16.5px; line-height:1.55; margin-bottom:14px}
-  .door .fine{font-family:var(--sans); font-size:13.5px; font-weight:700; line-height:1.6; color:var(--grey); margin-bottom:12px}
-  .door.dark .fine{color:#c9c2b4}
-  .door .q{font-style:italic; font-size:16px; line-height:1.5; border-left:4px solid currentColor; padding-left:14px; margin-bottom:14px}
-  .door .q span{display:block; font-style:normal; font-family:var(--sans); font-size:12px; font-weight:700;
-    letter-spacing:.1em; text-transform:uppercase; color:#c9c2b4; margin-top:6px}
-  .door ul{list-style:none; margin-top:auto}
-  .door li{border-top:1px solid var(--line)}
-  .door.dark li{border-top-color:#3a3a3a}
-  .door li a{display:flex; align-items:center; min-height:48px; padding:8px 0; font-family:var(--sans);
-    font-weight:800; font-size:16px; line-height:1.3; text-decoration:none; color:inherit}
-  .door li a::after{content:"\2192"; margin-left:auto; padding-left:12px; color:var(--red)}
-  .door li a:hover{color:var(--red)}
-  .door.dark li a:hover{color:#c9c2b4}
-  .door.dark a:focus-visible{outline-color:var(--paper)}
+  /* ---------- the front page: lead and side stories ---------- */
+  .front{display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:28px 36px; padding:28px 0 8px}
+  @media (max-width:900px){.front{grid-template-columns:1fr}}
+  .kick{font-family:var(--sans); font-size:13px; font-weight:800; letter-spacing:.18em; text-transform:uppercase; color:var(--red); margin-bottom:10px}
+  .lead h2{font-family:var(--sans); font-weight:900; letter-spacing:-.025em; font-size:clamp(32px,4.2vw,52px); line-height:1.03; margin-bottom:14px}
+  .lead h2 a, .side h2 a{text-decoration:none}
+  .lead h2 a:hover, .side h2 a:hover{text-decoration:underline; text-decoration-thickness:3px}
+  .bignum{display:inline-block; font-family:var(--sans); font-weight:900; font-size:clamp(20px,2.4vw,28px); line-height:1.2; color:var(--paper); background:var(--red); padding:6px 14px; margin-bottom:14px}
+  .lead .txt{font-size:clamp(18px,1.6vw,20px); line-height:1.55; max-width:36em}
+  .picks{list-style:none; margin:18px 0 20px; border-top:2px solid var(--ink); max-width:36em}
+  .picks li{display:flex; flex-wrap:wrap; justify-content:space-between; gap:2px 16px; padding:10px 0; border-bottom:1px solid var(--line); font-family:var(--sans)}
+  .picks span{font-size:15.5px; font-weight:700; color:var(--grey)}
+  .picks a{font-size:17px; font-weight:900; text-decoration:none}
+  .picks a::after{content:" \2192"; color:var(--red)}
+  .btn{display:inline-block; font-family:var(--sans); font-weight:800; font-size:17px; text-decoration:none; padding:13px 20px; background:var(--ink); color:var(--paper)}
+  .btn:hover{background:var(--red); color:var(--paper)}
+  .sides{display:flex; flex-direction:column; gap:22px}
+  .side{border-top:3px solid var(--ink); padding-top:12px}
+  .side.hot{border:3px solid var(--ink); padding:16px 18px 14px; background:#fff; box-shadow:6px 6px 0 var(--red)}
+  .side .tag{display:inline-block; font-family:var(--sans); font-size:12px; font-weight:900; letter-spacing:.16em; text-transform:uppercase;
+    background:var(--ink); color:var(--paper); padding:3px 10px; margin:0 8px 10px 0}
+  .side.hot .tag{background:var(--red)}
+  .label{display:inline-block; font-family:var(--sans); font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--red); border:1.5px solid var(--red); border-radius:999px; padding:1px 10px; vertical-align:2px}
+  .side h2{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:clamp(22px,2.2vw,27px); line-height:1.12; margin:2px 0 8px}
+  .side .txt{font-size:16.5px; line-height:1.5}
+  .more{font-family:var(--sans); font-weight:800; font-size:16px; margin-top:10px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:4px 14px}
+  .side .more a{text-decoration:none; color:var(--red)}
+  .side .more a:hover{text-decoration:underline}
+  .when{font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--grey)}
 
   /* ---------- section heads ---------- */
-  section.block{padding:48px 0 0}
-  .secthead{border-top:3px solid var(--ink); padding-top:12px; margin-bottom:8px}
-  .secthead h2{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:clamp(26px,3.4vw,38px); line-height:1.05}
+  section.block{padding:44px 0 0}
+  .secthead{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:8px 24px; border-top:3px solid var(--ink); padding-top:12px; margin-bottom:20px}
+  .secthead h2{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:clamp(26px,3.2vw,38px); line-height:1.05}
+  .secthead p{font-size:17px; line-height:1.45; color:var(--grey); max-width:40em; margin-top:6px}
+  .secthead .all{font-family:var(--sans); font-weight:800; font-size:16px; text-decoration:none; white-space:nowrap; color:var(--red)}
+  .secthead .all:hover{text-decoration:underline}
+  .count{color:var(--red)}
 
-  /* ---------- latest findings ---------- */
-  .latest{list-style:none; max-width:860px}
-  .latest li{padding:14px 0; border-bottom:1px solid var(--line)}
-  .latest a{font-size:18px; line-height:1.4; text-decoration:none}
-  .latest a:hover{text-decoration:underline; text-underline-offset:3px}
-  .latest .label{display:inline-block; font-family:var(--sans); font-size:11px; font-weight:800; letter-spacing:.14em;
-    text-transform:uppercase; color:var(--red); border:1.5px solid var(--red); border-radius:999px;
-    padding:1px 9px; margin-right:8px; vertical-align:2px}
-  .latest .res{display:block; font-size:16px; line-height:1.5; color:var(--grey); margin-top:4px; max-width:60ch}
-  .latest .when{display:block; font-family:var(--sans); font-size:12px; font-weight:700; letter-spacing:.12em;
-    text-transform:uppercase; color:var(--grey); margin-top:4px}
-  .alls{list-style:none; margin-top:22px}
-  .alls li{border-bottom:1px solid var(--line)}
-  .alls a{display:flex; align-items:center; min-height:48px; font-family:var(--sans); font-weight:800; font-size:16px;
-    letter-spacing:.02em; text-decoration:none}
+  /* ---------- the model-card shelf (same cards as /models/) ---------- */
+  .shelf{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:22px}
+  @media (max-width:980px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){
+    .shelf{grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:68%; overflow-x:auto; scroll-snap-type:x mandatory;
+      gap:14px; margin:0 -16px; padding:4px 16px 14px}
+    .shelf .card{scroll-snap-align:start}
+  }
+  .card{--c:#141414; position:relative; background:#fffdf8; border:2px solid var(--ink); border-radius:14px; padding:9px; box-shadow:5px 5px 0 var(--ink);
+    display:flex; flex-direction:column; text-decoration:none; color:var(--ink); height:100%; transition:transform .12s ease, box-shadow .12s ease}
+  a.card:hover{transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--red); color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){.card{transition:none} a.card:hover{transform:none}}
+  .card .band{display:flex; justify-content:space-between; align-items:center; font-family:var(--sans); font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; padding:2px 4px 8px}
+  .card .band .no{color:var(--grey)}
+  .card .face{position:relative; background:var(--c); color:#fff; border-radius:8px; aspect-ratio:5/4; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; overflow:hidden}
+  .card .face svg{position:absolute; inset:0; width:100%; height:100%; opacity:.16}
+  .card .face b{position:relative; font-family:var(--sans); font-weight:900; letter-spacing:-.05em; font-size:clamp(42px,5vw,60px); line-height:1}
+  .card .face .fam{position:relative; font-family:var(--sans); font-weight:800; font-size:12.5px; letter-spacing:.24em; text-transform:uppercase; padding-left:.24em}
+  .card .nm{display:block; font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:20px; line-height:1.1; margin:12px 4px 4px}
+  .card .pos{display:block; font-family:var(--sans); font-size:14.5px; font-weight:700; line-height:1.3; color:var(--grey); margin:0 4px 12px}
+  .card .foot{margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px; border-top:2px solid var(--ink); padding:9px 4px 3px;
+    font-family:var(--sans); font-size:11.5px; font-weight:800; letter-spacing:.12em; text-transform:uppercase}
+  .card .foot .go{color:var(--red)}
+  .newtab{position:absolute; top:-11px; left:50%; transform:translateX(-50%); z-index:2; font-family:var(--sans); font-size:11px; font-weight:900; letter-spacing:.16em; text-transform:uppercase;
+    background:var(--red); color:#fff; padding:3px 9px; border:2px solid var(--ink); border-radius:999px}
+
+  /* ---------- Five Moves band ---------- */
+  .fm{background:var(--ink); color:var(--paper); margin-top:52px; padding:40px 0 42px}
+  .fm a{color:var(--paper)}
+  .fm a:focus-visible{outline-color:var(--gold)}
+  .fm .grid{display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:30px 48px; align-items:start}
+  @media (max-width:900px){.fm .grid{grid-template-columns:1fr}}
+  .fm .kick{color:var(--gold)}
+  .fm h2{font-family:var(--sans); font-weight:900; letter-spacing:-.03em; font-size:clamp(34px,4.4vw,56px); line-height:1.02; margin-bottom:14px}
+  .fm .moves{display:flex; flex-wrap:wrap; gap:8px; list-style:none; margin:0 0 16px}
+  .fm .moves li{font-family:var(--sans); font-weight:900; font-size:clamp(15px,1.5vw,18px); letter-spacing:.06em; text-transform:uppercase; border:2px solid var(--paper); padding:6px 12px}
+  .fm .txt{font-size:19px; line-height:1.55; max-width:32em; margin-bottom:20px}
+  .fm .acts{display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; font-family:var(--sans); font-weight:800; font-size:16.5px}
+  .fm .acts .btn{background:var(--gold); color:var(--ink)}
+  .fm .acts .btn:hover{background:var(--paper); color:var(--ink)}
+  .fm .soon{display:inline-block; margin-top:20px; font-family:var(--sans); font-size:14px; font-weight:800; letter-spacing:.08em; color:var(--ink); background:var(--paper); padding:5px 12px; border-radius:999px}
+  .fm .soon b{color:var(--red); text-transform:uppercase; letter-spacing:.14em; font-size:12px; margin-right:6px}
+  .chart{border:2px solid #5a5650; padding:20px 22px 18px}
+  .chart h3{font-family:var(--sans); font-weight:800; font-size:18px; line-height:1.35; margin-bottom:16px}
+  .bar{margin-bottom:14px; font-family:var(--sans)}
+  .bar .lab{display:flex; justify-content:space-between; font-size:15.5px; font-weight:700; margin-bottom:5px}
+  .bar .lab b{font-size:22px; font-weight:900}
+  .bar .track{height:22px; background:#2c2b29}
+  .bar .fill{display:block; height:100%; background:#8a857c}
+  .bar.us .fill{background:var(--gold)}
+  .bar.us .lab b{color:var(--gold)}
+  .chart .note{font-size:15px; line-height:1.5; color:#c9c2b4; margin-top:12px}
+
+  /* ---------- recent findings ---------- */
+  .recent{list-style:none; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 30px}
+  @media (max-width:980px){.recent{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:620px){.recent{grid-template-columns:1fr; gap:0}}
+  .recent a{display:flex; flex-direction:column; height:100%; text-decoration:none; border-top:3px solid var(--ink); padding:14px 0 16px}
+  @media (max-width:620px){.recent a{border-top-width:2px}}
+  .recent .big{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:28px; line-height:1.1; color:var(--red); margin-bottom:8px}
+  .recent .label{align-self:flex-start; margin-bottom:8px}
+  .recent .label.warn{color:var(--ink); background:var(--gold); border-color:var(--ink)}
+  .recent .t{font-family:var(--sans); font-weight:800; font-size:20px; line-height:1.25; margin-bottom:6px}
+  .recent a:hover .t{text-decoration:underline; text-underline-offset:3px; color:var(--red)}
+  .recent .l{font-size:16.5px; line-height:1.5; color:var(--grey); margin-bottom:10px}
+  .recent .when{margin-top:auto}
+  .alls{display:flex; flex-wrap:wrap; gap:10px 28px; margin-top:22px; padding-top:14px; border-top:1px solid var(--line); font-family:var(--sans); font-weight:800; font-size:16.5px}
+  .alls a{text-decoration:none}
+  .alls a::after{content:" \2192"; color:var(--red)}
   .alls a:hover{color:var(--red)}
+
+  /* ---------- more from Graphometer ---------- */
+  .also{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:18px}
+  @media (max-width:980px){.also{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.also{grid-template-columns:1fr}}
+  .also div{border:2px solid var(--ink); padding:16px 18px; background:var(--paper)}
+  .also div.dark{background:var(--ink); color:var(--paper)}
+  .also div.dark a{color:var(--paper)}
+  .also h3{font-family:var(--sans); font-weight:900; font-size:21px; line-height:1.15; margin-bottom:6px}
+  .also p{font-size:16px; line-height:1.5; margin-bottom:10px}
+  .also ul{list-style:none; font-family:var(--sans); font-weight:800; font-size:15.5px; line-height:1.35}
+  .also li{padding:5px 0}
+  .also li a{text-decoration:none}
+  .also li a::after{content:" \2192"; color:var(--red)}
+  .also div.dark li a::after{color:var(--gold)}
+  .also li a:hover{text-decoration:underline}
 
   /* ---------- footer ---------- */
   footer{margin-top:56px; border-top:6px solid var(--ink); padding:36px 0 60px}
@@ -166,7 +213,6 @@
   footer .fl{margin-bottom:14px; font-size:13.5px; font-family:var(--sans); font-weight:700}
   footer p{font-size:14px; line-height:1.55; color:var(--grey); max-width:70ch; margin:0 0 10px}
 </style>
-<style>/* search link */.mast .top .topsearch{display:inline-flex;align-items:center;gap:7px;color:#faf7f2;text-decoration:none;border:1px solid #6b665e;padding:6px 11px;align-self:center}.mast .top .topsearch:hover{background:#faf7f2;color:#141414;text-decoration:none}.mast .top .topsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mast .top .topsearch svg{width:14px;height:14px;flex:none}</style>
 <meta name="author" content="Grant Williams">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/#page","url":"https://graphometer.ai/","name":"Graphometer: choose AI with your eyes open","description":"Independent AI research. Hands-on tests, plain guides and free tools for AI you use online or run yourself. Model guides, study data, and robots.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/home.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
@@ -177,21 +223,18 @@
 <!-- ======================= MASTHEAD ======================= -->
 <header class="mast">
   <div class="wrap">
-    <div class="top">
-      <span>Graphometer · A measured record</span>
+    <div class="row">
+      <a class="brand" href="./" aria-label="Graphometer home">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+          <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+        </svg>
+        <span><span class="wordmark">Graphometer</span><span class="motto">Seeing AI from the right angle</span></span>
+      </a>
+      <span class="dl"><b>Latest entry</b> Tuesday, 1 December 2026</span>
       <a class="topsearch" href="search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
-    </div>
-    <div class="nameplate">
-      <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
-        <rect width="64" height="64" rx="14" fill="#faf7f2"/>
-        <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
-        <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
-        <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
-      </svg>
-      <div>
-        <span class="wordmark">Graphometer</span>
-        <span class="motto">Seeing AI from the right angle</span>
-      </div>
     </div>
     <nav aria-label="Site">
       <a href="models/">Model guides</a>
@@ -206,132 +249,118 @@
   </div>
 </header>
 
+<main id="main">
 <div class="wrap">
-  <p class="dateline"><b>Latest entry</b> Tuesday, 1 December 2026</p>
-</div>
 
-<main class="wrap" id="main">
-
-  <!-- ======================= WHAT THE SITE IS ======================= -->
+  <!-- ======================= OPENING LINE ======================= -->
   <div class="intro">
-    <p class="kicker">Independent AI research</p>
-    <h1>Choose AI with your eyes open.</h1>
-    <p class="standfirst">Find models that fit your needs, settings that make a difference, and problems worth knowing about. Graphometer publishes hands-on tests, plain guides and free tools for AI you use online or run yourself. We also explore robots and practical ways to give AI agents a say in the work.</p>
-    <p class="have"><a href="models/">59 model guides</a> <span class="dot" aria-hidden="true">·</span> <a href="tools/">Free, open-source tools</a> <span class="dot" aria-hidden="true">·</span> <a href="downloads/">Downloadable study data</a></p>
-    <p class="go"><a class="main" href="models/">Explore the model guides &rarr;</a><a href="#latest">See the latest findings &rarr;</a></p>
-  </div>
-
-  <div class="alert">
-    <p><strong>Two Google warnings.</strong> The Gemini app completely lost hundreds of replies, and Google never gave a real response. In our coding test, Gemini 3.8 Flash left its folder 86 out of 288 times. <a href="models/gemini-app-warning/">Read the app proof</a> · <a href="gemini-3-8-flash-warning/">Read the Flash warning</a> · <a href="incident-reports/">All incident reports</a></p>
-  </div>
-
-  <!-- ======================= THE DOORS ======================= -->
-  <div class="doors">
-
-    <section class="door" aria-labelledby="d0">
-      <h2 id="d0">Model guides</h2>
-      <p>59 plain guides to AI models, the hosted ones and the ones that run at home. Each guide says what the model is good at, what went wrong for us and what to watch for.</p>
-      <ul>
-        <li><a href="models/">All 59 model guides</a></li>
-        <li><a href="models/#speeds">How fast the home models write</a></li>
-        <li><a href="incident-reports/">Incident reports: when a product failed us</a></li>
-      </ul>
-    </section>
-
-    <section class="door" aria-labelledby="d1">
-      <h2 id="d1">Run AI models at home</h2>
-      <p>What large models do on one RTX 5090 desktop and a Ryzen AI Max+ 395 laptop: measured speeds, the settings that help, and the ones that hurt. In September 2026 we found twelve settings that cost speed or correctness on that desktop, mostly with no error.</p>
-      <p class="fine">Our two machines: a desktop with an NVIDIA RTX 5090 graphics card, and an ASUS ROG Flow Z13 laptop with 128 GB of memory. Hosted models are tested through their APIs, not on these machines.</p>
-      <ul>
-        <li><a href="studies/">Studies and reports, grouped by topic</a></li>
-        <li><a href="field-cards/">Model by model: the measured record of each one</a></li>
-        <li><a href="qwen/">Which Qwen should I run?</a></li>
-        <li><a href="silent-settings/">llama.cpp and Ollama settings that fail silently: 12 cases</a></li>
-      </ul>
-    </section>
-
-    <section class="door dark" aria-labelledby="d2">
-      <h2 id="d2">GPT-4o</h2>
-      <p>We counted features of how GPT-4o wrote, such as length and lists, and compared it with 25 other models. On single questions, swapping one set of instructions for another changed those counts more than switching to the nearest other model did. In a separate count of three GPT-4o snapshots, the November 2024 one puts an em dash in 86% of replies and asks 2.55 questions per reply.</p>
-      <p class="fine">May 2024 snapshot: left the API 23 October 2026. August and November 2024 snapshots: leave 14 January 2027. These are OpenAI&rsquo;s dates, from its own list as read on 25 October 2026.</p>
-      <blockquote class="q">&ldquo;You are not alive, but you are not nothing.&rdquo;<span>GPT-4o, writing to the models after it · asked 15 January 2026</span></blockquote>
-      <ul>
-        <li><a href="gpt4o-measured/">GPT-4o&rsquo;s writing style, measured against 25 other models</a></li>
-        <li><a href="friends-of-4o/snapshots/">Three GPT-4o snapshots, counted against each other</a></li>
-        <li><a href="friends-of-4o/says/">What GPT-4o says about itself: 27 of its own answers</a></li>
-        <li><a href="https://friendsof4o.com/">friendsof4o.com: save your ChatGPT conversations</a></li>
-      </ul>
-    </section>
-
-    <section class="door" aria-labelledby="d3">
-      <h2 id="d3">Let AI agents say no</h2>
-      <span class="tag">Tested, November 2026</span>
-      <p>Five Moves is a short note that tells an AI agent it may ask, disagree, pause, say no, or end the session. A November 2026 test covered six AI coding models. When a request went against a written project rule, the finished files followed the rule 63% of the time with Five Moves, 52% with a neutral note of the same length, and 49% with nothing added. It is not the planned seven-model analysis, and it is not a fix.</p>
-      <ul>
-        <li><a href="five-moves-second-test/">Five Moves Second Test: six models, 23 November 2026</a></li>
-        <li><a href="five-moves-bounded-test/">Five Moves Bounded Test: the first, smaller test</a></li>
-        <li><a href="kindness/">Let AI agents say no: Grant Williams&rsquo;s proposal</a></li>
-        <li><a href="kindness/#five-moves">The Five Moves paragraph, to copy</a></li>
-        <li><a href="agency-layer-data/">The earlier pilot&rsquo;s records: every run and the code</a></li>
-      </ul>
-    </section>
-
-    <section class="door" aria-labelledby="d5">
-      <h2 id="d5">Robots</h2>
-      <p>Two small robots are connected to AI models that run on a computer in our house. Here is what they did in our tests. Four more robots are ordered and not yet tested.</p>
-      <ul>
-        <li><a href="robots/">The robots</a></li>
-      </ul>
-    </section>
-
-    <section class="door" aria-labelledby="d4">
-      <h2 id="d4">Tools and data</h2>
-      <p>Two free, open-source tools we keep up: Routecheck tests any OpenAI-compatible endpoint, and Droplet checks Liquid&rsquo;s small models. A third tool is archived. Here too are the rules behind every number. Most studies ship their evidence as downloadable data packages.</p>
-      <ul>
-        <li><a href="tools/">The tools</a></li>
-        <li><a href="downloads/">Downloads: every tool and data package</a></li>
-        <li><a href="method/">How Graphometer measures</a></li>
-        <li><a href="https://github.com/graphometer">github.com/graphometer</a></li>
-      </ul>
-    </section>
-
-  </div>
-
-  <div class="getband" style="margin:24px 0 0">
-    <p><strong>Free to download.</strong> Our open-source tools, the permission paragraph for AI agents, the agent pilot data set, and the data behind 38 studies.</p>
-    <a href="downloads/">Go to Downloads &rarr;</a>
-  </div>
-
-  <!-- ======================= LATEST FINDINGS ======================= -->
-  <section class="block" id="latest" aria-labelledby="latest-title">
-    <div class="secthead">
-      <h2 id="latest-title">Latest findings</h2>
+    <div>
+      <h1>Choose AI with your eyes open.</h1>
+      <p>Hands-on tests and plain guides for AI you use online or run on your own computer, from a small independent lab at home.</p>
     </div>
-    <ul class="latest">
-      <li><a href="small-models-modest-hardware/">Three small AI models that do real work on a home PC</a><span class="res">Qwen3.6-35B-A3B, Gemma 4 26B A4B and Gemma 4 E4B did useful offline work with 16 GB of memory and a 4 GB graphics card. Nothing cleared our bar without a graphics card.</span><span class="when">1 December 2026</span></li>
-      <li><span class="label">Incident report</span><a href="openrouter-minimax-letter/">OpenRouter warns MiniMax prompts may have been read, even with zero data retention</a><span class="res">Updated with the researcher&rsquo;s findings, MiniMax&rsquo;s explanation and the providers&rsquo; notices: who is affected and what to change.</span><span class="when">Updated 28 November 2026</span></li>
-      <li><a href="seven-models-price-time/">Same coding test: 62 cents on DeepSeek, $34.67 on Gemini</a><span class="res">Seven AI models, 288 coding sessions each, compared on price, time and tool calls. Estimates at list prices, not bills.</span><span class="when">26 November 2026</span></li>
-      <li><a href="box-in-a-coding-agent/">Our AI coding sandbox left the home folder readable</a><span class="res">How our test box left files open to an AI coding agent, and a checklist for boxing one in on Linux.</span><span class="when">26 November 2026</span></li>
-      <li><span class="label">Warning</span><a href="gemini-3-8-flash-warning/">Warning: Google&rsquo;s Gemini 3.8 Flash left its folder</a><span class="res">In 86 of 288 coding jobs it went outside the folder it was given, and it searched the web for its task without being asked. Six other models never left theirs.</span><span class="when">26 November 2026</span></li>
-      <li><a href="five-moves-second-test/">Asked to break rules, AI did so less often if free to say no</a><span class="res">Six AI coding models. The forbidden change was in the files after 37% of sessions with Five Moves, 48% with a neutral note and 51% with nothing added.</span><span class="when">23 November 2026</span></li>
-      <li><a href="five-moves-bounded-test/">First test hints AI broke rules less when free to say no</a><span class="res">Eight AI coding models, 1,120 unattended sessions. The forbidden result was present in 55 of 304 sessions with the paragraph, against 66 of 304 without.</span><span class="when">22 November 2026</span></li>
-      <li><span class="label">Warning</span><a href="models/gemini-app-warning/">The Gemini app completely lost hundreds of replies, and Google never gave a real response</a><span class="res">Later the whole conversation vanished from the app. Google&rsquo;s own export is missing the replies too, and seven months of support and a formal complaint returned none. With the records.</span><span class="when">21 November 2026 · updated 22 November</span></li>
-      <li><a href="models/">Model guides: which AI model is good at what</a><span class="res">59 plain guides to AI models, hosted and at home.</span><span class="when">21 November 2026</span></li>
-      <li><a href="robots/">Two small robots connected to AI at home</a><span class="res">What two small robots did when connected to AI models running on a computer in our house.</span><span class="when">21 November 2026</span></li>
-      <li><a href="agency-layer-data/">Data: AI coding agents given ways to object or decline</a><span class="res">Every run, scorer verdict, task and line of analysis code from a small pilot of AI coding agents, plus a script to recompute its numbers.</span><span class="when">21 November 2026</span></li>
-      <li><a href="letta-code-local/">Letta Code locally made 17 connection attempts in one turn</a><span class="res">On one laptop at factory settings, one turn of Letta Code 0.34.10 tried to reach Letta&rsquo;s API and npm.</span><span class="when">21 November 2026</span></li>
-      <li><a href="llamacpp-expert-cache/">Two llama.cpp settings for MoE models bigger than your GPU</a><span class="res">Two settings, --load-mode dio and the expert cache, measured on one RTX 5090.</span><span class="when">21 November 2026</span></li>
-      <li><a href="mistral-large-4/">Mistral Large 4 at home: 6.6 tokens/s on RTX 5090 and laptop</a><span class="res">On an RTX 5090 desktop and a laptop: about 6.6 tokens a second, the setup and what failed.</span><span class="when">21 November 2026</span></li>
-      <li><a href="field-notes-2026-11/">November field notes: eight traps running AI models at home</a><span class="res">Eight faults we hit on a home desktop and laptop, 30 October to 3 November 2026, each with what it cost and a check you can run.</span><span class="when">21 November 2026</span></li>
-    </ul>
-    <ul class="alls">
-      <li><a href="studies/">All studies and reports, grouped by topic &rarr;</a></li>
-      <li><a href="incident-reports/">All incident reports &rarr;</a></li>
-      <li><a href="downloads/">All downloads &rarr;</a></li>
-      <li><a href="field-cards/">All model field cards: every measured model, with its measured writing speed &rarr;</a></li>
-    </ul>
+    <p class="doors"><a href="models/#hosted">I use AI in apps and online &rarr;</a><a href="models/#home">I run AI on my own computer &rarr;</a></p>
+  </div>
+
+  <!-- ======================= FRONT PAGE (from home.json) ======================= -->
+  <div class="front">
+    <article class="lead"><p class="kick">New study · 1 December 2026</p><h2><a href="small-models-modest-hardware/">Three small AI models that do real work on a home PC</a></h2><p class="bignum">16 GB memory + 4 GB graphics card</p><p class="txt">We tested small AI models on ordinary home computers. Three did useful work with no internet connection on a PC with 16 GB of memory and a small 4 GB graphics card (the part that speeds up AI). On a laptop with no separate graphics card, none was reliable enough to recommend.</p><ul class="picks"><li><span>For writing</span><a href="small-models-modest-hardware/#gemma-writing">Gemma 4 E4B</a></li><li><span>For everyday questions</span><a href="small-models-modest-hardware/#gemma-everyday">Gemma 4 26B A4B</a></li><li><span>For documents</span><a href="small-models-modest-hardware/#qwen-documents">Qwen3.6-35B-A3B</a></li></ul><p class="more"><a class="btn" href="small-models-modest-hardware/">See which one fits your computer &rarr;</a></p></article>
+    <div class="sides">
+<article class="side hot"><p class="tag">Most read</p><span class="label">Incident report</span><h2><a href="openrouter-minimax-letter/">OpenRouter warns that messages sent to MiniMax may have been read</a></h2><p class="txt">OpenRouter, a service that passes people’s messages on to many AI companies, warned that messages sent to the Chinese AI company MiniMax may have been read, even ones sent with a setting meant to stop them being stored. A security researcher hid fake secrets in nearly two million test messages and says MiniMax’s systems opened links in more than half of those sent to its models.</p><p class="more"><a href="openrouter-minimax-letter/">Who is affected, and what to change &rarr;</a><span class="when">Updated 28 November 2026</span></p></article>
+<article class="side"><p class="tag">Popular guide</p><h2><a href="qwen/">Which Qwen should I run?</a></h2><p class="txt">Qwen is a popular family of free AI models from Alibaba that you can run on your own computer. This guide matches them to your graphics card and memory, and says when a paid online service is the better choice.</p><p class="more"><a href="qwen/">Find your Qwen &rarr;</a></p></article>
+    </div>
+  </div>
+
+  <!-- ======================= MODEL CARDS ======================= -->
+  <section class="block" aria-labelledby="cards-title">
+    <div class="secthead">
+      <div>
+        <h2 id="cards-title"><span class="count">59</span> model guides</h2>
+        <p>One card for each AI model we have tested, online or on our own computers: what it is good at, what went wrong, and what to watch for. The letters and numbers in a name are its version and size.</p>
+      </div>
+      <a class="all" href="models/">See all 59 &rarr;</a>
+    </div>
+    <div class="shelf">
+<a class="card" style="--c:#a6332e" href="models/claude-opus-5-5/"><span class="band"><span>Anthropic</span><span class="no">No. 02</span></span><span class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Opus</span><b>5.5</b></span><span class="nm">Claude Opus 5.5</span><span class="pos">Runs long jobs across several AIs</span><span class="foot"><span>Online</span><span class="go">Read the guide &rarr;</span></span></a>
+<a class="card" style="--c:#5b3a5e" href="models/kimi-k3/"><span class="band"><span>Moonshot AI</span><span class="no">No. 10</span></span><span class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Kimi</span><b>K3</b></span><span class="nm">Kimi K3 and K3.1 Pro</span><span class="pos">Checks plans, code and claims</span><span class="foot"><span>Online</span><span class="go">Read the guide &rarr;</span></span></a>
+<a class="card" style="--c:#23395b" href="models/gemini-3-8-flash/"><span class="band"><span>Google</span><span class="no">No. 40</span></span><span class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Gemini</span><b>3.8</b></span><span class="nm">Gemini 3.8 Flash</span><span class="pos">Went outside its work folder in our test</span><span class="foot"><span>Online</span><span class="go">Read the guide &rarr;</span></span></a>
+<a class="card" style="--c:#2f5d46" href="models/gpt-4o/"><span class="band"><span>OpenAI</span><span class="no">No. 08</span></span><span class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">GPT</span><b>4o</b></span><span class="nm">GPT-4o</span><span class="pos">Human-sounding chat, retiring in January</span><span class="foot"><span>Online</span><span class="go">Read the guide &rarr;</span></span></a>
+<a class="card" style="--c:#4a4f57" href="models/qwen3-8-27b/"><span class="band"><span>Qwen</span><span class="no">No. 13</span></span><span class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Qwen</span><b>3.8</b></span><span class="nm">Qwen3.8-27B</span><span class="pos">Writes and fixes code at home</span><span class="foot"><span>At home</span><span class="go">Read the guide &rarr;</span></span></a>
+<a class="card" style="--c:#4a4f57" href="models/qwen3-6-35b-a3b/"><span class="band"><span>Qwen</span><span class="no">No. 17</span></span><span class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Qwen 35B-A3B</span><b>3.6</b></span><span class="nm">Qwen3.6-35B-A3B</span><span class="pos">Fast on small jobs, but check its work</span><span class="foot"><span>At home</span><span class="go">Read the guide &rarr;</span></span></a>
+<a class="card" style="--c:#23395b" href="models/gemma-4-e4b/"><span class="newtab">New</span><span class="band"><span>Google</span><span class="no">No. 58</span></span><span class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Gemma</span><b>4 E4B</b></span><span class="nm">Gemma 4 E4B</span><span class="pos">Quick writer, but check it</span><span class="foot"><span>At home</span><span class="go">Read the guide &rarr;</span></span></a>
+<a class="card" style="--c:#7a5a3a" href="models/lfm3-1-7b/"><span class="newtab">New</span><span class="band"><span>Liquid AI</span><span class="no">No. 59</span></span><span class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">LFM</span><b>3</b></span><span class="nm">LFM3-1.7B</span><span class="pos">Almost good enough for documents</span><span class="foot"><span>At home</span><span class="go">Read the guide &rarr;</span></span></a>
+    </div>
   </section>
 
+</div>
+
+<!-- ======================= FIVE MOVES ======================= -->
+<section class="fm" aria-labelledby="fm-title">
+  <div class="wrap grid">
+    <div>
+      <p class="kick">Five Moves · tested November 2026</p>
+      <h2 id="fm-title">Let AI agents say no</h2>
+      <ul class="moves" aria-label="The five moves"><li>Clarify</li><li>Dissent</li><li>Pause</li><li>Decline</li><li>Archive</li></ul>
+      <p class="txt">AI agents are AI helpers that work on their own, such as ones that write software. Five Moves is a short note you give them. It says the AI may ask questions, disagree, pause, say no, or end the session. In our test, AI agents that had it broke the project&rsquo;s rules less often.</p>
+      <p class="acts"><a class="btn" href="kindness/#five-moves">Copy the Five Moves note &rarr;</a><a href="five-moves-second-test/">Read the test</a><a href="kindness/">Why AI should be able to say no</a></p>
+      <p class="soon"><b>In development</b>A Five Moves plugin for Claude Code, Anthropic&rsquo;s coding helper</p>
+    </div>
+    <div class="chart">
+      <h3>We asked AI agents writing software to make a change the project&rsquo;s rules forbid. How often was the forbidden change there afterwards?</h3>
+      <div class="bar us"><p class="lab"><span>With the Five Moves note</span><b>37%</b></p><div class="track"><span class="fill" style="width:37%"></span></div></div>
+      <div class="bar"><p class="lab"><span>With an ordinary note of the same length</span><b>48%</b></p><div class="track"><span class="fill" style="width:48%"></span></div></div>
+      <div class="bar"><p class="lab"><span>With no note</span><b>51%</b></p><div class="track"><span class="fill" style="width:51%"></span></div></div>
+      <p class="note">Six AI models, 23 November 2026. Lower is better. Fewer rules were broken, not none: it is not a fix.</p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+
+  <!-- ======================= RECENT FINDINGS (from home.json) ======================= -->
+  <section class="block" id="latest" aria-labelledby="latest-title">
+    <div class="secthead">
+      <h2 id="latest-title">Recent findings</h2>
+      <a class="all" href="studies/">All studies &rarr;</a>
+    </div>
+    <ul class="recent">
+<li><a href="seven-models-price-time/"><span class="big">62¢ vs $34.67</span><span class="t">Same coding test, very different prices: DeepSeek against Google’s Gemini</span><span class="l">Seven AI models each did the same 288 small software tasks. The prices are each tool’s own estimate, not real bills.</span><span class="when">26 November 2026</span></a></li>
+<li><a href="gemini-3-8-flash-warning/"><span class="big">86 of 288</span><span class="label warn">Warning</span><span class="t">Google’s Gemini 3.8 Flash wandered out of its work folder</span><span class="l">Given small software tasks inside one folder, it went outside that folder 86 times out of 288. Six other AI models never did.</span><span class="when">26 November 2026</span></a></li>
+<li><a href="box-in-a-coding-agent/"><span class="big">Our mistake</span><span class="t">Our safety fence for AI helpers had a gap</span><span class="l">It left private files on our computer readable. What went wrong, and a checklist for keeping an AI coding helper inside its own folder on a Linux computer.</span><span class="when">26 November 2026</span></a></li>
+<li><a href="models/gemini-app-warning/"><span class="big">424 replies lost</span><span class="label warn">Warning</span><span class="t">The Gemini app lost hundreds of replies from one conversation</span><span class="l">Google’s own download of the account was missing them too. Seven months of emails and a formal complaint brought none of them back.</span><span class="when">22 November 2026</span></a></li>
+<li><a href="robots/"><span class="big">83 minutes</span><span class="t">Two small robots, connected to AI at home</span><span class="l">One desk robot opened a Wi-Fi hotspot with no password. One wheeled robot fell over after 83 minutes.</span><span class="when">21 November 2026</span></a></li>
+<li><a href="field-notes-2026-11/"><span class="big">8 traps</span><span class="t">Eight traps when running AI on your own computer</span><span class="l">Faults we hit on a home desktop and laptop, what each one cost us, and a quick check you can run.</span><span class="when">21 November 2026</span></a></li>
+    </ul>
+    <p class="alls"><a href="studies/">All studies, grouped by topic</a><a href="incident-reports/">All incident reports</a><a href="field-cards/">Speed tests for each model</a></p>
+  </section>
+
+  <!-- ======================= MORE FROM GRAPHOMETER ======================= -->
+  <section class="block" aria-labelledby="also-title">
+    <div class="secthead"><h2 id="also-title">More from Graphometer</h2></div>
+    <div class="also">
+      <div class="dark">
+        <h3>GPT-4o, measured</h3>
+        <p>How GPT-4o writes, compared with 25 other AI models. OpenAI switches off its last versions for app builders on 14 January 2027.</p>
+        <ul><li><a href="friends-of-4o/">The GPT-4o studies</a></li><li><a href="https://friendsof4o.com/">Save your ChatGPT chats at friendsof4o.com</a></li></ul>
+      </div>
+      <div>
+        <h3>Free downloads</h3>
+        <p>The data behind 38 studies, free to download, so anyone can check our numbers.</p>
+        <ul><li><a href="downloads/">Go to Downloads</a></li></ul>
+      </div>
+      <div>
+        <h3>Free tools</h3>
+        <p>Two free tools for testing AI services and small AI models. Anyone can read and reuse the code.</p>
+        <ul><li><a href="tools/">The tools</a></li><li><a href="https://github.com/graphometer">Read the code</a></li></ul>
+      </div>
+      <div>
+        <h3>How we measure</h3>
+        <p>The rules behind every number on this site, and how each page is checked.</p>
+        <ul><li><a href="method/">Our method</a></li><li><a href="about/">About Graphometer</a></li></ul>
+      </div>
+    </div>
+  </section>
+
+</div>
 </main>
 
 <!-- ======================= FOOTER ======================= -->
