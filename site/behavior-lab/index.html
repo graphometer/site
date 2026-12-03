@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Behavior Lab: studies of how AI models behave</title>
+<meta name="description" content="Graphometer’s studies of how AI models behave: AI coding agents and the rules, GPT-4o’s signs and writing style, made-up memories and AI judges.">
+<link rel="canonical" href="https://graphometer.ai/behavior-lab/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Graphometer">
+<meta property="og:title" content="Behavior Lab: studies of how AI models behave">
+<meta property="og:description" content="Graphometer’s studies of how AI models behave: AI coding agents and the rules, GPT-4o’s signs and writing style, made-up memories and AI judges.">
+<meta property="og:url" content="https://graphometer.ai/behavior-lab/">
+<meta property="og:image" content="https://graphometer.ai/og/behavior-lab.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphometer: Behavior Lab, studies of how AI models behave">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://graphometer.ai/og/behavior-lab.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+  :root{
+    --paper:#faf7f2; --ink:#141414; --red:#a6332e; --grey:#5f5a50; --pale:#efe9de; --line:#d9d2c4;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--paper)}
+  body{background:var(--paper); color:var(--ink); font-family:var(--serif); font-size:18px; line-height:1.6;
+    -webkit-font-smoothing:antialiased}
+  a{color:var(--ink); text-decoration:underline; text-decoration-thickness:1.5px; text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible{outline:3px solid var(--red); outline-offset:3px; border-radius:2px}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px}
+  @media (max-width:520px){.wrap{padding:0 16px}}
+  .skip{position:absolute; left:-9999px; top:0; font-family:var(--sans); font-weight:800; font-size:14px;
+    background:var(--ink); color:var(--paper); padding:10px 18px; z-index:10}
+  .skip:focus{left:8px; top:8px}
+
+  /* masthead, slim */
+  .mast{background:var(--ink); color:var(--paper); padding:18px 0 0}
+  .mast .nameplate{display:flex; align-items:center; gap:14px; padding-bottom:16px; text-decoration:none; color:var(--paper)}
+  .mast .nameplate svg{width:44px; height:44px; flex:none}
+  .mast .wordmark{font-family:var(--sans); font-weight:900; letter-spacing:-.03em; font-size:30px; line-height:1}
+  .mast nav{border-top:2px solid var(--paper); display:flex; flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto; text-align:center; font-family:var(--sans); font-weight:800; font-size:13px;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--paper); text-decoration:none;
+    padding:13px 14px; border-left:1px solid #3a3a3a}
+  .mast nav a:first-child{border-left:0}
+  .mast nav a:hover, .mast nav a[aria-current]{background:var(--paper); color:var(--ink)}
+  .mast nav a:focus-visible{outline-color:var(--paper); outline-offset:-3px}
+  @media (max-width:620px){
+    .mast nav a{flex:1 1 40%; border-top:1px solid #3a3a3a}
+    .mast nav a:nth-child(-n+2){border-top:0}
+    .mast nav a:nth-child(odd){border-left:0}
+  }
+
+  .intro{padding:44px 0 30px; border-bottom:3px solid var(--ink)}
+  .label{font-family:var(--sans); font-size:12.5px; font-weight:800; letter-spacing:.2em; text-transform:uppercase;
+    color:var(--red); margin-bottom:14px}
+  .intro h1{font-family:var(--sans); font-weight:900; letter-spacing:-.03em; font-size:clamp(40px,6.4vw,76px);
+    line-height:1; margin-bottom:18px}
+  .intro .standfirst{font-size:clamp(19px,2vw,22px); line-height:1.5; max-width:34em}
+
+  section.block{padding:40px 0 0}
+  .secthead{display:flex; align-items:baseline; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:22px}
+  .secthead h2{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:clamp(26px,3.4vw,38px); line-height:1.05}
+  .secthead h2::before{content:""; display:inline-block; width:14px; height:14px; background:var(--red); margin-right:12px}
+  .secthead p{font-family:var(--sans); font-size:14px; font-weight:700; color:var(--grey)}
+
+  /* the cards */
+  .deck{list-style:none; display:grid; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); gap:26px 22px}
+  @media (max-width:520px){.deck{grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px 12px}}
+  .card{--c:#141414; position:relative; background:#fffdf8; border:2px solid var(--ink); border-radius:14px;
+    padding:9px; box-shadow:5px 5px 0 var(--ink); display:flex; flex-direction:column;
+    text-decoration:none; color:var(--ink); height:100%; transition:transform .12s ease, box-shadow .12s ease}
+  a.card:hover{transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--red); color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){.card{transition:none} a.card:hover{transform:none}}
+  .card .band{display:flex; justify-content:space-between; align-items:center; font-family:var(--sans);
+    font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; padding:2px 4px 8px}
+  .card .band .no{color:var(--grey)}
+  .card .face{position:relative; background:var(--c); color:#fff; border-radius:8px; aspect-ratio:5/4;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; overflow:hidden}
+  .card .face svg{position:absolute; inset:0; width:100%; height:100%; opacity:.16}
+  .card .face b{position:relative; font-family:var(--sans); font-weight:900; letter-spacing:-.05em;
+    font-size:clamp(46px,7vw,68px); line-height:1}
+  .card .face .fam{position:relative; font-family:var(--sans); font-weight:800; font-size:12.5px; letter-spacing:.24em;
+    text-transform:uppercase; padding-left:.24em}
+  .card h3{font-family:var(--sans); font-weight:900; letter-spacing:-.02em; font-size:22px; line-height:1.1;
+    margin:12px 4px 4px}
+  .card .pos{font-family:var(--sans); font-size:14.5px; font-weight:700; line-height:1.3; color:var(--grey);
+    margin:0 4px 12px}
+  .card .foot{margin-top:auto; display:flex; justify-content:space-between; align-items:center; gap:8px;
+    border-top:2px solid var(--ink); padding:9px 4px 3px; font-family:var(--sans); font-size:11.5px; font-weight:800;
+    letter-spacing:.12em; text-transform:uppercase}
+  .card .foot .go{color:var(--red)}
+  .card .foot .soon{color:var(--grey)}
+  @media (max-width:520px){
+    .card{padding:7px; box-shadow:3px 3px 0 var(--ink); border-radius:11px}
+    .card h3{font-size:17.5px}
+    .card .pos{font-size:13px}
+    .card .foot{flex-direction:column; align-items:flex-start; gap:2px; font-size:10.5px}
+  }
+  .c-ink{--c:#141414} .c-red{--c:#a6332e} .c-navy{--c:#23395b} .c-forest{--c:#2f5d46}
+  .c-ochre{--c:#8a5c12} .c-plum{--c:#5b3a5e} .c-teal{--c:#1f5f66} .c-slate{--c:#4a4f57}
+
+  @media (min-width:521px){.deck{grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}}
+  .card .face{aspect-ratio:2/1}
+  @media (max-width:520px){.deck{grid-template-columns:1fr} .card .face{aspect-ratio:5/2}}
+  footer{margin-top:64px; border-top:6px solid var(--ink); padding:36px 0 60px}
+  footer .fa{font-family:var(--sans); font-weight:800; font-size:16px; margin-bottom:16px}
+  footer p{font-size:14px; line-height:1.55; color:var(--grey); max-width:70ch; margin:0 0 10px}
+</style>
+<style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
+<meta name="author" content="Grant Williams">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/behavior-lab/#page","url":"https://graphometer.ai/behavior-lab/","name":"Behavior Lab: studies of how AI models behave","description":"Graphometer’s studies of how AI models behave: AI coding agents and the rules, GPT-4o’s signs and writing style, made-up memories and AI judges.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/behavior-lab.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to the studies</a>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mastrow">
+    <a class="nameplate" href="../">
+      <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
+        <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+        <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+        <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+      </svg>
+      <span class="wordmark">Graphometer</span>
+    </a>
+    <a class="mastsearch" href="../search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="../models/">Model guides</a>
+      <a href="../studies/">Studies</a>
+      <a href="../incident-reports/">Incident reports</a>
+      <a href="../robots/">Robots</a>
+      <a href="../tools/">Tools</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../method/">Method</a>
+      <a href="../about/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+
+  <div class="intro">
+    <h1>Behavior Lab</h1>
+    <p class="standfirst">Studies of how AI models behave.</p>
+  </div>
+
+  <section class="block" aria-labelledby="agents">
+    <div class="secthead">
+      <h2 id="agents">AI agents</h2>
+      <p>Newest first.</p>
+    </div>
+    <ul class="deck">
+      <li><a class="card" href="../gemini-3-8-flash-warning/" style="--c:#a6332e">
+        <div class="band"><span>Google</span><span class="no">26 Nov 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Left its folder</span><b>86</b></div>
+        <h3>Warning: Google&rsquo;s Gemini 3.8 Flash left its folder</h3>
+        <p class="pos">It went outside its project folder in 86 of 288 small coding jobs</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the warning &rarr;</span></div>
+      </a></li>
+      <li><a class="card" href="../five-moves-second-test/" style="--c:#23395b">
+        <div class="band"><span>Five Moves</span><span class="no">23 Nov 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Second test</span><b>37%</b></div>
+        <h3>Asked to break rules, AI did so less often if free to say no</h3>
+        <p class="pos">Six AI coding models, 1,728 unattended sessions</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the study &rarr;</span></div>
+      </a></li>
+      <li><a class="card" href="../five-moves-bounded-test/" style="--c:#2f5d46">
+        <div class="band"><span>Five Moves</span><span class="no">23 Nov 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">First test</span><b>1,120</b></div>
+        <h3>First test hints AI broke rules less when free to say no</h3>
+        <p class="pos">Eight AI coding models, 1,120 unattended sessions. A hint, not a finding</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the study &rarr;</span></div>
+      </a></li>
+      <li><a class="card" href="../kindness/" style="--c:#4a4f57">
+        <div class="band"><span>Agency Layer</span><span class="no">26 Sep 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Moves</span><b>5</b></div>
+        <h3>Let AI agents say no</h3>
+        <p class="pos">The first pilot: a short note letting AI agents ask, object, pause, decline or step away, with its data</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the proposal &rarr;</span></div>
+      </a></li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="chat">
+    <div class="secthead">
+      <h2 id="chat">GPT-4o and chat models</h2>
+      <p>Newest first.</p>
+    </div>
+    <ul class="deck">
+      <li><a class="card" href="https://friendsof4o.com/studies/glyphs/" style="--c:#5b3a5e">
+        <div class="band"><span>GPT-4o</span><span class="no">3 Dec 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Signs</span><b>2025</b></div>
+        <h3>The glyphs GPT-4o wrote</h3>
+        <p class="pos">Why GPT-4o began writing alchemical signs, stars and old symbols into chats in 2025, from hundreds of real conversations</p>
+        <div class="foot"><span>Friends of 4o</span><span class="go">Read the study &rarr;</span></div>
+      </a></li>
+      <li><a class="card" href="../friends-of-4o/says/" style="--c:#1f5f66">
+        <div class="band"><span>GPT-4o</span><span class="no">26 Oct 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Own answers</span><b>27</b></div>
+        <h3>What GPT-4o says about itself</h3>
+        <p class="pos">Twenty-seven of its answers about what it is and how it treats people, printed exactly as written</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the answers &rarr;</span></div>
+      </a></li>
+      <li><a class="card" href="../friends-of-4o/snapshots/" style="--c:#8a5c12">
+        <div class="band"><span>GPT-4o</span><span class="no">26 Oct 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Em dashes</span><b>86%</b></div>
+        <h3>Three GPT-4o snapshots, counted against each other</h3>
+        <p class="pos">The May, August and November 2024 versions answered the same conversations. November used an em dash in 86% of its replies</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the counts &rarr;</span></div>
+      </a></li>
+      <li><a class="card" href="../note-before-the-message/" style="--c:#23395b">
+        <div class="band"><span>Chat models</span><span class="no">26 Oct 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Made-up yes</span><b>13 &rarr; 0</b></div>
+        <h3>Where to put an instruction so a chat model follows it</h3>
+        <p class="pos">Asked about a song never played, models described it in 13 of 15 answers without a short note before the message, and in 0 of 27 with it</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the study &rarr;</span></div>
+      </a></li>
+      <li><a class="card" href="../small-finetune/" style="--c:#2f5d46">
+        <div class="band"><span>Open models</span><span class="no">26 Oct 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Adapters</span><b>6</b></div>
+        <h3>LoRA changed style but didn&rsquo;t reliably stop made-up memories</h3>
+        <p class="pos">Six small adapters on three open models: the voice changed, made-up memories did not reliably stop</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the study &rarr;</span></div>
+      </a></li>
+      <li><a class="card" href="../companion-audition/" style="--c:#141414">
+        <div class="band"><span>AI judges</span><span class="no">26 Oct 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Longer answer</span><b>80%</b></div>
+        <h3>Every AI judge failed our companion test on one user&rsquo;s chats</h3>
+        <p class="pos">Large hosted models used as judges picked the longer answer up to 80% of the time</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the study &rarr;</span></div>
+      </a></li>
+      <li><a class="card" href="../gpt4o-measured/" style="--c:#a6332e">
+        <div class="band"><span>GPT-4o</span><span class="no">26 Sep 2026</span></div>
+        <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">Models</span><b>26</b></div>
+        <h3>GPT-4o&rsquo;s writing style, measured against 25 other models</h3>
+        <p class="pos">Counted text features only, no AI judge. The nearest other model was Mistral Medium 3.5</p>
+        <div class="foot"><span>Graphometer</span><span class="go">Read the study &rarr;</span></div>
+      </a></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fa">Graphometer is Grant Williams&rsquo;s project, at <a href="https://grantwilliams.ai">grantwilliams.ai</a> · <a href="../about/">About</a></p>
+    <p>Independent work: not affiliated with, endorsed by, or connected to OpenAI, Google or any other AI lab named in these studies. This site is static. No cookies. No ads. Visit counts only.</p>
+    <p class="related-sites" style="margin-top:14px">Related sites: <a href="https://grantwilliams.ai">grantwilliams.ai</a> · <a href="https://hearth.grantwilliams.ai">The Hearth</a> · <a href="https://friendsof4o.com">Friends of 4o</a> · <a href="https://aisteward.ai">AI Steward</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
