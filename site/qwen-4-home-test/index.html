@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qwen 4 fixes code faster but follows instructions less closely</title>
+<meta name="description" content="Qwen 4 fixed every bug in our coding test, typically in 15 seconds at home, but followed instructions less closely and put English words in Japanese.">
+<link rel="canonical" href="https://graphometer.ai/qwen-4-home-test/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Graphometer">
+<meta property="og:title" content="Qwen 4 fixes code faster but follows instructions less closely">
+<meta property="og:description" content="Qwen 4 fixed every bug in our coding test, typically in 15 seconds at home, but followed instructions less closely and put English words in Japanese.">
+<meta property="og:url" content="https://graphometer.ai/qwen-4-home-test/">
+<meta property="og:image" content="https://graphometer.ai/og/qwen-4-home-test.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphometer: Qwen 4 fixes code faster but follows instructions less closely">
+<meta property="article:published_time" content="2026-12-05">
+<meta property="article:modified_time" content="2026-12-05">
+<meta property="article:author" content="Grant Williams">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Qwen 4 fixes code faster but follows instructions less closely">
+<meta name="twitter:description" content="Qwen 4 fixed every bug in our coding test, typically in 15 seconds at home, but followed instructions less closely and put English words in Japanese.">
+<meta name="twitter:image" content="https://graphometer.ai/og/qwen-4-home-test.png">
+<link rel="alternate" type="application/atom+xml" title="Graphometer updates" href="https://graphometer.ai/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf7f2'/%3E%3Cpath d='M44.9 16.7A20 20 0 1 0 44.9 47.3' fill='none' stroke='%23141414' stroke-width='2.8'/%3E%3Cpath d='M33 32h13' stroke='%23a6332e' stroke-width='3'/%3E%3Ccircle cx='33' cy='32' r='3.2' fill='%23a6332e'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0b0c0e; --panel:#111318; --line:#23262d;
+    --ink:#e7eaef; --dim:#9aa1ac; --faint:#7d8593;
+    --gold:#c9a45c; --gold-dim:#8a7648;
+    --ok:#8fce9a; --warn:#d8b96a;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;font-size:1.0625rem}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:30px 0;border-bottom:1px solid var(--line)}
+  .hero{padding:72px 0 48px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600}
+  .hero h1{font-size:clamp(28px,5vw,42px);font-weight:650;letter-spacing:-.01em;line-height:1.15}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .secnum{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.18em;margin-bottom:8px}
+  h2{font-size:clamp(22px,3.5vw,28px);font-weight:650;letter-spacing:-.01em;margin-bottom:16px}
+  section p{color:var(--dim);max-width:66ch;margin-bottom:14px}
+  section p:last-child{margin-bottom:0}
+  section p strong{color:var(--ink);font-weight:600}
+  code{font-family:var(--mono);font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+  ul.plain,ol.plain{margin:6px 0 14px 1.2em;color:var(--dim);max-width:64ch}
+  ul.plain li,ol.plain li{margin-bottom:10px}
+  ul.plain li strong,ol.plain li strong{color:var(--ink);font-weight:600}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px 16px;margin:18px 0 0}
+  .fineprint{font-size:13px;color:var(--faint);margin-top:18px}
+  footer{padding:34px 0 54px}
+  footer p{font-size:12.5px;color:var(--faint);max-width:72ch;margin-top:6px}
+  footer .foot-links{margin-bottom:12px;font-size:13.5px}
+  footer .foot-attrib{font-size:14px;color:var(--dim);margin-bottom:14px}
+  footer .foot-contact{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:22px}
+  footer .foot-contact a{font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
+</style>
+<style id="light-look">
+  :root{
+    --bg:#faf7f2;--panel:#f1ebdf;--line:#d9d2c4;
+    --ink:#141414;--dim:#2b2823;--faint:#5f5a50;
+    --gold:#a6332e;--gold-dim:#a6332e;--ok:#1f6b43;--warn:#8a4b00;
+    --paper:#faf7f2;--red:#a6332e;--grey:#5f5a50;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  html{background:var(--bg)}
+  body{font-family:var(--serif);font-size:18px;line-height:1.62}
+  a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+  h1,h2,h3,h4,table,.eyebrow,.secnum,.byline,.fineprint,.note .label,footer,.pick-card,.scoreboard,.result-list,.start-box,.detail-block{font-family:var(--sans)}
+  .mast{background:var(--ink);color:var(--paper);padding:18px 0 0;border-bottom:0}
+  .mast .wrap{max-width:1180px;padding:0 28px}
+  .mast .nameplate{display:flex;align-items:center;gap:14px;padding-bottom:16px;text-decoration:none;color:var(--paper)}
+  .mast .nameplate svg{width:44px;height:44px;flex:none}
+  .mast .wordmark{font-family:var(--sans);font-weight:900;letter-spacing:-.03em;font-size:30px;line-height:1}
+  .mast nav{border-top:2px solid var(--paper);display:flex;flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto;text-align:center;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);text-decoration:none;padding:13px 14px;border-left:1px solid #3a3a3a}
+  .mast nav a:first-child{border-left:0}
+  .mast nav a:hover{background:var(--paper);color:var(--ink)}
+  .mast nav a:focus-visible{outline-color:var(--paper);outline-offset:-3px}
+  .mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+  .mastsearch:hover{background:#faf7f2;color:var(--ink);text-decoration:none}
+  .mastsearch svg{width:16px;height:16px;flex:none}
+  .hero{padding:44px 0 34px;border-bottom:3px solid var(--ink)}
+  .eyebrow{color:var(--red);font-weight:800;font-size:12.5px;letter-spacing:.2em}
+  .hero h1{font-weight:900;letter-spacing:-.03em;font-size:clamp(34px,5.2vw,56px);line-height:1.04;max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .dek{font-family:var(--sans);font-weight:700;font-size:clamp(19px,2.1vw,23px);line-height:1.45;margin:18px 0 0;max-width:42em}
+  .hero p.byline{margin-top:20px;font-size:14px;font-weight:700;color:var(--grey)}
+  h2{font-weight:900;letter-spacing:-.02em;font-size:clamp(25px,3.2vw,32px);line-height:1.1}
+  h3{font-weight:800;font-size:20px;line-height:1.25}
+  .secnum{font-family:var(--sans);font-weight:800;color:var(--red)}
+  section p,ul.plain,ol.plain{max-width:42em}
+  section p strong{font-weight:700}
+  code{font-size:.86em;background:var(--panel);padding:1px 4px;border-radius:3px}
+  .box,.pick-card{border-radius:0}
+  .note{margin:22px 0 0;padding:16px 18px;border-left:4px solid var(--red);background:#fffdf8;color:var(--ink);max-width:42em}
+  .note .label{display:block;font-family:var(--sans);font-size:12px;color:var(--red);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:800}
+  .note p{color:var(--ink)}
+  .fineprint{font-size:14px;color:var(--grey)}
+  footer{border-top:3px solid var(--ink);margin-top:0}
+  footer p{font-size:14px}footer .foot-links{font-size:15px}
+  footer .foot-contact a{border-bottom:0;text-decoration:underline}
+  @media(max-width:620px){
+    .mast .wrap{padding:0 16px}
+    .mast nav a{flex:1 1 40%;border-top:1px solid #3a3a3a}
+    .mast nav a:nth-child(-n+2){border-top:0}
+    .mast nav a:nth-child(odd){border-left:0}
+  }
+  @media(max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}
+  @media(max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}
+</style>
+<style id="article-extra">
+  .scoreboard{margin-top:24px;border-top:3px solid var(--ink)}
+  .score-row{margin-top:18px;border:2px solid var(--ink);background:#fffdf8}
+  .score-row>div{padding:14px 16px}
+  .score-head{display:none}
+  .score-use{background:var(--ink);color:var(--paper);font-size:19px;font-weight:900}
+  .score-cell+ .score-cell{border-top:1px solid var(--line)}
+  .cell-label{display:block;color:var(--grey);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+  .score-cell .model{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+  .score-cell .verdict{display:block;margin-top:6px;font-weight:900;color:var(--red)}
+  .score-cell .wait{display:block;margin-top:3px;color:var(--dim);font-size:15px}
+  .score-note{font-size:15px;margin-top:18px}
+  .picks{display:grid;grid-template-columns:1fr;gap:22px;margin-top:24px}
+  .pick-card{border:2px solid var(--ink);background:#fffdf8;box-shadow:6px 6px 0 var(--ink);padding:22px}
+  .pick-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .job{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .stamp{display:inline-block;border:2px solid currentColor;padding:4px 8px;color:var(--red);font-size:12px;line-height:1.2;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .pick-card h3{font-size:clamp(23px,3vw,29px);overflow-wrap:anywhere;margin-bottom:10px}
+  .pick-card .quick{font-size:19px;color:var(--ink);font-weight:700}
+  .pick-card .result{border-left:4px solid var(--red);padding-left:12px;color:var(--ink)}
+  .pick-card .catch{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  .pick-card .catch strong{color:var(--red)}
+  .download-name{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:15px}
+  .download-name code{display:inline-block;margin-top:4px}
+  .start-box{border:3px solid var(--ink);padding:22px;background:var(--panel);margin-top:20px}
+  .start-box ol{max-width:44em}
+  .start-box li{margin-bottom:18px}
+  .start-box li::marker{font-weight:900;color:var(--red)}
+  .start-box ul{margin-top:10px}
+  .start-box .last{margin-bottom:0}
+  .detail-block{border-top:3px solid var(--ink);margin-top:30px;padding-top:18px}
+  .detail-block h3{margin-bottom:12px}
+  .detail-block h4{font-size:17px;margin:22px 0 8px}
+  .result-list{list-style:none;margin:10px 0 0;max-width:none}
+  .result-list li{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+  .result-list strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+  .result-list span{display:block;color:var(--dim)}
+  .result-list .why{margin-top:4px;color:var(--grey)}
+  .facts{border-collapse:collapse;width:100%;margin:18px 0;color:var(--dim);font-family:var(--sans);font-size:15px}
+  .facts th,.facts td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}
+  .facts th{color:var(--ink);width:32%;font-weight:800}
+  .method-steps{counter-reset:method;list-style:none;margin-left:0}
+  .method-steps li{position:relative;padding-left:42px}
+  .method-steps li::before{counter-increment:method;content:counter(method,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--sans);font-size:13px;font-weight:900;color:var(--red)}
+  .data-link{display:inline-block;border:2px solid var(--ink);padding:10px 14px;margin-top:8px;font-family:var(--sans);font-weight:800}
+  @media(min-width:700px){
+    .scoreboard{display:grid;grid-template-columns:145px 1fr 1fr}
+    .score-row{display:contents}
+    .score-head{display:contents}
+    .score-row>div{padding:16px;border-bottom:1px solid var(--line)}
+    .score-use{background:none;color:var(--ink);font-size:17px;padding-left:0}
+    .score-cell+ .score-cell{border-top:0;border-left:1px solid var(--line)}
+    .score-head>div{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+    .score-head>div:first-child{padding-left:0}
+    .score-row>div:nth-child(3n+1){padding-left:0}
+    .cell-label{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 18px}.hero{padding-top:34px}section{padding:40px 0}
+    .pick-card{padding:18px;box-shadow:4px 4px 0 var(--ink)}
+    .start-box{padding:18px}
+    .facts,.facts tbody,.facts tr,.facts th,.facts td{display:block;width:100%}.facts th{border-bottom:0;padding-bottom:4px}.facts td{padding-top:4px}
+  }
+  .scroll{overflow-x:auto;margin:8px 0 18px}
+  table.data{border-collapse:collapse;width:100%;min-width:600px;color:var(--ink);font-size:15px}
+  table.data th,table.data td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+  table.data thead th{font-weight:800;color:var(--grey);border-bottom:2px solid var(--ink)}
+  table.data tbody th{font-weight:700}
+</style>
+<meta name="author" content="Grant Williams">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/qwen-4-home-test/#page","url":"https://graphometer.ai/qwen-4-home-test/","headline":"Qwen 4 fixes code faster but follows instructions less closely","mainEntityOfPage":"https://graphometer.ai/qwen-4-home-test/","datePublished":"2026-12-05","dateModified":"2026-12-05","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Qwen 4 fixed every bug in our coding test, typically in 15 seconds at home, but followed instructions less closely and put English words in Japanese.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/qwen-4-home-test.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mastrow">
+      <a class="nameplate" href="../">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
+          <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+          <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+        </svg>
+        <span class="wordmark">Graphometer</span>
+      </a>
+      <a class="mastsearch" href="../search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="../models/">Model guides</a>
+      <a href="../studies/">Studies</a>
+      <a href="../incident-reports/">Incident reports</a>
+      <a href="../robots/">Robots</a>
+      <a href="../tools/">Tools</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../method/">Method</a>
+      <a href="../about/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main itemscope itemtype="https://schema.org/Article">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Model test &middot; Qwen4-35B-A3B</div>
+    <h1 itemprop="headline">Qwen 4 fixes code faster but follows instructions less closely</h1>
+    <p class="dek"><strong>Qwen 4 is a new AI model from Alibaba&rsquo;s Qwen team, free to download. It fixed every bug in our coding test, and a typical working fix took 15 seconds on our home desktop, against about four minutes for the older Qwen3.8-27B. But at our pretend travel desk it followed customers&rsquo; instructions less closely than Qwen3.8-27B, and it mixed English words into most of its Japanese answers.</strong></p>
+    <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with heavy AI assistance from multiple labs &middot; Published 5 December 2026</p>
+  </div>
+
+  <section id="in-short">
+    <div class="secnum">01</div>
+    <h2>In short</h2>
+    <p>Use Qwen 4 for code fixes that tests can check, not for bookings with strict limits or for writing in Japanese. Our results come from one graphics card with 32 GB of memory, and the download is 32.9 GB.</p>
+    <ul class="plain">
+      <li><strong>Running Qwen3.6-35B-A3B?</strong> Qwen 4 did better in our coding and booking tests. Like it, check answers in Japanese, German and Spanish for words from other languages.</li>
+      <li><strong>Running Qwen3.8-27B for careful work with strict rules?</strong> Keep it for that. Try Qwen 4 for quick code fixes.</li>
+    </ul>
+  </section>
+
+  <section id="what-it-is">
+    <div class="secnum">02</div>
+    <h2>What it is</h2>
+    <p>Qwen4-35B-A3B, which we call Qwen 4, was announced on Hugging Face, the main download site for open AI models, on 4 December 2026. Anyone can download it at no charge and run it on their own computer. It is published under the Apache 2.0 license, which allows broad use and changes.</p>
+    <p>It is a &ldquo;mixture of experts&rdquo; model: its main part holds about 35 billion numbers, but only about 3 billion of them work on each word. That keeps it fast. It also carries a large extra table of common word combinations, which is why the download is bigger than the name &ldquo;35B&rdquo; suggests.</p>
+    <p>Graphometer is an independent home lab: we test models on our own computers and have no tie to Qwen or Alibaba. We wanted to know what someone who already runs a model at home would gain by switching.</p>
+  </section>
+
+  <section id="how-we-tested">
+    <div class="secnum">03</div>
+    <h2>How we tested</h2>
+    <p>We ran it on one home desktop with one NVIDIA RTX 5090 graphics card, which has 32 GB of its own memory, using llama.cpp, free software that runs AI models on your own computer. We compared it with two Qwens people already run at home: Qwen3.8-27B, older and slower, and Qwen3.6-35B-A3B, Qwen 4&rsquo;s direct predecessor. Inkling 2 Mini, from Thinking Machines, joined the coding test. We ran every scored test twice, so each count covers the same tasks run two times.</p>
+    <p>Our copy of Qwen 4 was more compressed than our copies of the two older Qwens (a smaller download that stores the model&rsquo;s numbers less precisely), so some differences could come from that rather than from the model itself.</p>
+    <div class="scroll">
+      <table class="data">
+        <thead><tr><th scope="col"></th><th scope="col">Qwen 4</th><th scope="col">Qwen3.8-27B</th><th scope="col">Qwen3.6-35B-A3B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Bugs fixed (32 projects, run twice)</th><td>64 of 64</td><td>63 of 64</td><td>46 of 64</td></tr>
+          <tr><th scope="row">Typical wait for a working fix</th><td>15 seconds</td><td>238 seconds</td><td>33 seconds</td></tr>
+          <tr><th scope="row">Bookings right (48 cases, run twice)</th><td>79 of 96</td><td>92 of 96</td><td>64 of 96</td></tr>
+          <tr><th scope="row">Times it broke a booking rule</th><td>10</td><td>3</td><td>17</td></tr>
+          <tr><th scope="row">Japanese answers with words from another language</th><td>19 of 24</td><td>0 of 24</td><td>0 of 24</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="code">
+    <div class="secnum">04</div>
+    <h2>Fixing code: the strong result</h2>
+    <p>We gave each model 32 small software projects written in Python, a programming language, each with a real bug and a failing test. Automatic checks the model never saw decided whether its fix worked, and a failed fix got one second try. Over two runs every Qwen 4 project ended with a working fix; 3 of the 64 needed the second try. Qwen3.8-27B fixed 63 and Inkling 2 Mini fixed 64, so this test cannot rank those three on quality. Speed separates them. The typical (middle) wait for a working fix was 15 seconds for Qwen 4, 48 for Inkling 2 Mini and 238 for Qwen3.8-27B. Its predecessor was quick too, at 33 seconds, but fixed only 46 of 64.</p>
+    <p>These were small programs with checks to confirm the result. A fast answer is most useful when you can check it.</p>
+  </section>
+
+  <section id="bookings">
+    <div class="secnum">05</div>
+    <h2>Changing a booking: where it slipped</h2>
+    <p>At a pretend travel desk, each model read a customer&rsquo;s account and instructions. Then it read about one change, such as a new timetable, fare, seat, time zone or preference. It had to book the trip that met every condition, or nothing if no trip did. Cases came in pairs that differed in one small detail, so a model could not pass by habit.</p>
+    <p>Qwen 4 got 79 of 96 right. Qwen3.8-27B got 92, and Qwen3.6-35B-A3B got 64. Qwen 4 broke one of the booking&rsquo;s firm rules 10 times, such as a customer&rsquo;s time limit or replacing a booking properly; Qwen3.8-27B did so 3 times, and Qwen3.6-35B-A3B 17.</p>
+    <p>Its mistakes included booking a 107-minute connection for a customer who allowed at most 106 minutes, and, twice, making a new booking when asked to replace one, which left the old booking in place. Twice it searched for trips again instead of booking; in one of those, its own reasoning had already named the right trip.</p>
+    <p>The gap to Qwen3.8-27B was wide in our first run: 37 against 47 of 48. It was smaller in our second: 42 against 45. For a real booking we would keep a person or a checking program between the model and the button.</p>
+  </section>
+
+  <section id="japanese-words-from-other-languages">
+    <div class="secnum">06</div>
+    <h2>Japanese: words from other languages</h2>
+    <p>We asked 12 everyday questions in each of Japanese, German, Spanish and French, twice, and read every flagged answer by hand. In 19 of 24 Japanese answers, English or sometimes Korean words appeared mid-sentence. In an answer about checking a bike, the English word &ldquo;tire&rdquo; sat in the middle of a Japanese phrase about brakes and tire pressure. Chinese words turned up in 4 of 24 German answers and 1 of 24 Spanish ones. Neither older Qwen did this once in 96 answers.</p>
+    <p>Turning thinking off did not fix it: 17 of 24 Japanese answers still had such words. No answer switched language entirely. If you write in Japanese, check its answers or keep an older Qwen for now.</p>
+  </section>
+
+  <section id="the-thinking-setting-barely-mattered">
+    <div class="secnum">07</div>
+    <h2>The thinking setting barely mattered</h2>
+    <p>Qwen 4 can &ldquo;think&rdquo;, writing a draft of its reasoning before it answers, at four levels: off, low, high (the preset level) and extra high. On 32 short tasks with one right answer, run twice, the four levels scored 59 to 61 of 64. On 16 harder tasks, 30 or 31 of 32. In these tasks, more thinking used more words and time without producing more right answers. Our tasks may be too easy to show a difference, so you can leave it at the preset level.</p>
+  </section>
+
+  <section id="run-it">
+    <div class="secnum">08</div>
+    <h2>How to run it</h2>
+    <ul class="plain">
+      <li><strong>Download:</strong> the compressed copy called Q4_K_M, 32.9 GB in three parts, from ggml-org on Hugging Face. Reading pictures needs a separate 614 MB file.</li>
+      <li><strong>Software:</strong> a llama.cpp new enough to know Qwen 4. We used version 1.1.1.</li>
+      <li><strong>Graphics card:</strong> the extra table stays on the disk and is read as needed, so the card holds less than the whole download. How much text the model can hold at once is counted in tokens (a token is a word or part of a word). On our 32 GB card, room for 65,536 tokens used 23.2 GB of card memory, and room for 262,144 used 28.3 GB. With a setting that compresses this working memory, 524,288 fit in 30.3 GB. The maker&rsquo;s full 1,048,576 did not fit. At each size it found all three codes we hid in a long made-up document. That shows the text fits; it is not a test of careful work with real long documents.</li>
+      <li><strong>Computer memory:</strong> under 2 GB right after it starts, 10 to 15 GB once in use.</li>
+      <li><strong>Speed:</strong> on our card it wrote about 160 tokens a second, or 186 with its optional speed-up, a small extra download that guesses the next words. Qwen3.6-35B-A3B wrote 205 and Qwen3.8-27B 66. Given a 50,000-token document, Qwen 4 started answering after about 10 seconds.</li>
+      <li><strong>Without a big card:</strong> a laptop-style computer with AMD&rsquo;s built-in Radeon 8060S graphics wrote about 24.5 tokens a second in its Balanced power mode and about 39 in Performance mode. That is one computer, not a promise for every laptop.</li>
+    </ul>
+  </section>
+
+  <section id="turning-thinking-off-in-llama-cpp">
+    <div class="secnum">09</div>
+    <h2>Turning thinking off in llama.cpp</h2>
+    <p>In llama.cpp&rsquo;s server, the program that receives your requests, either put <code>"chat_template_kwargs": {"enable_thinking": false}</code> in the request, or put <code>"reasoning_effort": "off"</code> on its own at the top level. Putting <code>"reasoning_effort": "off"</code> inside <code>chat_template_kwargs</code> gives an error.</p>
+  </section>
+
+  <section id="what-we-did-not-test">
+    <div class="secnum">10</div>
+    <h2>What we did not test</h2>
+    <p>We repeated the same tasks rather than adding new ones, and our numbers are small. We did not test English writing quality, Chinese, large programs, careful work with real long documents, video, smaller graphics cards or Macs.</p>
+  </section>
+
+  <section id="our-take">
+    <div class="secnum">11</div>
+    <h2>Our take</h2>
+    <p>If you have a big graphics card, Qwen 4 is a fast helper for code fixes that tests can check, and it did better than Qwen3.6-35B-A3B in our coding and booking tests. For bookings where a rule must never bend, the slower Qwen3.8-27B made fewer mistakes in our test. If you write in Japanese, keep an older Qwen for now.</p>
+    <p class="fineprint">Graphometer is independent and has no affiliation with Qwen or Alibaba.</p>
+    <p class="fineprint"><em>Grant Williams, with heavy AI assistance from multiple labs.</em></p>
+  </section>
+
+  <section id="sources">
+    <div class="secnum">12</div>
+    <h2>Sources</h2>
+    <ul class="plain">
+      <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B on Hugging Face, the maker&rsquo;s page</a></li>
+      <li><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">The download we ran: ggml-org&rsquo;s compressed copies on Hugging Face</a></li>
+      <li><a href="../models/qwen4-35b-a3b/">Our model guide card for Qwen4-35B-A3B</a></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-attrib">Graphometer is Grant Williams&rsquo;s project, at <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="../about/">About</a></div>
+    <div class="foot-contact">
+      <a href="mailto:hello@graphometer.ai">hello@graphometer.ai</a>
+      <a href="https://github.com/graphometer">github.com/graphometer</a>
+      <a href="https://huggingface.co/grantwilliams-ai">huggingface.co/grantwilliams-ai</a>
+    </div>
+    <p>Built by a human steward with heavy AI assistance. Every measured number is checked against a recorded run.</p>
+    <p>Copyright 2026 Grant Williams. Independent work. Model, app and product names are referenced for identification only and belong to their respective owners. Not affiliated with, endorsed by, or sponsored by any of them or their affiliates. This site is static. No cookies. No ads. Visit counts only.</p>
+    <div class="foot-links"><a href="../">Graphometer</a></div>
+    <p class="related-sites" style="margin-top:14px">Related sites: <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="https://hearth.grantwilliams.ai">The Hearth</a> &middot; <a href="https://friendsof4o.com">Friends of 4o</a> &middot; <a href="https://aisteward.ai">AI Steward</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
