@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: Which Qwen should I run?">
 <meta property="article:published_time" content="2026-08-09">
-<meta property="article:modified_time" content="2026-11-28">
+<meta property="article:modified_time" content="2026-12-05">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Which Qwen should I run?">
@@ -208,7 +208,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/qwen/#page","url":"https://graphometer.ai/qwen/","headline":"Which Qwen should I run?","mainEntityOfPage":"https://graphometer.ai/qwen/","datePublished":"2026-08-09","dateModified":"2026-11-28","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"A guide to the Qwen family: which generations are open, what runs on your GPU and RAM, how to start a Qwen in Ollama, and when a hosted API is better.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/qwen.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/qwen/#page","url":"https://graphometer.ai/qwen/","headline":"Which Qwen should I run?","mainEntityOfPage":"https://graphometer.ai/qwen/","datePublished":"2026-08-09","dateModified":"2026-12-05","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"A guide to the Qwen family: which generations are open, what runs on your GPU and RAM, how to start a Qwen in Ollama, and when a hosted API is better.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/qwen.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -246,7 +246,8 @@
       <div class="eyebrow">Family guide · one RTX 5090 desktop</div>
       <h1 itemprop="headline">Which <em>Qwen</em> should I run?</h1>
       <p class="subtitle">On one desktop with a 32 GB RTX 5090, the Qwen3.6 35B and 27B ran fully on the graphics card at 227 and 72 tokens a second; one configuration each, July 2026.</p>
-      <p class="subtitle">Update, 28 November 2026: Alibaba released Qwen4-Max through its API on 16 November and said smaller Qwen4 models would be available to download later. The measurements on this page are from July and August 2026. <a href="../models/qwen3-8-27b/">Qwen3.8-27B</a> is now the default model in the agent we use day to day. We also have a guide to <a href="../models/qwen3-8-flash-next/">Qwen3.8-Flash-Next</a>.</p>
+      <p class="subtitle">Update, 5 December 2026: Alibaba released Qwen4-Max through its API only on 16 November. Now Qwen4-35B-A3B, a smaller Qwen 4 model, is available to download. On our 32 GB card it fixed every bug in our coding test, typically in 15 seconds, against 238 seconds for Qwen3.8-27B. Qwen3.8-27B made fewer booking mistakes, and Qwen4-35B-A3B mixed words from other languages into Japanese, German and Spanish answers. Read <a href="../qwen-4-home-test/">our home test</a> and the <a href="../models/qwen4-35b-a3b/">model guide</a>. The older measurements below keep their own dates.</p>
+      <p class="subtitle"><a href="../models/qwen3-8-27b/">Qwen3.8-27B</a> is now the default model in the agent we use day to day. We also have a guide to <a href="../models/qwen3-8-flash-next/">Qwen3.8-Flash-Next</a>.</p>
       <div class="note"><span class="label">In short</span>
         <ul class="plain">
           <li><strong>Pick by your graphics card's memory.</strong> The chooser's picks:
@@ -255,7 +256,7 @@
               <li>8 to 12 GB: the 4B and 9B-class at 4-bit (maker's sizing; not run here).</li>
               <li>16 GB: a 14B-class at 4-bit, or the 27B at 4-bit with part of it on the CPU (file-size arithmetic; not run here).</li>
               <li>24 GB: the Qwen3.6 27B at 4-bit (arithmetic; we ran it only on a 32 GB card).</li>
-              <li>32 GB: the Qwen3.6 35B, the 27B, or a 30B-class vision model, fully on the card (measured).</li>
+              <li>32 GB: Qwen4-35B-A3B for code fixes you can test, Qwen3.8-27B for bookings with strict rules, or Qwen3.6 27B as a first Qwen. Qwen3.6 35B is still the faster writer. A 30B-class vision model also fits. All are measured on the card.</li>
               <li>32 GB plus RAM: the Qwen3.5 122B at 26 to 38 tokens a second with roughly 96 GB or more of RAM, the 397B at 14 to 20 with roughly 176 GB or more (one configuration each, August 2026; we measured only on 188 GiB).</li>
               <li>None of these: hosted Qwen.</li>
             </ul>
@@ -264,7 +265,7 @@
           <li><strong>As of August 2026, hosted Qwen was cheaper; local keeps your prompts on your machine.</strong> Our rule of thumb: privacy-sensitive or high-volume, predictable work runs local; frontier-quality one-offs and million-token contexts (room for a million tokens of text at once) run hosted. <a href="#hosted">Local or hosted</a></li>
         </ul>
       </div>
-      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-09">9 August 2026</time><meta itemprop="dateModified" content="2026-11-21"></p>
+      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-09">9 August 2026</time><meta itemprop="dateModified" content="2026-12-05"></p>
     </div>
 
     <section id="family">
@@ -279,17 +280,16 @@
       use every day) to the 122B and 397B, so the guidance here is what we
       measured, labeled as measured, next to what the vendor claims,
       labeled as claims.</p>
-      <p>Four generations matter today. The one-line version: <strong>3.5
-      and 3.6 are the open ones you can run; 3.7 is API-only; 3.8 is now
-      open too, in two very different sizes and under two different
-      licenses.</strong></p>
+      <p>The one-line version: <strong>3.5, 3.6 and 3.8 are open ones you
+      can run; 3.7 is API-only; Qwen 4 now has an open model too.</strong></p>
       <table class="facts">
         <tr><th scope="row">Qwen3.5 (open)</th><td>The current big open generation: mixture-of-experts models topping out at the 397B and the 122B we serve here, Apache 2.0, with built-in speculative-decoding heads (built-in guessing heads). Our measured deep-dive is the <a href="../qwen35/">Qwen3.5 pair field card</a>.</td></tr>
         <tr><th scope="row">Qwen3.6 (open)</th><td>Open weights: a 27B and a 35B mixture-of-experts, Apache 2.0, files verified on the official organization. Our daily drivers below come from this generation and its predecessors.</td></tr>
         <tr><th scope="row">Qwen3.7 (API only)</th><td><span class="asstated">Max, Plus and Flash tiers on the official API and aggregators; the vendor states they are proprietary. No 3.7 weights have ever shipped.</span></td></tr>
         <tr><th scope="row">Qwen3.8 (open, in two sizes)</th><td>The Max is live as an API, and both promised open releases have now shipped: a 2.4-trillion-parameter Max-class model on 2026-08-12 under a custom license with revenue thresholds, and a 27B on 2026-08-14 under Apache 2.0. <strong>Two models, one version number, two different licenses</strong>, so check the file in the repository you actually download. Verified status, revisions and the fake-repository warning live on our <a href="../qwen38-readiness/">Qwen3.8 release watch</a>; the 27B's measured record, taken on the day it shipped, is the <a href="../qwen38-27b/">Qwen3.8-27B field card</a>.</td></tr>
+        <tr><th scope="row">Qwen 4 (open)</th><td>Qwen4-Max is API-only (16 November 2026). Qwen4-35B-A3B is available to download under Apache 2.0, and the maker says more open Qwen 4 models are on the way. We ran it on one 32 GB card. See <a href="../qwen-4-home-test/">our home test</a> and the <a href="../models/qwen4-35b-a3b/">model guide</a>.</td></tr>
       </table>
-      <p class="fineprint">This page: published 9 August 2026, last updated 14 August 2026; a note was added on 28 November 2026.
+      <p class="fineprint">This page: published 9 August 2026, last updated 5 December 2026 (the Qwen 4 row added that day).
       Generation status checked 2026-08-09; the
       Qwen3.8 row refreshed 2026-08-14. The release-watch page carries the
       dated table and updates as things actually ship.</p>
@@ -314,11 +314,13 @@
           <tr><td class="t">16 GB VRAM</td><td class="t">A 14B-class at 4-bit comfortably; the 27B at 4-bit with partial CPU offload</td><td>untested here</td><td class="t">arithmetic from file sizes</td></tr>
           <tr><td class="t">24 GB VRAM</td><td class="t">The Qwen3.6 27B at 4-bit (a 17 GB download)</td><td>see basis</td><td class="t">arithmetic; measured only on our 32 GB card (72 tokens per second, July 2026), where it never had to squeeze</td></tr>
           <tr><td class="t">32 GB VRAM</td><td class="t">The sweet spot we live on: the 35B mixture-of-experts as the fast generalist, the 27B, and a 30B-class vision model, all fully on GPU</td><td>227 / 72 / 291 t/s</td><td class="t">measured, July 2026, Ollama serving (qwen3.6:35b / qwen3.6:27b / the 30B-class vision tag, in that order)</td></tr>
+          <tr><td class="t">32 GB VRAM</td><td class="t"><a href="../models/qwen4-35b-a3b/">Qwen4-35B-A3B</a> for code fixes you can test. Qwen3.8-27B was more careful with booking rules. Keep an older Qwen for Japanese.</td><td>160 t/s</td><td class="t">measured, 4 December 2026, llama.cpp, Q4_K_M, 65,536-token window, without the optional speed-up. The 32.9 GB download fits because its large extra table is read from disk. Different software and date from the row above. <a href="../qwen-4-home-test/">Our test</a></td></tr>
           <tr><td class="t">32 GB VRAM + roughly 96 GB or more RAM</td><td class="t">The Qwen3.5 122B: every layer on GPU, expert blocks moved to the CPU side in system RAM, speculation on with its confidence gate set</td><td>26 to 38 t/s</td><td class="t">measured, 2026-08-05/06, llama.cpp serving on a 188 GiB machine; full story on the <a href="../qwen35/">field card</a></td></tr>
           <tr><td class="t">32 GB VRAM + roughly 176 GB or more RAM</td><td class="t">The Qwen3.5 397B, same technique, more patience</td><td>14 to 20 t/s</td><td class="t">measured, 2026-08-05/06, same 188 GiB machine; low end is thinking replies</td></tr>
           <tr><td class="t">None of the above fits</td><td class="t">Hosted Qwen: the same open weights served by API providers, or the official frontier tiers</td><td>n/a</td><td class="t"><a href="#hosted">section 06</a></td></tr>
         </tbody>
       </table>
+      <p class="tablenote">Integrated graphics is a separate case. Qwen4-35B-A3B wrote 24.5 tokens a second on one laptop-style computer with Radeon 8060S graphics in its Balanced power setting. CPU-only speed is untested.</p>
       </div>
       <p class="tablenote">The RAM rule behind those floors: at the
       quantizations we run, the 122B's weights are a 73 GB file and the
@@ -410,7 +412,7 @@
             <td class="t">Yes</td>
             <td class="t">Yes: 227 t/s</td>
             <td class="t">Not established</td>
-            <td class="t">Yes, as the fast generalist at this card size</td>
+            <td class="t">Yes, when writing speed is the priority. <a href="../models/qwen4-35b-a3b/">Qwen4-35B-A3B</a> did better in our coding test and, over both runs, in bookings, but writes more slowly.</td>
           </tr>
           <tr>
             <td class="t">A 397B-class model on a machine with less RAM than its weights</td>
@@ -441,6 +443,7 @@
       from the official installer for your platform, and:</p>
       <pre class="log">ollama pull qwen3.6:27b
 ollama run qwen3.6:27b</pre>
+      <p>Choosing Qwen4-35B-A3B instead? We tested it with llama.cpp, not these Ollama commands. It needs a llama.cpp version with Qwen 4 support and has different recommended settings. Use its <a href="../models/qwen4-35b-a3b/">model guide</a> rather than the Qwen3.6 profile below.</p>
       <p>Two commands, and that is genuinely it for a first conversation. Two things will
       save you the hours they cost us:</p>
       <p><strong>First, the empty-answer trap.</strong> Modern Qwens think
@@ -459,7 +462,7 @@ ollama run qwen3.6:27b</pre>
       behavior all the way up at the API frontier (the
       <a href="../qwen38-readiness/">release watch</a> has the table).</p>
       <p><strong>Second, sampling</strong> (the settings that control how
-      random the reply is). For thinking-family Qwens use
+      random the reply is). For the Qwen3.6 27B above, use
       temperature 0.6, top-k 20, top-p 0.95. The values are in the first
       profile below so you do not have to remember them.</p>
       <p>You graduate from Ollama to llama.cpp's <code>llama-server</code>
@@ -475,7 +478,7 @@ ollama run qwen3.6:27b</pre>
       commented so you know why each value is what it is.</p>
       <ul class="plain">
         <li><a href="profiles/ollama-qwen-thinking.txt">ollama-qwen-thinking.txt</a>:
-        the parameter set for thinking-family Qwens under Ollama, including
+        the parameter set for the Qwen3.6 27B above under Ollama, including
         the output-budget floor that avoids the empty-answer trap.</li>
         <li><a href="profiles/llamacpp-qwen35-moe.txt">llamacpp-qwen35-moe.txt</a>:
         the llama-server shape for big Qwen3.5 mixture-of-experts models on
@@ -564,10 +567,11 @@ ollama run qwen3.6:27b</pre>
         <tr><th scope="row">2026-08-09</th><td>Page created. Generation status, pricing, and tag names checked that day; chooser speeds carry their own dates.</td></tr>
         <tr><th scope="row">2026-08-11</th><td>The speculation confidence gate was measured on the 397B itself, in two recorded runs with stated intervals; the full study and its data package live on <a href="../speculation-gate/">their own page</a>.</td></tr>
         <tr><th scope="row">2026-08-14</th><td>Both Qwen3.8 open releases have now shipped, so the generation row in section 01 is refreshed: the Max-class weights on 2026-08-12 under a custom license with revenue thresholds, and a 27B on 2026-08-14 under Apache 2.0, measured here the same evening on the card described in section 02. Its record is the <a href="../qwen38-27b/">Qwen3.8-27B field card</a>. Nothing else on this page was re-checked on that date.</td></tr>
+        <tr><th scope="row">2026-11-28</th><td>Alibaba released Qwen4-Max through its API on 16 November and said smaller Qwen4 models would be available to download later.</td></tr>
+        <tr><th scope="row">2026-12-05</th><td>Added Qwen4-35B-A3B to the family and chooser, with new 32 GB advice and links to <a href="../qwen-4-home-test/">our home test</a> and <a href="../models/qwen4-35b-a3b/">model guide</a>. Older measurements and other generation rows were not checked again.</td></tr>
       </table>
-      <p class="fineprint">If today is later than the newest row above,
-      treat the generation-status and pricing lines as unverified since
-      that date; the <a href="../qwen38-readiness/">release watch</a>
+      <p class="fineprint">Each update has its own scope. The Qwen 4 update
+      does not recheck pricing or other generations. The <a href="../qwen38-readiness/">release watch</a>
       carries the living Qwen3.8 record.</p>
       <ul class="plain">
         <li>The <a href="../qwen35/">Qwen3.5 pair field card</a>: dated

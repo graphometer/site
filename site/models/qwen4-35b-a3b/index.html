@@ -213,13 +213,13 @@ table.speeds td:nth-child(2){font-weight:700}
 
     <div>
       <p class="label"><a href="../">Model guides</a> · Qwen · At home</p>
-      <h1 itemprop="headline">Qwen4-35B-A3B fixes code fast but follows instructions less closely</h1>
-      <p class="standfirst">Qwen4-35B-A3B is the Qwen team&rsquo;s new mixture-of-experts model: large in total, small for each word. On one graphics card it fixed every bug in our test, fast. It followed instructions less closely than Qwen3.8-27B.</p>
+      <h1 itemprop="headline">Qwen4-35B-A3B fixes code faster but follows instructions less closely</h1>
+      <p class="standfirst">Qwen4-35B-A3B is the Qwen team&rsquo;s new model: large in total, but only a small part of it works on each word. On one graphics card it fixed every bug in our test, fast. It followed instructions less closely than Qwen3.8-27B.</p>
       <div class="short">
         <h2>In short</h2>
         <ul>
-          <li><strong>Fixed all 64 bugs, typically in 15 seconds.</strong> Over two runs of 32 small software projects, every one ended with a fix that passed hidden checks; 3 needed a second try. Qwen3.8-27B fixed 63 and took a typical 238 seconds.</li>
-          <li><strong>Check its work where rules must hold.</strong> At a pretend travel desk it got 79 of 96 bookings right and broke a booking rule 10 times. Qwen3.8-27B got 92 and broke 3.</li>
+          <li><strong>Fixed every bug, typically in 15 seconds.</strong> Over two runs of 32 small software projects, every one ended with a fix that passed hidden checks; 3 needed a second try. Qwen3.8-27B fixed 63 and took a typical 238 seconds.</li>
+          <li><strong>Check its work where rules must hold.</strong> At a pretend travel desk it got 79 of 96 booking cases right and broke a booking rule 10 times. Qwen3.8-27B got 92 and broke 3.</li>
           <li><strong>Download it and run it yourself.</strong> The Qwen team publishes it under the Apache 2.0 license. The Q4_K_M copy is 32.9 GB and needs a recent llama.cpp.</li>
         </ul>
       </div>
@@ -246,7 +246,7 @@ table.speeds td:nth-child(2){font-weight:700}
       </div>
       <div class="catch">
         <h3>Better than Qwen3.6-35B-A3B at code and bookings</h3>
-        <p>Its direct predecessor fixed 46 of 64 bugs and got 64 of 96 bookings right. Qwen4-35B-A3B got 64 of 64 and 79 of 96. The older model writes a little faster.</p>
+        <p>Its direct predecessor fixed 46 of 64 bugs and got 64 of 96 booking cases right. Qwen4-35B-A3B got 64 of 64 and 79 of 96. Qwen3.6-35B-A3B writes text faster.</p>
       </div>
       <div class="catch">
         <h3>Held 262,144 tokens on one 32 GB card</h3>
@@ -257,15 +257,15 @@ table.speeds td:nth-child(2){font-weight:700}
     <section id="wrong">
       <h2>What to watch for</h2>
       <div class="catch">
-        <h3>Broke a booking rule 10 times in 96 bookings</h3>
-        <p>Once it booked a 107-minute connection against a 106-minute limit. Twice, asked to replace a booking, it made a new one and left the old one in place. The gap to Qwen3.8-27B was wide in our first run and small in the second.</p>
+        <h3>Broke a booking rule 10 times in 96 cases</h3>
+        <p>Once it booked a 107-minute connection against a 106-minute limit. Twice, asked to replace a booking, it made a new one and left the old one in place. The gap to Qwen3.8-27B was wide in our first run (37 against 47 of 48) and smaller in the second (42 against 45).</p>
       </div>
       <div class="catch">
         <h3>Mixed other languages into 19 of 24 Japanese answers</h3>
         <p>English or Korean words appeared mid-sentence, and Chinese words in 4 of 24 German and 1 of 24 Spanish answers. Both older Qwens had none in 96 answers each. Turning thinking off did not fix it.</p>
       </div>
       <div class="catch">
-        <h3>Put the thinking-off setting in the right place</h3>
+        <h3>How to turn thinking off in llama.cpp</h3>
         <p>In llama.cpp&rsquo;s server, putting reasoning_effort &ldquo;off&rdquo; inside chat_template_kwargs gives an error. Send enable_thinking: false inside chat_template_kwargs, or reasoning_effort &ldquo;off&rdquo; at the top level.</p>
       </div>
       <p>A fast first pick for code fixes you can test. For strict bookings, Qwen3.8-27B was more careful.</p>
@@ -303,7 +303,7 @@ table.speeds td:nth-child(2){font-weight:700}
     <section id="more">
       <h2>Read more</h2>
       <ul class="links">
-        <li><a href="../../qwen-4-home-test/"><div>Qwen4-35B-A3B fixes code faster but follows instructions less closely<span>Our full test: code, bookings, languages and how to run it.</span></div></a></li>
+        <li><a href="../../qwen-4-home-test/"><div>Qwen4-35B fixes code faster but follows instructions less closely<span>Our full test: code, bookings, languages and how to run it.</span></div></a></li>
         <li><a href="../qwen3-8-27b/"><div>Qwen3.8-27B<span>The slower, more careful Qwen we compared it with.</span></div></a></li>
         <li><a href="../qwen3-6-35b-a3b/"><div>Qwen3.6-35B-A3B<span>Its predecessor, the same shape one generation back.</span></div></a></li>
         <li><a href="../../qwen/"><div>Which Qwen should I run?<span>Our guide to the Qwen family.</span></div></a></li>
