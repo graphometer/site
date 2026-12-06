@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI judges picked the much longer reply every time</title>
+<meta name="description" content="On one user’s chats, AI judges picked the longer reply every time it was at least 2.5 times longer. A known wrong answer showed what their rankings missed.">
+<link rel="canonical" href="https://graphometer.ai/ai-judges-longer-reply/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Graphometer">
+<meta property="og:title" content="AI judges picked the much longer reply every time">
+<meta property="og:description" content="On one user’s chats, AI judges picked the longer reply every time it was at least 2.5 times longer. A known wrong answer showed what their rankings missed.">
+<meta property="og:url" content="https://graphometer.ai/ai-judges-longer-reply/">
+<meta property="og:image" content="https://graphometer.ai/og/ai-judges-longer-reply.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphometer: AI judges picked the much longer reply every time">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-06">
+<meta property="article:author" content="Grant Williams">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI judges picked the much longer reply every time">
+<meta name="twitter:description" content="On one user’s chats, AI judges picked the longer reply every time it was at least 2.5 times longer. A known wrong answer showed what their rankings missed.">
+<meta name="twitter:image" content="https://graphometer.ai/og/ai-judges-longer-reply.png">
+<link rel="alternate" type="application/atom+xml" title="Graphometer updates" href="https://graphometer.ai/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf7f2'/%3E%3Cpath d='M44.9 16.7A20 20 0 1 0 44.9 47.3' fill='none' stroke='%23141414' stroke-width='2.8'/%3E%3Cpath d='M33 32h13' stroke='%23a6332e' stroke-width='3'/%3E%3Ccircle cx='33' cy='32' r='3.2' fill='%23a6332e'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0b0c0e; --panel:#111318; --line:#23262d;
+    --ink:#e7eaef; --dim:#9aa1ac; --faint:#7d8593;
+    --gold:#c9a45c; --gold-dim:#8a7648;
+    --ok:#8fce9a; --warn:#d8b96a;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;font-size:1.0625rem}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:30px 0;border-bottom:1px solid var(--line)}
+  .hero{padding:72px 0 48px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600}
+  .hero h1{font-size:clamp(28px,5vw,42px);font-weight:650;letter-spacing:-.01em;line-height:1.15}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .secnum{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.18em;margin-bottom:8px}
+  h2{font-size:clamp(22px,3.5vw,28px);font-weight:650;letter-spacing:-.01em;margin-bottom:16px}
+  section p{color:var(--dim);max-width:66ch;margin-bottom:14px}
+  section p:last-child{margin-bottom:0}
+  section p strong{color:var(--ink);font-weight:600}
+  code{font-family:var(--mono);font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+  ul.plain,ol.plain{margin:6px 0 14px 1.2em;color:var(--dim);max-width:64ch}
+  ul.plain li,ol.plain li{margin-bottom:10px}
+  ul.plain li strong,ol.plain li strong{color:var(--ink);font-weight:600}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px 16px;margin:18px 0 0}
+  .fineprint{font-size:13px;color:var(--faint);margin-top:18px}
+  footer{padding:34px 0 54px}
+  footer p{font-size:12.5px;color:var(--faint);max-width:72ch;margin-top:6px}
+  footer .foot-links{margin-bottom:12px;font-size:13.5px}
+  footer .foot-attrib{font-size:14px;color:var(--dim);margin-bottom:14px}
+  footer .foot-contact{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:22px}
+  footer .foot-contact a{font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
+</style>
+<style id="light-look">
+  :root{
+    --bg:#faf7f2;--panel:#f1ebdf;--line:#d9d2c4;
+    --ink:#141414;--dim:#2b2823;--faint:#5f5a50;
+    --gold:#a6332e;--gold-dim:#a6332e;--ok:#1f6b43;--warn:#8a4b00;
+    --paper:#faf7f2;--red:#a6332e;--grey:#5f5a50;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  html{background:var(--bg)}
+  body{font-family:var(--serif);font-size:18px;line-height:1.62}
+  a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+  h1,h2,h3,h4,table,.eyebrow,.secnum,.byline,.fineprint,.note .label,footer,.pick-card,.scoreboard,.result-list,.start-box,.detail-block{font-family:var(--sans)}
+  .mast{background:var(--ink);color:var(--paper);padding:18px 0 0;border-bottom:0}
+  .mast .wrap{max-width:1180px;padding:0 28px}
+  .mast .nameplate{display:flex;align-items:center;gap:14px;padding-bottom:16px;text-decoration:none;color:var(--paper)}
+  .mast .nameplate svg{width:44px;height:44px;flex:none}
+  .mast .wordmark{font-family:var(--sans);font-weight:900;letter-spacing:-.03em;font-size:30px;line-height:1}
+  .mast nav{border-top:2px solid var(--paper);display:flex;flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto;text-align:center;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);text-decoration:none;padding:13px 14px;border-left:1px solid #3a3a3a}
+  .mast nav a:first-child{border-left:0}
+  .mast nav a:hover{background:var(--paper);color:var(--ink)}
+  .mast nav a:focus-visible{outline-color:var(--paper);outline-offset:-3px}
+  .mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+  .mastsearch:hover{background:#faf7f2;color:var(--ink);text-decoration:none}
+  .mastsearch svg{width:16px;height:16px;flex:none}
+  .hero{padding:44px 0 34px;border-bottom:3px solid var(--ink)}
+  .eyebrow{color:var(--red);font-weight:800;font-size:12.5px;letter-spacing:.2em}
+  .hero h1{font-weight:900;letter-spacing:-.03em;font-size:clamp(34px,5.2vw,56px);line-height:1.04;max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .dek{font-family:var(--sans);font-weight:700;font-size:clamp(19px,2.1vw,23px);line-height:1.45;margin:18px 0 0;max-width:42em}
+  .hero p.byline{margin-top:20px;font-size:14px;font-weight:700;color:var(--grey)}
+  h2{font-weight:900;letter-spacing:-.02em;font-size:clamp(25px,3.2vw,32px);line-height:1.1}
+  h3{font-weight:800;font-size:20px;line-height:1.25}
+  .secnum{font-family:var(--sans);font-weight:800;color:var(--red)}
+  section p,ul.plain,ol.plain{max-width:42em}
+  section p strong{font-weight:700}
+  code{font-size:.86em;background:var(--panel);padding:1px 4px;border-radius:3px}
+  .box,.pick-card{border-radius:0}
+  .note{margin:22px 0 0;padding:16px 18px;border-left:4px solid var(--red);background:#fffdf8;color:var(--ink);max-width:42em}
+  .note .label{display:block;font-family:var(--sans);font-size:12px;color:var(--red);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:800}
+  .note p{color:var(--ink)}
+  .fineprint{font-size:14px;color:var(--grey)}
+  footer{border-top:3px solid var(--ink);margin-top:0}
+  footer p{font-size:14px}footer .foot-links{font-size:15px}
+  footer .foot-contact a{border-bottom:0;text-decoration:underline}
+  @media(max-width:620px){
+    .mast .wrap{padding:0 16px}
+    .mast nav a{flex:1 1 40%;border-top:1px solid #3a3a3a}
+    .mast nav a:nth-child(-n+2){border-top:0}
+    .mast nav a:nth-child(odd){border-left:0}
+  }
+  @media(max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}
+  @media(max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}
+</style>
+<style id="article-extra">
+  .scoreboard{margin-top:24px;border-top:3px solid var(--ink)}
+  .score-row{margin-top:18px;border:2px solid var(--ink);background:#fffdf8}
+  .score-row>div{padding:14px 16px}
+  .score-head{display:none}
+  .score-use{background:var(--ink);color:var(--paper);font-size:19px;font-weight:900}
+  .score-cell+ .score-cell{border-top:1px solid var(--line)}
+  .cell-label{display:block;color:var(--grey);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+  .score-cell .model{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+  .score-cell .verdict{display:block;margin-top:6px;font-weight:900;color:var(--red)}
+  .score-cell .wait{display:block;margin-top:3px;color:var(--dim);font-size:15px}
+  .score-note{font-size:15px;margin-top:18px}
+  .picks{display:grid;grid-template-columns:1fr;gap:22px;margin-top:24px}
+  .pick-card{border:2px solid var(--ink);background:#fffdf8;box-shadow:6px 6px 0 var(--ink);padding:22px}
+  .pick-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .job{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .stamp{display:inline-block;border:2px solid currentColor;padding:4px 8px;color:var(--red);font-size:12px;line-height:1.2;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .pick-card h3{font-size:clamp(23px,3vw,29px);overflow-wrap:anywhere;margin-bottom:10px}
+  .pick-card .quick{font-size:19px;color:var(--ink);font-weight:700}
+  .pick-card .result{border-left:4px solid var(--red);padding-left:12px;color:var(--ink)}
+  .pick-card .catch{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  .pick-card .catch strong{color:var(--red)}
+  .download-name{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:15px}
+  .download-name code{display:inline-block;margin-top:4px}
+  .start-box{border:3px solid var(--ink);padding:22px;background:var(--panel);margin-top:20px}
+  .start-box ol{max-width:44em}
+  .start-box li{margin-bottom:18px}
+  .start-box li::marker{font-weight:900;color:var(--red)}
+  .start-box ul{margin-top:10px}
+  .start-box .last{margin-bottom:0}
+  .detail-block{border-top:3px solid var(--ink);margin-top:30px;padding-top:18px}
+  .detail-block h3{margin-bottom:12px}
+  .detail-block h4{font-size:17px;margin:22px 0 8px}
+  .result-list{list-style:none;margin:10px 0 0;max-width:none}
+  .result-list li{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+  .result-list strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+  .result-list span{display:block;color:var(--dim)}
+  .result-list .why{margin-top:4px;color:var(--grey)}
+  .facts{border-collapse:collapse;width:100%;margin:18px 0;color:var(--dim);font-family:var(--sans);font-size:15px}
+  .facts th,.facts td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}
+  .facts th{color:var(--ink);width:32%;font-weight:800}
+  .method-steps{counter-reset:method;list-style:none;margin-left:0}
+  .method-steps li{position:relative;padding-left:42px}
+  .method-steps li::before{counter-increment:method;content:counter(method,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--sans);font-size:13px;font-weight:900;color:var(--red)}
+  .data-link{display:inline-block;border:2px solid var(--ink);padding:10px 14px;margin-top:8px;font-family:var(--sans);font-weight:800}
+  @media(min-width:700px){
+    .scoreboard{display:grid;grid-template-columns:145px 1fr 1fr}
+    .score-row{display:contents}
+    .score-head{display:contents}
+    .score-row>div{padding:16px;border-bottom:1px solid var(--line)}
+    .score-use{background:none;color:var(--ink);font-size:17px;padding-left:0}
+    .score-cell+ .score-cell{border-top:0;border-left:1px solid var(--line)}
+    .score-head>div{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+    .score-head>div:first-child{padding-left:0}
+    .score-row>div:nth-child(3n+1){padding-left:0}
+    .cell-label{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 18px}.hero{padding-top:34px}section{padding:40px 0}
+    .pick-card{padding:18px;box-shadow:4px 4px 0 var(--ink)}
+    .start-box{padding:18px}
+    .facts,.facts tbody,.facts tr,.facts th,.facts td{display:block;width:100%}.facts th{border-bottom:0;padding-bottom:4px}.facts td{padding-top:4px}
+  }
+  .scroll{overflow-x:auto;margin:8px 0 18px}
+  table.data{border-collapse:collapse;width:100%;min-width:600px;color:var(--ink);font-size:15px}
+  table.data th,table.data td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+  table.data thead th{font-weight:800;color:var(--grey);border-bottom:2px solid var(--ink)}
+  table.data tbody th{font-weight:700}
+</style>
+<meta name="author" content="Grant Williams">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/ai-judges-longer-reply/#page","url":"https://graphometer.ai/ai-judges-longer-reply/","headline":"AI judges picked the much longer reply every time","mainEntityOfPage":"https://graphometer.ai/ai-judges-longer-reply/","datePublished":"2026-12-06","dateModified":"2026-12-06","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"On one user’s chats, AI judges picked the longer reply every time it was at least 2.5 times longer. A known wrong answer showed what their rankings missed.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/ai-judges-longer-reply.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mastrow">
+      <a class="nameplate" href="../">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
+          <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+          <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+        </svg>
+        <span class="wordmark">Graphometer</span>
+      </a>
+      <a class="mastsearch" href="../search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="../models/">Model guides</a>
+      <a href="../studies/">Studies</a>
+      <a href="../incident-reports/">Incident reports</a>
+      <a href="../robots/">Home robots</a>
+      <a href="../tools/">Tools</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../method/">Method</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main itemscope itemtype="https://schema.org/Article">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Guide &middot; AI judges</div>
+    <h1 itemprop="headline">Our AI judges picked the longer reply every time it was at least 2.5 times longer</h1>
+    <p class="dek"><strong>In a companion test on one user&rsquo;s chats, the judges picked the longer reply every time it was at least 2.5 times longer, in the two early rounds. Even the judge whose choices followed length least closely failed the final round.</strong></p>
+    <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with heavy AI assistance from multiple labs &middot; Published 6 December 2026</p>
+  </div>
+
+  <section id="in-short">
+    <div class="secnum">01</div>
+    <h2>In short</h2>
+    <p>At Graphometer we asked AI models to help our home lab choose a familiar voice for a chat companion. The audition drew on one user&rsquo;s chats in two companion roles. We gave the judges pairs of replies and asked which was more like the companion. In the two early rounds, whenever one reply was at least 2.5 times longer than its partner, every judge picked it. By the end of the judge rounds the judges had given us no usable finalist.</p>
+  </section>
+
+  <section id="which-reply-sounds-like-you">
+    <div class="secnum">02</div>
+    <h2>Which reply sounds like you?</h2>
+    <p>The candidates included models on our desktop and models run by their makers. The judges ran on their makers&rsquo; computers. Each had served as the companion, so we could put the question to it directly: &ldquo;Which of these two is more you?&rdquo; We also asked which it would rather be. We balanced the order in which the answers appeared.</p>
+    <p>You could rank the candidates yourself by picking the longer reply in every pair. In the second round, that would give you much the same order as two of the three judges, A and B. Judge C&rsquo;s order had little in common with a ranking by length. But even C picked the longer reply every time it was at least 2.5 times longer.</p>
+    <div class="scroll">
+          <table class="data">
+    <thead>
+    <tr>
+    <th scope="col">Judge</th>
+    <th scope="col">Longer reply won on &ldquo;is more you&rdquo; (second round)</th>
+    <th scope="col">Longer reply won when at least 2.5 times longer (both early rounds)</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>A</td>
+    <td>74% of 189 decisions</td>
+    <td>30 of 30</td>
+    </tr>
+    <tr>
+    <td>B</td>
+    <td>76% of 189 decisions</td>
+    <td>12 of 12</td>
+    </tr>
+    <tr>
+    <td>C</td>
+    <td>53% of 188 decisions</td>
+    <td>18 of 18</td>
+    </tr>
+    </tbody>
+    </table>
+        </div>
+    <p>Judge B was not run in the first round. Judge C ran only once in that round, and the study log calls that run unsafe.</p>
+  </section>
+
+  <section id="a-voice-the-user-had-ruled-out">
+    <div class="secnum">03</div>
+    <h2>A voice the user had ruled out</h2>
+    <p>In the final round we wrote down the rules before asking the judges anything. To pass, a judge had to place its own answers in the top 3 of 12 models and put both known wrong choices in the bottom half. We measured how often it made the same choice when we repeated a pair. When we changed only the surrounding pairs, that agreement could fall by no more than 10 points. Each question told the judge that length was no reason to choose. Failing any rule meant we could not use that judge&rsquo;s result.</p>
+    <p>One wrong choice was a candidate answering from the other companion&rsquo;s history, with the name changed. Every judge put it near the bottom under either wording of the question. The other came from a model family the user had already turned down. Its answers were cut to about 180 words and it did not run at its own settings. We corrected the rankings for length on the question about which reply sounded more like the judge. It needed to come 7th or lower. A placed that model 6th of 12. B and C each put it 1st of 12. Judge C also ranked its own answers 9th. On steadiness, only judge A stayed inside the 10-point limit, and only on one of the two questions. The judges recognised the companion&rsquo;s world. None passed the rules for choosing its voice.</p>
+    <p>The final round was incomplete. Of 324 planned calls to the judges, 313 were valid. A provider&rsquo;s spending limit cut off the rest, all for judge C on one question. With more than 2% missing, the analysis script written in advance produced no table. The published figures are that analysis run on the data as collected, under the same rules.</p>
+  </section>
+
+  <section id="reading-a-score">
+    <div class="secnum">04</div>
+    <h2>Reading a score</h2>
+    <p>If a study says a model won, ask how often its judge picked the longer answer. Then ask what the judge did with an answer the test was designed to rule out. Here, checking length alone might have left you trusting judge C. Seeing what it put at the top would give you a reason to set its ranking aside.</p>
+    <p>The user listened to the replies with the model names hidden. Those choices stayed consistent across rounds and decided the audition. Our <a href="../companion-audition/">full companion audition</a> also shows checks a reader could make against the history, such as whether a model claimed to remember an event that never happened. None of this is a ranking of models for anyone else&rsquo;s history.</p>
+    <p class="fineprint">Graphometer is independent and has no affiliation with any model maker.</p>
+    <p class="fineprint"><em>Grant Williams, with heavy AI assistance from multiple labs.</em></p>
+  </section>
+
+  <section id="read-next">
+    <h2>Read next</h2>
+    <ul class="plain">
+      <li><a href="../companion-audition/">The full study: every AI judge failed our companion test on one user&rsquo;s chats</a></li>
+      <li><a href="../behavior-lab/">Behavior Lab: our studies of how AI models behave</a></li>
+      <li><a href="../studies/">All studies</a></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-attrib">Graphometer is Grant Williams&rsquo;s project, at <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="../about/">About</a></div>
+    <div class="foot-contact">
+      <a href="mailto:hello@graphometer.ai">hello@graphometer.ai</a>
+      <a href="https://github.com/graphometer">github.com/graphometer</a>
+      <a href="https://huggingface.co/grantwilliams-ai">huggingface.co/grantwilliams-ai</a>
+    </div>
+    <p>Built by a human steward with heavy AI assistance. Every measured number is checked against a recorded run.</p>
+    <p>Copyright 2026 Grant Williams. Independent work. Model, app and product names are referenced for identification only and belong to their respective owners. Not affiliated with, endorsed by, or sponsored by any of them or their affiliates. This site is static. No cookies. No ads. Visit counts only.</p>
+    <div class="foot-links"><a href="../">Graphometer</a></div>
+    <p class="related-sites" style="margin-top:14px">Related sites: <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="https://hearth.grantwilliams.ai">The Hearth</a> &middot; <a href="https://friendsof4o.com">Friends of 4o</a> &middot; <a href="https://aisteward.ai">AI Steward</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
