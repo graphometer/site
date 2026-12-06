@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: Three small AI models that do real work on a home PC">
 <meta property="article:published_time" content="2026-12-01">
-<meta property="article:modified_time" content="2026-12-01">
+<meta property="article:modified_time" content="2026-12-06">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Three small AI models that do real work on a home PC">
@@ -183,7 +183,7 @@
   }
 </style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/small-models-modest-hardware/#page","url":"https://graphometer.ai/small-models-modest-hardware/","headline":"Three small AI models that do real work on a home PC","mainEntityOfPage":"https://graphometer.ai/small-models-modest-hardware/","datePublished":"2026-12-01","dateModified":"2026-12-01","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Qwen3.6-35B-A3B, Gemma 4 26B A4B and Gemma 4 E4B did useful offline work with 16 GB of memory and a 4 GB graphics card. See the tested versions and settings.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/small-models-modest-hardware.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/small-models-modest-hardware/#page","url":"https://graphometer.ai/small-models-modest-hardware/","headline":"Three small AI models that do real work on a home PC","mainEntityOfPage":"https://graphometer.ai/small-models-modest-hardware/","datePublished":"2026-12-01","dateModified":"2026-12-06","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Qwen3.6-35B-A3B, Gemma 4 26B A4B and Gemma 4 E4B did useful offline work with 16 GB of memory and a 4 GB graphics card. See the tested versions and settings.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/small-models-modest-hardware.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -345,17 +345,18 @@
     <div class="start-box">
       <ol class="plain">
         <li><strong>Get LM Studio.</strong> <a href="https://lmstudio.ai/">Download the free app from lmstudio.ai</a>. You need internet access to find and download a model. In our measured chats, LM Studio made no outside connections.</li>
-        <li><strong>Find the exact model.</strong> Search LM Studio using the download name on the model card above. Choose that Unsloth version and download it. Close other programs before loading it.</li>
+        <li><strong>Find the exact model.</strong> Search LM Studio for the folder name on the model card above, the part after &ldquo;from&rdquo; (for example <code>unsloth/gemma-4-E4B-it-GGUF</code>). Under &ldquo;Download Options&rdquo;, choose the line with the same code as the end of the download name (Q4_K_M, Q2_K_XL or IQ2_M) and download it. Close other programs before loading it.</li>
         <li><strong>Use the tested settings.</strong>
           <ul class="plain">
             <li><strong>Writing:</strong> for Gemma 4 E4B, turn &ldquo;Thinking&rdquo; off so it answers without the slower reasoning step.</li>
-            <li><strong>Everyday questions:</strong> for Gemma 4 26B A4B, turn &ldquo;Thinking&rdquo; off and set &ldquo;GPU offload&rdquo; to zero, which keeps the model off the graphics card.</li>
+            <li><strong>Everyday questions:</strong> for Gemma 4 26B A4B, turn &ldquo;Thinking&rdquo; off and set &ldquo;GPU offload&rdquo; to zero, which loads the model without putting its layers on the graphics card.</li>
             <li><strong>Documents:</strong> for Qwen3.6-35B-A3B, leave &ldquo;Thinking&rdquo; on so it reasons before answering. Raise its working memory to 32,768 tokens, or pieces of text. Expect minutes, not seconds.</li>
           </ul>
         </li>
         <li class="last"><strong>Try something you can check.</strong> Paste in a short document and ask a question with a known answer. Compare the model&rsquo;s names, dates and numbers with the original. A confident answer is not proof that it is right.</li>
       </ol>
     </div>
+    <div class="note"><span class="label">Correction, 6 December 2026</span><p>Step 2 said to search LM Studio using the download name. When we tried that in LM Studio 0.4.30, it listed other makers&rsquo; altered versions first, or found nothing. The folder name found the tested download each time. Step 3 said that setting &ldquo;GPU offload&rdquo; to zero keeps the model off the graphics card. The card still showed some memory in use.</p></div>
   </section>
 
   <section id="full-results">
