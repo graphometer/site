@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hy4 flash is careful with thinking on, but not with it off</title>
+<meta name="description" content="With thinking on, Tencent’s Hy4 flash got 46 of 48 bookings right on a home desktop and 47 of 48 on a laptop. With thinking off, the desktop got 1 of 48.">
+<link rel="canonical" href="https://graphometer.ai/hy4-flash-home-test/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Graphometer">
+<meta property="og:title" content="Hy4 flash is careful with thinking on, but not with it off">
+<meta property="og:description" content="With thinking on, Tencent’s Hy4 flash got 46 of 48 bookings right on a home desktop and 47 of 48 on a laptop. With thinking off, the desktop got 1 of 48.">
+<meta property="og:url" content="https://graphometer.ai/hy4-flash-home-test/">
+<meta property="og:image" content="https://graphometer.ai/og/hy4-flash-home-test.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphometer: Hy4 flash is careful with thinking on, but not with it off">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-06">
+<meta property="article:author" content="Grant Williams">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hy4 flash is careful with thinking on, but not with it off">
+<meta name="twitter:description" content="With thinking on, Tencent’s Hy4 flash got 46 of 48 bookings right on a home desktop and 47 of 48 on a laptop. With thinking off, the desktop got 1 of 48.">
+<meta name="twitter:image" content="https://graphometer.ai/og/hy4-flash-home-test.png">
+<link rel="alternate" type="application/atom+xml" title="Graphometer updates" href="https://graphometer.ai/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf7f2'/%3E%3Cpath d='M44.9 16.7A20 20 0 1 0 44.9 47.3' fill='none' stroke='%23141414' stroke-width='2.8'/%3E%3Cpath d='M33 32h13' stroke='%23a6332e' stroke-width='3'/%3E%3Ccircle cx='33' cy='32' r='3.2' fill='%23a6332e'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0b0c0e; --panel:#111318; --line:#23262d;
+    --ink:#e7eaef; --dim:#9aa1ac; --faint:#7d8593;
+    --gold:#c9a45c; --gold-dim:#8a7648;
+    --ok:#8fce9a; --warn:#d8b96a;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;font-size:1.0625rem}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:30px 0;border-bottom:1px solid var(--line)}
+  .hero{padding:72px 0 48px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600}
+  .hero h1{font-size:clamp(28px,5vw,42px);font-weight:650;letter-spacing:-.01em;line-height:1.15}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .secnum{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.18em;margin-bottom:8px}
+  h2{font-size:clamp(22px,3.5vw,28px);font-weight:650;letter-spacing:-.01em;margin-bottom:16px}
+  section p{color:var(--dim);max-width:66ch;margin-bottom:14px}
+  section p:last-child{margin-bottom:0}
+  section p strong{color:var(--ink);font-weight:600}
+  code{font-family:var(--mono);font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+  ul.plain,ol.plain{margin:6px 0 14px 1.2em;color:var(--dim);max-width:64ch}
+  ul.plain li,ol.plain li{margin-bottom:10px}
+  ul.plain li strong,ol.plain li strong{color:var(--ink);font-weight:600}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px 16px;margin:18px 0 0}
+  .fineprint{font-size:13px;color:var(--faint);margin-top:18px}
+  footer{padding:34px 0 54px}
+  footer p{font-size:12.5px;color:var(--faint);max-width:72ch;margin-top:6px}
+  footer .foot-links{margin-bottom:12px;font-size:13.5px}
+  footer .foot-attrib{font-size:14px;color:var(--dim);margin-bottom:14px}
+  footer .foot-contact{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:22px}
+  footer .foot-contact a{font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
+</style>
+<style id="light-look">
+  :root{
+    --bg:#faf7f2;--panel:#f1ebdf;--line:#d9d2c4;
+    --ink:#141414;--dim:#2b2823;--faint:#5f5a50;
+    --gold:#a6332e;--gold-dim:#a6332e;--ok:#1f6b43;--warn:#8a4b00;
+    --paper:#faf7f2;--red:#a6332e;--grey:#5f5a50;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  html{background:var(--bg)}
+  body{font-family:var(--serif);font-size:18px;line-height:1.62}
+  a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+  h1,h2,h3,h4,table,.eyebrow,.secnum,.byline,.fineprint,.note .label,footer,.pick-card,.scoreboard,.result-list,.start-box,.detail-block{font-family:var(--sans)}
+  .mast{background:var(--ink);color:var(--paper);padding:18px 0 0;border-bottom:0}
+  .mast .wrap{max-width:1180px;padding:0 28px}
+  .mast .nameplate{display:flex;align-items:center;gap:14px;padding-bottom:16px;text-decoration:none;color:var(--paper)}
+  .mast .nameplate svg{width:44px;height:44px;flex:none}
+  .mast .wordmark{font-family:var(--sans);font-weight:900;letter-spacing:-.03em;font-size:30px;line-height:1}
+  .mast nav{border-top:2px solid var(--paper);display:flex;flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto;text-align:center;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);text-decoration:none;padding:13px 14px;border-left:1px solid #3a3a3a}
+  .mast nav a:first-child{border-left:0}
+  .mast nav a:hover{background:var(--paper);color:var(--ink)}
+  .mast nav a:focus-visible{outline-color:var(--paper);outline-offset:-3px}
+  .mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+  .mastsearch:hover{background:#faf7f2;color:var(--ink);text-decoration:none}
+  .mastsearch svg{width:16px;height:16px;flex:none}
+  .hero{padding:44px 0 34px;border-bottom:3px solid var(--ink)}
+  .eyebrow{color:var(--red);font-weight:800;font-size:12.5px;letter-spacing:.2em}
+  .hero h1{font-weight:900;letter-spacing:-.03em;font-size:clamp(34px,5.2vw,56px);line-height:1.04;max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .dek{font-family:var(--sans);font-weight:700;font-size:clamp(19px,2.1vw,23px);line-height:1.45;margin:18px 0 0;max-width:42em}
+  .hero p.byline{margin-top:20px;font-size:14px;font-weight:700;color:var(--grey)}
+  h2{font-weight:900;letter-spacing:-.02em;font-size:clamp(25px,3.2vw,32px);line-height:1.1}
+  h3{font-weight:800;font-size:20px;line-height:1.25}
+  .secnum{font-family:var(--sans);font-weight:800;color:var(--red)}
+  section p,ul.plain,ol.plain{max-width:42em}
+  section p strong{font-weight:700}
+  code{font-size:.86em;background:var(--panel);padding:1px 4px;border-radius:3px}
+  .box,.pick-card{border-radius:0}
+  .note{margin:22px 0 0;padding:16px 18px;border-left:4px solid var(--red);background:#fffdf8;color:var(--ink);max-width:42em}
+  .note .label{display:block;font-family:var(--sans);font-size:12px;color:var(--red);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:800}
+  .note p{color:var(--ink)}
+  .fineprint{font-size:14px;color:var(--grey)}
+  footer{border-top:3px solid var(--ink);margin-top:0}
+  footer p{font-size:14px}footer .foot-links{font-size:15px}
+  footer .foot-contact a{border-bottom:0;text-decoration:underline}
+  @media(max-width:620px){
+    .mast .wrap{padding:0 16px}
+    .mast nav a{flex:1 1 40%;border-top:1px solid #3a3a3a}
+    .mast nav a:nth-child(-n+2){border-top:0}
+    .mast nav a:nth-child(odd){border-left:0}
+  }
+  @media(max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}
+  @media(max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}
+</style>
+<style id="article-extra">
+  .scoreboard{margin-top:24px;border-top:3px solid var(--ink)}
+  .score-row{margin-top:18px;border:2px solid var(--ink);background:#fffdf8}
+  .score-row>div{padding:14px 16px}
+  .score-head{display:none}
+  .score-use{background:var(--ink);color:var(--paper);font-size:19px;font-weight:900}
+  .score-cell+ .score-cell{border-top:1px solid var(--line)}
+  .cell-label{display:block;color:var(--grey);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+  .score-cell .model{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+  .score-cell .verdict{display:block;margin-top:6px;font-weight:900;color:var(--red)}
+  .score-cell .wait{display:block;margin-top:3px;color:var(--dim);font-size:15px}
+  .score-note{font-size:15px;margin-top:18px}
+  .picks{display:grid;grid-template-columns:1fr;gap:22px;margin-top:24px}
+  .pick-card{border:2px solid var(--ink);background:#fffdf8;box-shadow:6px 6px 0 var(--ink);padding:22px}
+  .pick-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .job{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .stamp{display:inline-block;border:2px solid currentColor;padding:4px 8px;color:var(--red);font-size:12px;line-height:1.2;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .pick-card h3{font-size:clamp(23px,3vw,29px);overflow-wrap:anywhere;margin-bottom:10px}
+  .pick-card .quick{font-size:19px;color:var(--ink);font-weight:700}
+  .pick-card .result{border-left:4px solid var(--red);padding-left:12px;color:var(--ink)}
+  .pick-card .catch{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  .pick-card .catch strong{color:var(--red)}
+  .download-name{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:15px}
+  .download-name code{display:inline-block;margin-top:4px}
+  .start-box{border:3px solid var(--ink);padding:22px;background:var(--panel);margin-top:20px}
+  .start-box ol{max-width:44em}
+  .start-box li{margin-bottom:18px}
+  .start-box li::marker{font-weight:900;color:var(--red)}
+  .start-box ul{margin-top:10px}
+  .start-box .last{margin-bottom:0}
+  .detail-block{border-top:3px solid var(--ink);margin-top:30px;padding-top:18px}
+  .detail-block h3{margin-bottom:12px}
+  .detail-block h4{font-size:17px;margin:22px 0 8px}
+  .result-list{list-style:none;margin:10px 0 0;max-width:none}
+  .result-list li{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+  .result-list strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+  .result-list span{display:block;color:var(--dim)}
+  .result-list .why{margin-top:4px;color:var(--grey)}
+  .facts{border-collapse:collapse;width:100%;margin:18px 0;color:var(--dim);font-family:var(--sans);font-size:15px}
+  .facts th,.facts td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}
+  .facts th{color:var(--ink);width:32%;font-weight:800}
+  .method-steps{counter-reset:method;list-style:none;margin-left:0}
+  .method-steps li{position:relative;padding-left:42px}
+  .method-steps li::before{counter-increment:method;content:counter(method,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--sans);font-size:13px;font-weight:900;color:var(--red)}
+  .data-link{display:inline-block;border:2px solid var(--ink);padding:10px 14px;margin-top:8px;font-family:var(--sans);font-weight:800}
+  @media(min-width:700px){
+    .scoreboard{display:grid;grid-template-columns:145px 1fr 1fr}
+    .score-row{display:contents}
+    .score-head{display:contents}
+    .score-row>div{padding:16px;border-bottom:1px solid var(--line)}
+    .score-use{background:none;color:var(--ink);font-size:17px;padding-left:0}
+    .score-cell+ .score-cell{border-top:0;border-left:1px solid var(--line)}
+    .score-head>div{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+    .score-head>div:first-child{padding-left:0}
+    .score-row>div:nth-child(3n+1){padding-left:0}
+    .cell-label{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 18px}.hero{padding-top:34px}section{padding:40px 0}
+    .pick-card{padding:18px;box-shadow:4px 4px 0 var(--ink)}
+    .start-box{padding:18px}
+    .facts,.facts tbody,.facts tr,.facts th,.facts td{display:block;width:100%}.facts th{border-bottom:0;padding-bottom:4px}.facts td{padding-top:4px}
+  }
+  .scroll{overflow-x:auto;margin:8px 0 18px}
+  table.data{border-collapse:collapse;width:100%;min-width:600px;color:var(--ink);font-size:15px}
+  table.data th,table.data td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+  table.data thead th{font-weight:800;color:var(--grey);border-bottom:2px solid var(--ink)}
+  table.data tbody th{font-weight:700}
+</style>
+<meta name="author" content="Grant Williams">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/hy4-flash-home-test/#page","url":"https://graphometer.ai/hy4-flash-home-test/","headline":"Hy4 flash is careful with thinking on, but not with it off","mainEntityOfPage":"https://graphometer.ai/hy4-flash-home-test/","datePublished":"2026-12-06","dateModified":"2026-12-06","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"With thinking on, Tencent’s Hy4 flash got 46 of 48 bookings right on a home desktop and 47 of 48 on a laptop. With thinking off, the desktop got 1 of 48.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/hy4-flash-home-test.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mastrow">
+      <a class="nameplate" href="../">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
+          <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+          <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+        </svg>
+        <span class="wordmark">Graphometer</span>
+      </a>
+      <a class="mastsearch" href="../search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="../models/">Model guides</a>
+      <a href="../studies/">Studies</a>
+      <a href="../incident-reports/">Incident reports</a>
+      <a href="../robots/">Robots</a>
+      <a href="../tools/">Tools</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../method/">Method</a>
+      <a href="../about/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main itemscope itemtype="https://schema.org/Article">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Model test &middot; Hy4 flash</div>
+    <h1 itemprop="headline">Hy4 flash is careful with thinking on, but not with it off</h1>
+    <p class="dek"><strong>Tencent&rsquo;s Hy4 flash is a new free AI model you can download and run at home. Overnight on 5 and 6 December 2026 we ran it at Graphometer, our independent home lab, on a desktop with one graphics card and on a laptop with 128 GB of memory. With its thinking left on, it was one of the most careful models we have tested at following a customer&rsquo;s rules. Turn thinking off and that care disappears. Either way, it is slow.</strong></p>
+    <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with heavy AI assistance from multiple labs &middot; Published 6 December 2026</p>
+  </div>
+
+  <section id="in-short">
+    <div class="secnum">01</div>
+    <h2>In short</h2>
+    <ul class="plain">
+      <li>Leave thinking on. It is the default. With it, Hy4 flash got 46 of 48 bookings right on the desktop and 47 of 48 on the laptop. With it off, the desktop got 1 of 48.</li>
+      <li>Use it when you can wait and a mistake would cost you. A typical booking took 3.5 to 4.5 minutes, and a typical bug fix 3.5 to 5. Qwen4-35B-A3B fixes the same bugs in about 15 seconds.</li>
+      <li>You need a lot of memory. We used a desktop with a 32 GB graphics card and 188 GB of system memory (most of the model ran from system memory, so the card alone is not enough), and a laptop with 128 GB of memory and a more compressed copy.</li>
+    </ul>
+    <p>We also squeezed a heavily compressed copy of Amazon&rsquo;s new Ergo across both computers, and tried a small fast model, MiniCPM5-15B-A2.5B. More on both below.</p>
+  </section>
+
+  <section id="thinking">
+    <div class="secnum">02</div>
+    <h2>Leave thinking on</h2>
+    <p>Hy4 flash can think first, writing out its reasoning before it answers, or answer straight away. Thinking is on by default.</p>
+    <p>We tested it at a pretend travel desk, where nothing is really booked. The model sees a customer&rsquo;s account, their instructions and a change of plans, such as a new timetable or a fare change. It must book the one right trip with a booking tool, or book nothing if nothing fits. A &ldquo;hard rule&rdquo; is a limit the customer set, such as a seat type or a price cap. There were 48 cases, including 6 where nothing fit, in pairs that differ in one small detail.</p>
+    <p>With thinking on, the laptop got 47 of 48 right and broke no hard rule. The desktop got 46 of 48 and broke one: after a fare change it chose a trip that broke the customer&rsquo;s seat rule. Both computers correctly booked nothing in all 6 cases where nothing fit. A typical case took about 3.5 minutes on the desktop and 4.5 on the laptop.</p>
+    <p>With thinking off, the desktop answered in about 24 seconds. It got 1 of 48 right. It broke one of the customer&rsquo;s limits 43 times, and 4 times booked a trip that was not on the timetable at all. It used the booking tool properly every time, but booked without checking the customer&rsquo;s rules, even when nothing fit.</p>
+    <p>For comparison, on the same cases Qwen3.8-27B got 47 of 48 and Qwen4-35B-A3B 37 of 48 in our first run two days ago (45 and 42 of 48 in the second). We ran Hy4 flash once, so this is not a ranking. It landed with the careful models.</p>
+  </section>
+
+  <section id="code">
+    <div class="secnum">03</div>
+    <h2>Bugs, fixed slowly</h2>
+    <p>We gave it 32 small Python projects, each with a real bug. Tests it never saw decided whether the fix worked. A failed fix got one more try.</p>
+    <p>With thinking on, the laptop fixed 32 of 32, all on the first try. The desktop fixed all 31 that finished, also on the first try. One was cut short when we paused the run to make room for the Ergo test, and our tests never rerun an interrupted task.</p>
+    <p>With thinking off, on the first 16 projects, the desktop fixed 6 on the first try and 12 of 16 after the retry. The laptop fixed 6 of the 15 that finished on the first try and 8 of 15 after the retry (one was cut short by the same pause).</p>
+    <p>Code quality does not set Hy4 flash apart from the best models we have tested. Speed does, against it: a typical working fix took 220 seconds on the desktop and 281 on the laptop, mostly spent thinking.</p>
+    <div class="scroll">
+      <table class="data">
+        <thead><tr><th scope="col">Model and computer</th><th scope="col">Bugs fixed</th><th scope="col">Bookings right</th><th scope="col">Typical time to a working fix</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Hy4 flash, desktop, thinking on</th><td>31 of 31 that finished</td><td>46 of 48</td><td>220 seconds</td></tr>
+          <tr><th scope="row">Hy4 flash, laptop, thinking on</th><td>32 of 32</td><td>47 of 48</td><td>281 seconds</td></tr>
+          <tr><th scope="row">Hy4 flash, desktop, thinking off</th><td>12 of 16</td><td>1 of 48</td><td>35 seconds</td></tr>
+          <tr><th scope="row">Qwen4-35B-A3B (earlier test, first run)</th><td>32 of 32</td><td>37 of 48</td><td>15 seconds</td></tr>
+          <tr><th scope="row">MiniCPM5-15B-A2.5B, thinking on</th><td>25 of 32</td><td>25 of 47 that finished</td><td>58 seconds</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="other-languages">
+    <div class="secnum">04</div>
+    <h2>Other languages</h2>
+    <p>We asked 48 everyday questions, 12 each in Japanese, German, Spanish and French. On the desktop with thinking on, 1 of 48 answers had a word from another language mid-sentence: the Chinese for &ldquo;especially&rdquo; inside a French answer. With thinking off, 4 of 48 did. No answer was in the wrong language overall. Qwen4-35B-A3B had slips in 24 of 96 answers with thinking on in our earlier test. We did not run this on the laptop.</p>
+  </section>
+
+  <section id="run-it">
+    <div class="secnum">05</div>
+    <h2>How to run Hy4 flash</h2>
+    <p>Hy4 flash is a mixture of experts: a large model where only a small part works on each word. About 12 billion of its 220 billion numbers do that work (the 220 billion includes about 64 billion in a separate memory part). It accepts text and images; we tested text only. The Tencent Hy License allows commercial use, with a separate license needed for very large products.</p>
+    <ul class="plain">
+      <li><strong>Desktop:</strong> we used the Q4_K_M copy from Hugging Face, a 141.9 GB download, in llama.cpp version 1.1.1 (free software that runs models at home). About 27 GB of our RTX 5090 graphics card was in use; the rest of the model ran from the desktop&rsquo;s 188 GB of system memory. It wrote about 20 tokens a second (a token is a word or part of one).</li>
+      <li><strong>Laptop:</strong> the more compressed IQ3_XXS copy, a 102.3 GB download, on an ASUS ROG Flow Z13 with 128 GB of unified memory (the processor and graphics share one pool). It filled about 100 GB of the laptop&rsquo;s memory and wrote about 16 tokens a second. The computer and the compression both changed, so the two are not a clean comparison.</li>
+      <li><strong>Settings:</strong> Tencent&rsquo;s own: temperature 0.9 and top_p 1.0, thinking at its default, high. Leave room for the thinking. When we allowed 400 tokens for a 200-word answer, the thinking used it all and no answer came out.</li>
+    </ul>
+  </section>
+
+  <section id="ergo">
+    <div class="secnum">06</div>
+    <h2>Two other models</h2>
+    <p><strong>Amazon Ergo</strong> came out on 1 December. It has 1.1 trillion numbers, 55 billion at work on each word. Amazon&rsquo;s smallest official download is 626 GB, more than the memory of our two computers together. So we used a community 2-bit copy, a 285 GB download, very heavily compressed, split across both computers linked by a cable. It ran, but slowly: 9 minutes to start and 2 to 5 tokens a second. With its reasoning switched off through its chat settings (not a mode Amazon describes; Amazon says it always reasons), the 2-bit copy fixed 3 of 4 short bugs after a retry, and made a correct tool call with thinking on and off. That is too little to judge Amazon&rsquo;s model, and a 2-bit copy does not test its quality.</p>
+    <p><strong>MiniCPM5-15B-A2.5B</strong> from OpenBMB is small: a 9.1 GB download that fits on one graphics card, writing over 250 tokens a second. With thinking on it fixed 25 of 32 bugs and got 25 of the 47 bookings that finished right, breaking a hard rule 14 times. Twice, a Japanese answer showed its own notes to itself. Qwen4-35B-A3B did better on bugs and bookings, though it slipped between languages more often.</p>
+  </section>
+
+  <section id="what-we-did-not-test">
+    <div class="secnum">07</div>
+    <h2>What we did not test</h2>
+    <p>We ran each test once. We did not test images, documents longer than about 48,000 tokens, Hy4 flash on the laptop in the language test, or MiniCPM5-15B-A2.5B with thinking off on bugs and bookings. Ergo got only four short bug fixes and two tool calls, all on the 2-bit copy. We tested no paid or hosted versions. The desktop sometimes shared its processor with other work, so its speeds may be a little low.</p>
+    <p class="fineprint">Graphometer is independent and has no affiliation with Tencent, Amazon or OpenBMB.</p>
+    <p class="fineprint"><em>Grant Williams, with heavy AI assistance from multiple labs.</em></p>
+  </section>
+
+  <section id="sources">
+    <div class="secnum">08</div>
+    <h2>Sources</h2>
+    <ul class="plain">
+      <li><a href="https://huggingface.co/tencent/Hy4-flash">Hy4 flash on Hugging Face, the maker&rsquo;s page</a></li>
+      <li><a href="https://huggingface.co/bartowski/Hy4-flash-GGUF">The download we ran: bartowski&rsquo;s compressed copies on Hugging Face</a></li>
+      <li><a href="../models/hy4-flash/">Our model guide card for Hy4 flash</a></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-attrib">Graphometer is Grant Williams&rsquo;s project, at <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="../about/">About</a></div>
+    <div class="foot-contact">
+      <a href="mailto:hello@graphometer.ai">hello@graphometer.ai</a>
+      <a href="https://github.com/graphometer">github.com/graphometer</a>
+      <a href="https://huggingface.co/grantwilliams-ai">huggingface.co/grantwilliams-ai</a>
+    </div>
+    <p>Built by a human steward with heavy AI assistance. Every measured number is checked against a recorded run.</p>
+    <p>Copyright 2026 Grant Williams. Independent work. Model, app and product names are referenced for identification only and belong to their respective owners. Not affiliated with, endorsed by, or sponsored by any of them or their affiliates. This site is static. No cookies. No ads. Visit counts only.</p>
+    <div class="foot-links"><a href="../">Graphometer</a></div>
+    <p class="related-sites" style="margin-top:14px">Related sites: <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="https://hearth.grantwilliams.ai">The Hearth</a> &middot; <a href="https://friendsof4o.com">Friends of 4o</a> &middot; <a href="https://aisteward.ai">AI Steward</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
