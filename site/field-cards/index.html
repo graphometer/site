@@ -286,9 +286,9 @@
       <ul class="plain">
         <li><strong><a href="../mistral-large-4/">Mistral Large 4 at home: 6.6 tokens/s on an RTX 5090 and a laptop</a></strong>
         · measured 31 October to 2 November 2026. Unsloth's 217 GiB UD-IQ1_S file split across one RTX 5090 desktop and an ASUS ROG Flow Z13 over Thunderbolt: 6.58 to 6.67 tokens a second in three short tests, counting reasoning, in a 131,072-token window, against under 3 in our runs on the desktop alone. The setting that made the difference, the main setups that failed, what it takes to keep running, a small blind quality check (six questions, one judge), and Mistral Small 4 at 49 to 52 tokens a second on one prose test.</li>
-        <li><strong><a href="../glm53-flash/">GLM-5.3-Flash on one RTX 5090 desktop: measured speeds</a></strong>
+        <li><strong><a href="../glm53-flash/">GLM-5.3-Flash found hidden codes but also gave blank replies</a></strong>
         · measured 16 to 26 September 2026, updated 25 October 2026. UD-Q3_K_XL through a pinned llama.cpp fork: at 131,072 tokens on 21 September, the published pair is 80.7 t/s on a 24,008-token first request, with 62 generated tokens at 9.22 t/s, versus 446.0 t/s on a 20,333-token third request, with 60 generated tokens at 9.35 t/s. The fourth tuned request read 48,168 tokens at 425.1 t/s and generated 310 tokens at 9.12 t/s. Prompt lengths differ, and the guarded output fixture passed only in isolation.</li>
-        <li><strong><a href="../qwen38-256k/">Qwen3.8-27B at 256K context on one RTX 5090</a></strong>
+        <li><strong><a href="../qwen38-256k/">Qwen3.8-27B at 256K context: the smaller setup wrote more than twice as fast</a></strong>
         · measured 26 September 2026, updated 25 October 2026. A 262,144-token window on one RTX 5090, one request at a time: the installed Q5 file without its draft head, or a smaller Q4 file with it. Prose and tool-shaped speeds, 3 of 3 long-read recall, and a measured speed and fidelity trade across three files.</li>
         <li><strong><a href="../deepseek-v4-flash/">DeepSeek V4 Flash 0731: desktop alone beat two machines</a></strong>
         · measured 12 to 21 September 2026, updated 25 October 2026. With its batch settings tuned, one desktop answered a 48,024-token request in 75.2 seconds. The same file split across two machines took 416.4 seconds at its best completed setting and 474.2 at the one it keeps.</li>
@@ -299,7 +299,7 @@
         (measured); a later batch-size change raised reading on a 48,115-token prompt from 123.0 to
         337.9 tokens a second, and a full 262,144-token window read 230,827 tokens and returned all
         three planted codes.</li>
-        <li><strong><a href="../muse-glimmer-30b/">Muse Glimmer 30B: draft length 16, not 3, in llama.cpp</a></strong>
+        <li><strong><a href="../muse-glimmer-30b/">One llama.cpp setting more than doubled Muse Glimmer's speed on code and formatted data</a></strong>
         · measured 2026-08-16. Meta trained its DFlash drafter to draft a block
         of 16 tokens per pass and prints that number; llama.cpp's generic draft
         length is 3; the two flags Meta's GGUF card documents leave that
@@ -320,12 +320,12 @@
         by the same method, and the trap next to their built-in guessing
         head: run it without its confidence gate and creative text goes
         slower than no speculation at all.</li>
-        <li><strong><a href="../lfm25-26b/">LFM2.5-2.6B: file, context window, output budget</a></strong>
+        <li><strong><a href="../lfm25-26b/">LFM2.5-2.6B missed every hidden fact at its longest setting</a></strong>
         · measured 2026-08-04, updated 2026-08-07. The context window as
         measured, which file to download, how big an output budget it
         really needs, and which sampling settings are actually in
         effect.</li>
-        <li><strong><a href="../kimi-k3/">Kimi K3 on one desktop: about 0.2 tokens a second</a></strong>
+        <li><strong><a href="../kimi-k3/">Kimi K3 ran on one home desktop but was too slow for chat</a></strong>
         · runs 2026-08-01 to 2026-08-05. The complete model, all 93 blocks
         and all 896 experts, generating at about 0.2 tokens per second: one
         careful question answered overnight from hardware you own.</li>
