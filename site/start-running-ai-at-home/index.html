@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run AI at home: tested models and settings</title>
+<meta name="description" content="Install LM Studio or Ollama, choose a model tested on a home PC, use our settings, and handle blank answers and confident mistakes.">
+<link rel="canonical" href="https://graphometer.ai/start-running-ai-at-home/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Graphometer">
+<meta property="og:title" content="Run AI at home: tested models and settings">
+<meta property="og:description" content="Install LM Studio or Ollama, choose a model tested on a home PC, use our settings, and handle blank answers and confident mistakes.">
+<meta property="og:url" content="https://graphometer.ai/start-running-ai-at-home/">
+<meta property="og:image" content="https://graphometer.ai/og/start-running-ai-at-home.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphometer: Run AI at home: tested models and settings">
+<meta property="article:published_time" content="2026-12-06">
+<meta property="article:modified_time" content="2026-12-06">
+<meta property="article:author" content="Grant Williams">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Run AI at home: tested models and settings">
+<meta name="twitter:description" content="Install LM Studio or Ollama, choose a model tested on a home PC, use our settings, and handle blank answers and confident mistakes.">
+<meta name="twitter:image" content="https://graphometer.ai/og/start-running-ai-at-home.png">
+<link rel="alternate" type="application/atom+xml" title="Graphometer updates" href="https://graphometer.ai/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf7f2'/%3E%3Cpath d='M44.9 16.7A20 20 0 1 0 44.9 47.3' fill='none' stroke='%23141414' stroke-width='2.8'/%3E%3Cpath d='M33 32h13' stroke='%23a6332e' stroke-width='3'/%3E%3Ccircle cx='33' cy='32' r='3.2' fill='%23a6332e'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0b0c0e; --panel:#111318; --line:#23262d;
+    --ink:#e7eaef; --dim:#9aa1ac; --faint:#7d8593;
+    --gold:#c9a45c; --gold-dim:#8a7648;
+    --ok:#8fce9a; --warn:#d8b96a;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;font-size:1.0625rem}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:30px 0;border-bottom:1px solid var(--line)}
+  .hero{padding:72px 0 48px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600}
+  .hero h1{font-size:clamp(28px,5vw,42px);font-weight:650;letter-spacing:-.01em;line-height:1.15}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .secnum{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.18em;margin-bottom:8px}
+  h2{font-size:clamp(22px,3.5vw,28px);font-weight:650;letter-spacing:-.01em;margin-bottom:16px}
+  section p{color:var(--dim);max-width:66ch;margin-bottom:14px}
+  section p:last-child{margin-bottom:0}
+  section p strong{color:var(--ink);font-weight:600}
+  code{font-family:var(--mono);font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+  ul.plain,ol.plain{margin:6px 0 14px 1.2em;color:var(--dim);max-width:64ch}
+  ul.plain li,ol.plain li{margin-bottom:10px}
+  ul.plain li strong,ol.plain li strong{color:var(--ink);font-weight:600}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px 16px;margin:18px 0 0}
+  .fineprint{font-size:13px;color:var(--faint);margin-top:18px}
+  footer{padding:34px 0 54px}
+  footer p{font-size:12.5px;color:var(--faint);max-width:72ch;margin-top:6px}
+  footer .foot-links{margin-bottom:12px;font-size:13.5px}
+  footer .foot-attrib{font-size:14px;color:var(--dim);margin-bottom:14px}
+  footer .foot-contact{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:22px}
+  footer .foot-contact a{font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
+</style>
+<style id="light-look">
+  :root{
+    --bg:#faf7f2;--panel:#f1ebdf;--line:#d9d2c4;
+    --ink:#141414;--dim:#2b2823;--faint:#5f5a50;
+    --gold:#a6332e;--gold-dim:#a6332e;--ok:#1f6b43;--warn:#8a4b00;
+    --paper:#faf7f2;--red:#a6332e;--grey:#5f5a50;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  html{background:var(--bg)}
+  body{font-family:var(--serif);font-size:18px;line-height:1.62}
+  a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+  h1,h2,h3,h4,table,.eyebrow,.secnum,.byline,.fineprint,.note .label,footer,.pick-card,.scoreboard,.result-list,.start-box,.detail-block{font-family:var(--sans)}
+  .mast{background:var(--ink);color:var(--paper);padding:18px 0 0;border-bottom:0}
+  .mast .wrap{max-width:1180px;padding:0 28px}
+  .mast .nameplate{display:flex;align-items:center;gap:14px;padding-bottom:16px;text-decoration:none;color:var(--paper)}
+  .mast .nameplate svg{width:44px;height:44px;flex:none}
+  .mast .wordmark{font-family:var(--sans);font-weight:900;letter-spacing:-.03em;font-size:30px;line-height:1}
+  .mast nav{border-top:2px solid var(--paper);display:flex;flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto;text-align:center;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);text-decoration:none;padding:13px 14px;border-left:1px solid #3a3a3a}
+  .mast nav a:first-child{border-left:0}
+  .mast nav a:hover{background:var(--paper);color:var(--ink)}
+  .mast nav a:focus-visible{outline-color:var(--paper);outline-offset:-3px}
+  .mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+  .mastsearch:hover{background:#faf7f2;color:var(--ink);text-decoration:none}
+  .mastsearch svg{width:16px;height:16px;flex:none}
+  .hero{padding:44px 0 34px;border-bottom:3px solid var(--ink)}
+  .eyebrow{color:var(--red);font-weight:800;font-size:12.5px;letter-spacing:.2em}
+  .hero h1{font-weight:900;letter-spacing:-.03em;font-size:clamp(34px,5.2vw,56px);line-height:1.04;max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .dek{font-family:var(--sans);font-weight:700;font-size:clamp(19px,2.1vw,23px);line-height:1.45;margin:18px 0 0;max-width:42em}
+  .hero p.byline{margin-top:20px;font-size:14px;font-weight:700;color:var(--grey)}
+  h2{font-weight:900;letter-spacing:-.02em;font-size:clamp(25px,3.2vw,32px);line-height:1.1}
+  h3{font-weight:800;font-size:20px;line-height:1.25}
+  .secnum{font-family:var(--sans);font-weight:800;color:var(--red)}
+  section p,ul.plain,ol.plain{max-width:42em}
+  section p strong{font-weight:700}
+  code{font-size:.86em;background:var(--panel);padding:1px 4px;border-radius:3px}
+  .box,.pick-card{border-radius:0}
+  .note{margin:22px 0 0;padding:16px 18px;border-left:4px solid var(--red);background:#fffdf8;color:var(--ink);max-width:42em}
+  .note .label{display:block;font-family:var(--sans);font-size:12px;color:var(--red);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:800}
+  .note p{color:var(--ink)}
+  .fineprint{font-size:14px;color:var(--grey)}
+  footer{border-top:3px solid var(--ink);margin-top:0}
+  footer p{font-size:14px}footer .foot-links{font-size:15px}
+  footer .foot-contact a{border-bottom:0;text-decoration:underline}
+  @media(max-width:620px){
+    .mast .wrap{padding:0 16px}
+    .mast nav a{flex:1 1 40%;border-top:1px solid #3a3a3a}
+    .mast nav a:nth-child(-n+2){border-top:0}
+    .mast nav a:nth-child(odd){border-left:0}
+  }
+  @media(max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}
+  @media(max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}
+</style>
+<style id="article-extra">
+  .scoreboard{margin-top:24px;border-top:3px solid var(--ink)}
+  .score-row{margin-top:18px;border:2px solid var(--ink);background:#fffdf8}
+  .score-row>div{padding:14px 16px}
+  .score-head{display:none}
+  .score-use{background:var(--ink);color:var(--paper);font-size:19px;font-weight:900}
+  .score-cell+ .score-cell{border-top:1px solid var(--line)}
+  .cell-label{display:block;color:var(--grey);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+  .score-cell .model{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+  .score-cell .verdict{display:block;margin-top:6px;font-weight:900;color:var(--red)}
+  .score-cell .wait{display:block;margin-top:3px;color:var(--dim);font-size:15px}
+  .score-note{font-size:15px;margin-top:18px}
+  .picks{display:grid;grid-template-columns:1fr;gap:22px;margin-top:24px}
+  .pick-card{border:2px solid var(--ink);background:#fffdf8;box-shadow:6px 6px 0 var(--ink);padding:22px}
+  .pick-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .job{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .stamp{display:inline-block;border:2px solid currentColor;padding:4px 8px;color:var(--red);font-size:12px;line-height:1.2;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .pick-card h3{font-size:clamp(23px,3vw,29px);overflow-wrap:anywhere;margin-bottom:10px}
+  .pick-card .quick{font-size:19px;color:var(--ink);font-weight:700}
+  .pick-card .result{border-left:4px solid var(--red);padding-left:12px;color:var(--ink)}
+  .pick-card .catch{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  .pick-card .catch strong{color:var(--red)}
+  .download-name{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:15px}
+  .download-name code{display:inline-block;margin-top:4px}
+  .start-box{border:3px solid var(--ink);padding:22px;background:var(--panel);margin-top:20px}
+  .start-box ol{max-width:44em}
+  .start-box li{margin-bottom:18px}
+  .start-box li::marker{font-weight:900;color:var(--red)}
+  .start-box ul{margin-top:10px}
+  .start-box .last{margin-bottom:0}
+  .detail-block{border-top:3px solid var(--ink);margin-top:30px;padding-top:18px}
+  .detail-block h3{margin-bottom:12px}
+  .detail-block h4{font-size:17px;margin:22px 0 8px}
+  .result-list{list-style:none;margin:10px 0 0;max-width:none}
+  .result-list li{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+  .result-list strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+  .result-list span{display:block;color:var(--dim)}
+  .result-list .why{margin-top:4px;color:var(--grey)}
+  .facts{border-collapse:collapse;width:100%;margin:18px 0;color:var(--dim);font-family:var(--sans);font-size:15px}
+  .facts th,.facts td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}
+  .facts th{color:var(--ink);width:32%;font-weight:800}
+  .method-steps{counter-reset:method;list-style:none;margin-left:0}
+  .method-steps li{position:relative;padding-left:42px}
+  .method-steps li::before{counter-increment:method;content:counter(method,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--sans);font-size:13px;font-weight:900;color:var(--red)}
+  .data-link{display:inline-block;border:2px solid var(--ink);padding:10px 14px;margin-top:8px;font-family:var(--sans);font-weight:800}
+  @media(min-width:700px){
+    .scoreboard{display:grid;grid-template-columns:145px 1fr 1fr}
+    .score-row{display:contents}
+    .score-head{display:contents}
+    .score-row>div{padding:16px;border-bottom:1px solid var(--line)}
+    .score-use{background:none;color:var(--ink);font-size:17px;padding-left:0}
+    .score-cell+ .score-cell{border-top:0;border-left:1px solid var(--line)}
+    .score-head>div{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+    .score-head>div:first-child{padding-left:0}
+    .score-row>div:nth-child(3n+1){padding-left:0}
+    .cell-label{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 18px}.hero{padding-top:34px}section{padding:40px 0}
+    .pick-card{padding:18px;box-shadow:4px 4px 0 var(--ink)}
+    .start-box{padding:18px}
+    .facts,.facts tbody,.facts tr,.facts th,.facts td{display:block;width:100%}.facts th{border-bottom:0;padding-bottom:4px}.facts td{padding-top:4px}
+  }
+  .scroll{overflow-x:auto;margin:8px 0 18px}
+  table.data{border-collapse:collapse;width:100%;min-width:600px;color:var(--ink);font-size:15px}
+  table.data th,table.data td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+  table.data thead th{font-weight:800;color:var(--grey);border-bottom:2px solid var(--ink)}
+  table.data tbody th{font-weight:700}
+  pre{background:var(--panel);padding:12px 14px;overflow-x:auto;border-radius:4px;max-width:42em;font-size:15px;line-height:1.6}
+  pre code{background:none;padding:0}
+</style>
+<meta name="author" content="Grant Williams">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/start-running-ai-at-home/#page","url":"https://graphometer.ai/start-running-ai-at-home/","headline":"Run AI at home: tested models and settings","mainEntityOfPage":"https://graphometer.ai/start-running-ai-at-home/","datePublished":"2026-12-06","dateModified":"2026-12-06","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Install LM Studio or Ollama, choose a model tested on a home PC, use our settings, and handle blank answers and confident mistakes.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/start-running-ai-at-home.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mastrow">
+      <a class="nameplate" href="../">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
+          <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+          <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+        </svg>
+        <span class="wordmark">Graphometer</span>
+      </a>
+      <a class="mastsearch" href="../search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="../models/">Model guides</a>
+      <a href="../studies/">Studies</a>
+      <a href="../incident-reports/">Incident reports</a>
+      <a href="../robots/">Home robots</a>
+      <a href="../tools/">Tools</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../method/">Method</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main itemscope itemtype="https://schema.org/Article">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Guide &middot; running AI at home</div>
+    <h1 itemprop="headline">Run AI on your home PC: tested models, settings and traps</h1>
+    <p class="dek"><strong>Choose a model we tested on a home computer, install LM Studio or Ollama, and use the settings that worked for us. Then check the answer and learn why a blank reply may not mean a broken installation.</strong></p>
+    <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a> &middot; Published 6 December 2026</p>
+  </div>
+
+  <section id="in-short">
+    <div class="secnum">01</div>
+    <h2>In short</h2>
+    <p>You can chat with an AI model on your own computer. At Graphometer, we test models on our own computers. On our PC with 16 GB of main memory and a 4 GB graphics card, start with Gemma 4 E4B in LM Studio for writing. Choose Gemma 4 26B A4B for everyday questions or Qwen3.6-35B-A3B for documents. On our desktop with a 32 GB graphics card, the <a href="../qwen/">Qwen guide</a> recommends Qwen3.6 27B with Ollama for an opening chat.</p>
+    <p>These are picks for particular jobs, not universal rankings. Our <a href="../small-models-modest-hardware/">home-computer test</a> found nothing reliable enough to recommend on our one laptop without a separate graphics card.</p>
+    <p>You need internet access to install the app and download a model. In our test the three models did their work offline. In our measured chats on 1 December, LM Studio made no outside connections. That measurement did not cover installation, model search, downloads or updates.</p>
+  </section>
+
+  <section id="check-your-computer-and-choose-a-job">
+    <div class="secnum">02</div>
+    <h2>Check your computer and choose a job</h2>
+    <p>Find how much main memory your computer has, and how much memory its graphics card has.</p>
+    <p><strong>On Windows 11.</strong> Hold the Windows key and press I to open Settings. Choose System, then About, the last line on the page. &ldquo;Installed RAM&rdquo; is your main memory. Next to it is a &ldquo;Graphics card&rdquo; box. For more detail, press Ctrl, Shift and Esc together to open Task Manager. Click the three lines at the top left, choose Performance, then GPU 0, and read &ldquo;Dedicated GPU memory&rdquo;. It shows used and total: &ldquo;0.5/2.0 GB&rdquo; means the total is 2.0 GB.</p>
+    <p>A number there does not mean you have a separate graphics card. Our laptop has none, and both screens still show 2 GB. We tried these steps on that one laptop only, not on a Windows computer with a separate card.</p>
+    <p><strong>On Linux.</strong> Open a terminal and type <code>free -h</code>. The &ldquo;total&rdquo; figure on the &ldquo;Mem:&rdquo; line is your main memory. It reads a little under the size on the box: our 16 GB desktop shows &ldquo;15Gi&rdquo;. If your card is from NVIDIA, type <code>nvidia-smi</code>. Under &ldquo;Memory-Usage&rdquo; it shows how much is used and how much there is. Our 4 GB card shows &ldquo;4096MiB&rdquo; and our 32 GB card shows &ldquo;32607MiB&rdquo;. We tried this on Pop!_OS 24.04 with NVIDIA cards.</p>
+    <p>We did not try a Mac.</p>
+    <p>Then compare your computer with ours. A model that loads is not necessarily a model we recommend.</p>
+    <p>For a computer like our small desktop, choose the exact Unsloth download below. The second and third are 2-bit versions, compressed to use less memory. Other cards, memory sizes and settings may behave differently. Typical waits and verdicts are from our main test.</p>
+    <div class="scroll">
+          <table class="data">
+    <thead>
+    <tr>
+    <th scope="col">Job</th>
+    <th scope="col">Model and tested download</th>
+    <th scope="col">Typical wait</th>
+    <th scope="col">Our verdict</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Writing</td>
+    <td>Gemma 4 E4B, <code>gemma-4-E4B-it-Q4_K_M.gguf</code>, about 5.0 GB</td>
+    <td>About 3 seconds</td>
+    <td>Good, but check its work</td>
+    </tr>
+    <tr>
+    <td>Everyday questions</td>
+    <td>Gemma 4 26B A4B, <code>gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf</code>, about 10.6 GB</td>
+    <td>About 10 seconds</td>
+    <td>Good, but check its work</td>
+    </tr>
+    <tr>
+    <td>Documents</td>
+    <td>Qwen3.6-35B-A3B, <code>Qwen3.6-35B-A3B-UD-IQ2_M.gguf</code>, about 11.5 GB</td>
+    <td>About 90 seconds</td>
+    <td>Best pick, and slow</td>
+    </tr>
+    </tbody>
+    </table>
+        </div>
+    <p>Gemma 4 E4B is the smallest download and quickest answer here, so it is a practical place to begin. Qwen3.6-35B-A3B was the best document helper in our test, but it is slow. Check important work from all three.</p>
+  </section>
+
+  <section id="use-lm-studio-on-the-small-desktop">
+    <div class="secnum">03</div>
+    <h2>Use LM Studio on the small desktop</h2>
+    <p>These steps are from LM Studio 0.4.30 on Linux, tried on 6 December 2026. Other versions may look different. We did not try LM Studio&rsquo;s window on Windows or a Mac.</p>
+    <p><strong>1. Get the app.</strong> Download the free LM Studio app from <code>lmstudio.ai</code>. For Linux the site offers two files. We tried the one called AppImage, which is the whole program in one file: nothing is installed. On our Linux desktop it would not open until we marked it as a program. Open a terminal, go to the folder that holds the file, and type these two lines, pressing Enter after each (the file name changes with the version):</p>
+    <pre><code>chmod +x LM-Studio-0.4.30-2-x64.AppImage
+./LM-Studio-0.4.30-2-x64.AppImage
+</code></pre>
+    <p>The first line marks the file as a program. The second opens LM Studio&rsquo;s window. We tried this on Pop!_OS 24.04, which already had the small helper these files need (libfuse2), and we fetched the file with a command, not a web browser. We did not try the other file (&ldquo;.deb&rdquo;), opening the file with a double-click, or installing on Windows or a Mac.</p>
+    <p>On its first start, &ldquo;Get Started&rdquo; agrees to LM Studio&rsquo;s Terms of Use. LM Studio then offers to download a first model, &ldquo;gemma-4-e4b&rdquo;. That is not the download we tested, so choose &ldquo;Skip for now&rdquo;. On the next screen we turned off the second switch, &ldquo;Add lms (LM Studio CLI) to your PATH&rdquo;, which is a tool for programmers, and chose &ldquo;Continue to LM Studio&rdquo;.</p>
+    <p><strong>2. Find the download.</strong> Choose &ldquo;Model Search&rdquo; on the left and type the folder name for your job:</p>
+    <div class="scroll">
+          <table class="data">
+    <thead>
+    <tr>
+    <th scope="col">Job</th>
+    <th scope="col">Type this</th>
+    <th scope="col">Under &ldquo;Download Options&rdquo;, choose the line with the code</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td>Writing</td>
+    <td><code>unsloth/gemma-4-E4B-it-GGUF</code></td>
+    <td>Q4_K_M</td>
+    </tr>
+    <tr>
+    <td>Everyday questions</td>
+    <td><code>unsloth/gemma-4-26B-A4B-it-GGUF</code></td>
+    <td>Q2_K_XL</td>
+    </tr>
+    <tr>
+    <td>Documents</td>
+    <td><code>unsloth/Qwen3.6-35B-A3B-GGUF</code></td>
+    <td>IQ2_M</td>
+    </tr>
+    </tbody>
+    </table>
+        </div>
+    <p>When the search worked, each folder name gave us one result. We left the two boxes LM Studio had ticked, &ldquo;GGUF&rdquo; and &ldquo;Fits on this device&rdquo;, as they were. Do not search for the file name instead: when we did, LM Studio listed other people&rsquo;s altered versions first, or found nothing.</p>
+    <p>On the right, under &ldquo;Download Options&rdquo;, click the box to open the list and choose the line with your code. For Gemma 4 E4B, LM Studio had picked a different line by itself. Then press &ldquo;Download&rdquo;. The button shows how far along it is. For more, click the download icon at the top right: a &ldquo;Downloads&rdquo; panel shows the speed and the time left. When it finishes, a notice says &ldquo;Download Completed!&rdquo; and the model appears under &ldquo;Pick a model&rdquo;. We downloaded all three this way. They took about two minutes, seven minutes and three and a half minutes on our fast connection.</p>
+    <p>LM Studio&rsquo;s sizes are larger than the ones in our table: 6.89 GB, 12.84 GB and 13.31 GB. LM Studio downloads our file plus a second file from the same folder, which reads pictures. We saw both arrive for all three.</p>
+    <p>For the two larger models, LM Studio marked the first nine lines we read &ldquo;Likely too large&rdquo; on our 16 GB desktop, ours included, and picked a smaller line by itself. We downloaded our lines anyway. Both loaded and answered with &ldquo;GPU Offload&rdquo; at 0, as in step 3. With the &ldquo;GPU Offload&rdquo; number LM Studio chose by itself, Qwen3.6-35B-A3B did not load.</p>
+    <p>If the search says &ldquo;There was an error fetching results from Hugging Face&rdquo;, wait a minute or two and try again. We saw that several times.</p>
+    <p>Close other programs before loading a model.</p>
+    <p><strong>3. Load the model with the settings for your job.</strong> Choose &ldquo;Chat&rdquo;, then &ldquo;New chat&rdquo;. Click &ldquo;Pick a model&rdquo; at the bottom of the message box, then &ldquo;Open model loader&rdquo;. Turn on &ldquo;Manually choose model load parameters&rdquo; and click your model. With that switch off, clicking a model loads it straight away with LM Studio&rsquo;s own settings. LM Studio shows two settings, &ldquo;Context Length&rdquo; and &ldquo;GPU Offload&rdquo;. Set them for your job, then choose &ldquo;Load Model&rdquo;. Then look at the &ldquo;Think&rdquo; button at the bottom of the message box.</p>
+    <ul class="plain">
+    <li><strong>Writing:</strong> for Gemma 4 E4B, leave both settings as they are. If &ldquo;Think&rdquo; is lit, click it once to turn it off. This skips its slower reasoning step.</li>
+    <li><strong>Everyday questions:</strong> for Gemma 4 26B A4B, type 0 in &ldquo;GPU Offload&rdquo;. If &ldquo;Think&rdquo; is lit, click it once to turn it off. In our 1 December test with LM Studio&rsquo;s command-line tool, this model would not load with the graphics card on. At 0 it loaded for us in the window, though the card still showed about 2.8 GB in use. With these settings we pasted in our handbook check, a made-up handbook of 60 numbered notes with five questions. It got all five right in about 48 seconds.</li>
+    <li><strong>Documents:</strong> for Qwen3.6-35B-A3B, type 32768 in &ldquo;Context Length&rdquo; and 0 in &ldquo;GPU Offload&rdquo;. &ldquo;Context Length&rdquo; is the model&rsquo;s working memory, counted in tokens, which are pieces of text. Do not leave &ldquo;GPU Offload&rdquo; at the number LM Studio puts there: with it, the model did not load on our 4 GB card. On one try, a question we had already sent came back as &ldquo;This message contains no content. The AI has nothing to say.&rdquo; On the next, a notice at the bottom right said &ldquo;Failed to load the model&rdquo; and was gone within seconds. At 0 it loaded, though the card still showed about 2.3 GB in use. We did not try the numbers in between. If &ldquo;Think&rdquo; is not lit, click it once to turn it on. Expect minutes, not seconds: with these settings the same handbook check took about 7 minutes, almost all of it thinking, which LM Studio shows as it is written. One of its five answers was wrong, a door time: 8:55 instead of 9:05. It made the same mistake in our 1 December check with the command-line tool, which took about 8 minutes. Each is a single run.</li>
+    </ul>
+    <p>&ldquo;Think&rdquo; stays where you last left it, even when you change models or close LM Studio. Look at it each time.</p>
+    <p><strong>4. Try something you can check.</strong> Paste in a short document and ask a question whose answer you know. Compare names, dates and numbers with the original.</p>
+  </section>
+
+  <section id="use-ollama-on-the-larger-card">
+    <div class="secnum">04</div>
+    <h2>Use Ollama on the larger card</h2>
+    <p>For Qwen3.6 27B, our tested desktop had a 32 GB graphics card. The model is a 17 GB download and wants roughly 20 GB or more of graphics-card memory to run fully on the card. We ran it only on the 32 GB card. Install Ollama. On Linux, <code>ollama.com</code> gives one line to type in a terminal:</p>
+    <pre><code>curl -fsSL https://ollama.com/install.sh | sh
+</code></pre>
+    <p>It asks for your computer&rsquo;s password. It downloads about 1.7 GB and sets Ollama up to run in the background each time the computer starts. On our small desktop it took under a minute on a fast connection, and <code>ollama --version</code> then answered with a version number. We tried this on Linux only, on 6 December 2026.</p>
+    <p>With Ollama installed, download and start the model. We did this part on the desktop with the 32 GB card, where Ollama was already installed:</p>
+    <pre><code>ollama pull qwen3.6:27b
+ollama run qwen3.6:27b
+</code></pre>
+    <p>After <code>ollama run qwen3.6:27b</code> you see <code>&gt;&gt;&gt; Send a message (/? for help)</code>. Before your first question, type these two lines, pressing Enter after each:</p>
+    <pre><code>/set parameter num_predict 4096
+/set parameter temperature 0.6
+</code></pre>
+    <p><code>num_predict</code> is Ollama&rsquo;s name for the output limit. Start with 4,096. The limit is room for both the model&rsquo;s thinking, which Ollama prints first, and its answer. A long task can still run out: one of ours stopped at 4,096 while the model was still thinking.</p>
+    <p>Temperature, top-k and top-p control how random the reply is. On Ollama 0.30.10 the download already came with top-k 20 and top-p 0.95. Type <code>/show parameters</code> to see every value.</p>
+    <p>These settings last until you leave the chat with <code>/bye</code>, so type them again next time. We tried these chat settings with <code>qwen3.6:27b</code> on Ollama 0.30.10, on Linux, in a terminal, on 6 December 2026. The installer gave us a newer version, 0.40.21, on another computer the same day. There the same typed lines gave the same replies with a small model already on that computer, Gemma 4 E4B. We did not run <code>qwen3.6:27b</code> on that version.</p>
+    <p>The <a href="../qwen/profiles/ollama-qwen-thinking.txt">downloadable Ollama profile</a> carries the settings we used. It is a starting point, not a guarantee for another card, download or text window.</p>
+  </section>
+
+  <section id="beyond-these-two-apps">
+    <div class="secnum">05</div>
+    <h2>Beyond these two apps</h2>
+    <p>LM Studio and Ollama are the easy start. We ran our newest tests on llama.cpp, free software that runs models on your own computer: the tests of <a href="../qwen-4-home-test/">Qwen4-35B-A3B</a> and <a href="../hy4-flash-home-test/">Hy4 flash</a>. Our <a href="../qwen/#first-qwen">Qwen guide</a> says when the move is worth it: when you want a model bigger than your graphics card&rsquo;s memory. This guide gives no llama.cpp steps.</p>
+  </section>
+
+  <section id="expect-these-traps">
+    <div class="secnum">06</div>
+    <h2>Expect these traps</h2>
+    <p><strong>A blank answer can mean the model ran out of room.</strong> A reasoning model can spend its whole output limit thinking before it writes a visible word. In some apps that produces an empty answer without an error, looking like a broken installation when it is not. Ollama&rsquo;s terminal prints the thinking first: when one of our replies hit the limit, it stopped while the model was still thinking, with no answer and no error message. The limit depends on the task: there is no safe universal limit. Our <a href="../empty-answer/">empty-answer report</a> shows how to measure it. We also saw a blank answer from too little working memory: in our 1 December check with LM Studio&rsquo;s command-line tool, Qwen3.6-35B-A3B at the standard setting returned an empty handbook answer, and the larger setting, 32,768 tokens, produced an answer.</p>
+    <p><strong>A confident answer can still be wrong.</strong> In one LM Studio check, Gemma 4 E4B changed a right answer to a wrong one after we falsely said it was wrong. That is one observation, not a rate. Qwen3.6-35B-A3B also got a door time wrong in a handbook answer: 8:55 instead of 9:05. It did so on 1 December and again on 6 December. Check names, dates and numbers against the original. Do not treat agreement with your correction as evidence that the correction was right.</p>
+  </section>
+
+  <section id="what-we-did-not-test">
+    <div class="secnum">07</div>
+    <h2>What we did not test</h2>
+    <p>The small-computer recommendations come from our HP desktop, and the no-card result from one laptop. Other cards, memory sizes and settings may behave differently; one laptop&rsquo;s result does not mean every computer without a separate card will fail. Our tasks were English only. On 1 December we checked only LM Studio, through its command-line tool, once per setting. On 6 December 2026 we tried the window steps above in LM Studio 0.4.30 and the chat steps in Ollama 0.30.10, both on Linux, to find where the settings are and whether the steps work. We did not try either app on Windows or a Mac. With the copies LM Studio downloads today, we ran the handbook check once with each of the two larger models and asked Gemma 4 E4B only one short question; the waits and verdicts in the table come from our 1 December test. We have not established that these picks suit every job, language or computer. See the <a href="../models/">Model guides</a> for our other tested home models.</p>
+    <p class="fineprint">Graphometer is independent and has no affiliation with the makers of any app or model named here.</p>
+    <p class="fineprint"><em>Grant Williams, with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a>.</em></p>
+  </section>
+
+  <section id="read-next">
+    <h2>Read next</h2>
+    <ul class="plain">
+      <li><a href="../small-models-modest-hardware/">Three small AI models that do real work on a home PC</a></li>
+      <li><a href="../qwen/">Which Qwen should I run?</a></li>
+      <li><a href="../empty-answer/">Why a reasoning model&rsquo;s answer can come back empty</a></li>
+      <li><a href="../models/#home">All the guides to models that run at home, with a speed table</a></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-attrib">Graphometer is Grant Williams&rsquo;s project, at <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="../about/">About</a></div>
+    <div class="foot-contact">
+      <a href="mailto:hello@graphometer.ai">hello@graphometer.ai</a>
+      <a href="https://github.com/graphometer">github.com/graphometer</a>
+      <a href="https://huggingface.co/grantwilliams-ai">huggingface.co/grantwilliams-ai</a>
+    </div>
+    <p>Built by Grant Williams with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a>. Every measured number is checked against a recorded run.</p>
+    <p>Copyright 2026 Grant Williams. Independent work. Model, app and product names are referenced for identification only and belong to their respective owners. Not affiliated with, endorsed by, or sponsored by any of them or their affiliates. This site is static. No cookies. No ads. Visit counts only.</p>
+    <div class="foot-links"><a href="../">Graphometer</a></div>
+    <p class="related-sites" style="margin-top:14px">Related sites: <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="https://hearth.grantwilliams.ai">The Hearth</a> &middot; <a href="https://friendsof4o.com">Friends of 4o</a> &middot; <a href="https://aisteward.ai">AI Steward</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
