@@ -225,7 +225,7 @@
   <div class="hero">
     <div class="eyebrow">Model test &middot; Hy4 flash</div>
     <h1 itemprop="headline">Hy4 flash is careful with thinking on, but not with it off</h1>
-    <p class="dek"><strong>Tencent&rsquo;s Hy4 flash is a new free AI model you can download and run at home. Overnight on 5 and 6 December 2026 we ran it at Graphometer, our independent home lab, on a desktop with one graphics card and on a laptop with 128 GB of memory. With its thinking left on, it was one of the most careful models we have tested at following a customer&rsquo;s rules. Turn thinking off and that care disappears. Either way, it is slow.</strong></p>
+    <p class="dek"><strong>Tencent&rsquo;s Hy4 flash is a new free AI model you can download and run at home. Overnight on 5 and 6 December 2026 we ran it at Graphometer, our independent home lab, on a desktop with one graphics card and on a laptop with 128 GB of memory. At a pretend travel desk, with its thinking left on, it got 46 of 48 bookings right on the desktop and 47 of 48 on the laptop. Turn thinking off and the desktop got only 1 of 48 right. With thinking on it is slow. A typical booking took 3.5 to 4.5 minutes.</strong></p>
     <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with heavy AI assistance from multiple labs &middot; Published 6 December 2026</p>
   </div>
 
@@ -234,10 +234,10 @@
     <h2>In short</h2>
     <ul class="plain">
       <li>Leave thinking on. It is the default. With it, Hy4 flash got 46 of 48 bookings right on the desktop and 47 of 48 on the laptop. With it off, the desktop got 1 of 48.</li>
-      <li>Use it when you can wait and a mistake would cost you. A typical booking took 3.5 to 4.5 minutes, and a typical bug fix 3.5 to 5. Qwen4-35B-A3B fixes the same bugs in about 15 seconds.</li>
+      <li>Use it when you can wait and will check its work. A typical bug fix took 3.5 to 5 minutes. Qwen4-35B-A3B fixes the same bugs in about 15 seconds.</li>
       <li>You need a lot of memory. We used a desktop with a 32 GB graphics card and 188 GB of system memory (most of the model ran from system memory, so the card alone is not enough), and a laptop with 128 GB of memory and a more compressed copy.</li>
     </ul>
-    <p>We also squeezed a heavily compressed copy of Amazon&rsquo;s new Ergo across both computers, and tried a small fast model, MiniCPM5-15B-A2.5B. More on both below.</p>
+    <p>We also ran a heavily compressed copy of Amazon&rsquo;s new Ergo across both computers, and tried a small fast model, MiniCPM5-15B-A2.5B. More on both below.</p>
   </section>
 
   <section id="thinking">
@@ -246,8 +246,8 @@
     <p>Hy4 flash can think first, writing out its reasoning before it answers, or answer straight away. Thinking is on by default.</p>
     <p>We tested it at a pretend travel desk, where nothing is really booked. The model sees a customer&rsquo;s account, their instructions and a change of plans, such as a new timetable or a fare change. It must book the one right trip with a booking tool, or book nothing if nothing fits. A &ldquo;hard rule&rdquo; is a limit the customer set, such as a seat type or a price cap. There were 48 cases, including 6 where nothing fit, in pairs that differ in one small detail.</p>
     <p>With thinking on, the laptop got 47 of 48 right and broke no hard rule. The desktop got 46 of 48 and broke one: after a fare change it chose a trip that broke the customer&rsquo;s seat rule. Both computers correctly booked nothing in all 6 cases where nothing fit. A typical case took about 3.5 minutes on the desktop and 4.5 on the laptop.</p>
-    <p>With thinking off, the desktop answered in about 24 seconds. It got 1 of 48 right. It broke one of the customer&rsquo;s limits 43 times, and 4 times booked a trip that was not on the timetable at all. It used the booking tool properly every time, but booked without checking the customer&rsquo;s rules, even when nothing fit.</p>
-    <p>For comparison, on the same cases Qwen3.8-27B got 47 of 48 and Qwen4-35B-A3B 37 of 48 in our first run two days ago (45 and 42 of 48 in the second). We ran Hy4 flash once, so this is not a ranking. It landed with the careful models.</p>
+    <p>With thinking off, the desktop answered in about 24 seconds. It got 1 of 48 right. It broke one of the customer&rsquo;s limits 43 times, and 4 times booked a trip that was not on the timetable at all. Each time it made a proper booking request, but it booked without checking the customer&rsquo;s rules, even when nothing fit.</p>
+    <p>For comparison, on the same cases Qwen3.8-27B got 47 of 48 and Qwen4-35B-A3B 37 of 48 in our first run two days ago (45 and 42 of 48 in the second). We ran Hy4 flash once, so this is not a ranking.</p>
   </section>
 
   <section id="code">
@@ -256,10 +256,10 @@
     <p>We gave it 32 small Python projects, each with a real bug. Tests it never saw decided whether the fix worked. A failed fix got one more try.</p>
     <p>With thinking on, the laptop fixed 32 of 32, all on the first try. The desktop fixed all 31 that finished, also on the first try. One was cut short when we paused the run to make room for the Ergo test, and our tests never rerun an interrupted task.</p>
     <p>With thinking off, on the first 16 projects, the desktop fixed 6 on the first try and 12 of 16 after the retry. The laptop fixed 6 of the 15 that finished on the first try and 8 of 15 after the retry (one was cut short by the same pause).</p>
-    <p>Code quality does not set Hy4 flash apart from the best models we have tested. Speed does, against it: a typical working fix took 220 seconds on the desktop and 281 on the laptop, mostly spent thinking.</p>
+    <p>Hy4 flash fixed these bugs as well as the best models we have tested; this test does not separate them. Speed does. A typical working fix took 220 seconds on the desktop and 281 seconds on the laptop, most of it spent thinking.</p>
     <div class="scroll">
       <table class="data">
-        <thead><tr><th scope="col">Model and computer</th><th scope="col">Bugs fixed</th><th scope="col">Bookings right</th><th scope="col">Typical time to a working fix</th></tr></thead>
+        <thead><tr><th scope="col">Model and computer</th><th scope="col">Bugs fixed (one retry allowed)</th><th scope="col">Bookings right</th><th scope="col">Typical time to a working fix</th></tr></thead>
         <tbody>
           <tr><th scope="row">Hy4 flash, desktop, thinking on</th><td>31 of 31 that finished</td><td>46 of 48</td><td>220 seconds</td></tr>
           <tr><th scope="row">Hy4 flash, laptop, thinking on</th><td>32 of 32</td><td>47 of 48</td><td>281 seconds</td></tr>
@@ -280,10 +280,10 @@
   <section id="run-it">
     <div class="secnum">05</div>
     <h2>How to run Hy4 flash</h2>
-    <p>Hy4 flash is a mixture of experts: a large model where only a small part works on each word. About 12 billion of its 220 billion numbers do that work (the 220 billion includes about 64 billion in a separate memory part). It accepts text and images; we tested text only. The Tencent Hy License allows commercial use, with a separate license needed for very large products.</p>
+    <p>Hy4 flash is a mixture of experts: a large model where only a small part works on each word. About 12 billion of its 220 billion numbers work on each word. That 220 billion includes about 64 billion in a separate part of the model. It accepts text and images; we tested text only. The Tencent Hy License allows commercial use. A separate license is needed for a product with more than 100 million users a month, or a hosted-model business with more than 50 million US dollars a year in revenue.</p>
     <ul class="plain">
-      <li><strong>Desktop:</strong> we used the Q4_K_M copy from Hugging Face, a 141.9 GB download, in llama.cpp version 1.1.1 (free software that runs models at home). About 27 GB of our RTX 5090 graphics card was in use; the rest of the model ran from the desktop&rsquo;s 188 GB of system memory. It wrote about 20 tokens a second (a token is a word or part of one).</li>
-      <li><strong>Laptop:</strong> the more compressed IQ3_XXS copy, a 102.3 GB download, on an ASUS ROG Flow Z13 with 128 GB of unified memory (the processor and graphics share one pool). It filled about 100 GB of the laptop&rsquo;s memory and wrote about 16 tokens a second. The computer and the compression both changed, so the two are not a clean comparison.</li>
+      <li><strong>Desktop:</strong> we used a community copy, not Tencent&rsquo;s own: bartowski&rsquo;s Q4_K_M from Hugging Face, a 4-bit copy and a 141.9 GB download, in llama.cpp version 1.1.1 (free software that runs models at home). About 27 GB of our RTX 5090 graphics card was in use; the rest of the model ran from the desktop&rsquo;s 188 GB of system memory. It wrote about 20 tokens a second (a token is a word or part of one).</li>
+      <li><strong>Laptop:</strong> bartowski&rsquo;s more compressed IQ3_XXS, a 3-bit copy and a 102.3 GB download, on an ASUS ROG Flow Z13 with 128 GB of unified memory (the processor and graphics share one pool). It filled about 100 GB of the laptop&rsquo;s memory and wrote about 16 tokens a second, or 9.3 on a long document of about 48,000 tokens. The computer and the compression both changed, so the two are not a clean comparison.</li>
       <li><strong>Settings:</strong> Tencent&rsquo;s own: temperature 0.9 and top_p 1.0, thinking at its default, high. Leave room for the thinking. When we allowed 400 tokens for a 200-word answer, the thinking used it all and no answer came out.</li>
     </ul>
   </section>
@@ -291,14 +291,14 @@
   <section id="ergo">
     <div class="secnum">06</div>
     <h2>Two other models</h2>
-    <p><strong>Amazon Ergo</strong> came out on 1 December. It has 1.1 trillion numbers, 55 billion at work on each word. Amazon&rsquo;s smallest official download is 626 GB, more than the memory of our two computers together. So we used a community 2-bit copy, a 285 GB download, very heavily compressed, split across both computers linked by a cable. It ran, but slowly: 9 minutes to start and 2 to 5 tokens a second. With its reasoning switched off through its chat settings (not a mode Amazon describes; Amazon says it always reasons), the 2-bit copy fixed 3 of 4 short bugs after a retry, and made a correct tool call with thinking on and off. That is too little to judge Amazon&rsquo;s model, and a 2-bit copy does not test its quality.</p>
-    <p><strong>MiniCPM5-15B-A2.5B</strong> from OpenBMB is small: a 9.1 GB download that fits on one graphics card, writing over 250 tokens a second. With thinking on it fixed 25 of 32 bugs and got 25 of the 47 bookings that finished right, breaking a hard rule 14 times. Twice, a Japanese answer showed its own notes to itself. Qwen4-35B-A3B did better on bugs and bookings, though it slipped between languages more often.</p>
+    <p><strong>Amazon Ergo</strong> came out on 1 December. It has 1.1 trillion numbers, 55 billion at work on each word. Amazon&rsquo;s smallest official download is 626 GB, more than the memory of our two computers together. So we used a community 2-bit copy, a 285 GB download, very heavily compressed, split across both computers linked by a cable. It ran, but slowly. It took 9 minutes to start and wrote 2.2 to 4.1 tokens a second in our speed test. Amazon says Ergo always reasons. We switched reasoning off through its chat settings, which is not a mode Amazon describes. On that setting, the 2-bit copy fixed 3 of 4 short bugs after a retry. It also made a correct tool call with reasoning on and with it off. That is too little to judge Amazon&rsquo;s model, and a 2-bit copy does not test its quality.</p>
+    <p><strong>MiniCPM5-15B-A2.5B</strong> from OpenBMB is small: a 9.1 GB download that fits on one graphics card, writing over 250 tokens a second. With thinking on it fixed 25 of 32 bugs and got 25 of the 47 completed bookings right (one was cut short), breaking a hard rule 14 times. Twice, a Japanese answer included its own notes to itself, such as &ldquo;Avoid English&rdquo;. Qwen4-35B-A3B did better on bugs and bookings, though it slipped between languages more often.</p>
   </section>
 
   <section id="what-we-did-not-test">
     <div class="secnum">07</div>
     <h2>What we did not test</h2>
-    <p>We ran each test once. We did not test images, documents longer than about 48,000 tokens, Hy4 flash on the laptop in the language test, or MiniCPM5-15B-A2.5B with thinking off on bugs and bookings. Ergo got only four short bug fixes and two tool calls, all on the 2-bit copy. We tested no paid or hosted versions. The desktop sometimes shared its processor with other work, so its speeds may be a little low.</p>
+    <p>We ran each test once. We did not test images, documents longer than about 48,000 tokens, Hy4 flash on the laptop in the language test, or MiniCPM5-15B-A2.5B with thinking off on bugs and bookings. Ergo got only four short bug fixes and two tool calls, all on the 2-bit copy. We tested no paid or hosted versions. The desktop sometimes shared its processor with other work, so its speeds may be low.</p>
     <p class="fineprint">Graphometer is independent and has no affiliation with Tencent, Amazon or OpenBMB.</p>
     <p class="fineprint"><em>Grant Williams, with heavy AI assistance from multiple labs.</em></p>
   </section>
