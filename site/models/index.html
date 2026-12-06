@@ -121,6 +121,14 @@
   table.log th{font-family:var(--sans); font-size:12px; letter-spacing:.14em; text-transform:uppercase; text-align:left; color:var(--grey); padding:8px 12px 8px 0; border-bottom:2px solid var(--ink)}
   table.log td{vertical-align:top; padding:10px 12px 10px 0; border-bottom:1px solid var(--line)}
   table.log td:first-child{font-family:var(--sans); font-weight:800; font-size:14px; white-space:nowrap; width:7.5em}
+  .picks{max-width:46em; margin:0 0 36px}
+  .picks h3{font-family:var(--sans); font-weight:900; letter-spacing:-.01em; font-size:24px; line-height:1.15; margin:0 0 8px}
+  .picks h4{font-family:var(--sans); font-weight:800; font-size:16px; margin:20px 0 2px}
+  .picks p{max-width:38em; margin:0 0 10px}
+  .picks p.more{font-family:var(--sans); font-size:15px; font-weight:700}
+  table.log.pick td:first-child{white-space:normal; width:auto; font-size:15px}
+  table.log.pick td:nth-child(2){font-family:var(--sans); font-weight:700; font-size:15.5px; white-space:nowrap}
+  @media(max-width:560px){table.log.pick{font-size:15px} table.log.pick th, table.log.pick td{padding-right:8px} table.log.pick td:nth-child(2){white-space:normal}}
 
 .speed{margin:14px 0 0;padding:10px 14px;border-left:4px solid var(--ink,#141414);background:rgba(0,0,0,.04);font-size:15.5px;line-height:1.5}
 table.speeds td:nth-child(2){font-weight:700}
@@ -152,11 +160,11 @@ table.speeds td:nth-child(2){font-weight:700}
       <a href="../models/" aria-current="page">Model guides</a>
       <a href="../studies/">Studies</a>
       <a href="../incident-reports/">Incident reports</a>
-      <a href="../robots/">Robots</a>
+      <a href="../robots/">Home robots</a>
       <a href="../tools/">Tools</a>
       <a href="../downloads/">Downloads</a>
       <a href="../method/">Method</a>
-      <a href="../about/#contact">Contact</a>
+      <a href="../about/">About</a>
     </nav>
   </div>
 </header>
@@ -173,6 +181,22 @@ table.speeds td:nth-child(2){font-weight:700}
     <div class="secthead">
       <h2 id="hosted">Hosted models</h2>
       <p>You reach these through an app or an API.</p>
+    </div>
+    <div class="picks" id="how-we-use-them">
+      <h3>How we use them</h3>
+      <p>These are the jobs each online model does in our own lab. They are our choices from daily use, not test scores, and they are about getting work done, not about which chat app to put on your phone. Each guide also says what went wrong.</p>
+      <table class="log pick">
+        <tr><th>Job in our lab</th><th>Model</th><th>Why</th></tr>
+        <tr><td>Project manager: plans the work, hands jobs to the other models and checks what comes back</td><td><a href="claude-fable-5-2/">Claude Fable 5.2</a></td><td>Builds and edits websites</td></tr>
+        <tr><td>Project manager</td><td><a href="claude-opus-5-5/">Claude Opus 5.5</a></td><td>Runs long jobs across several AIs</td></tr>
+        <tr><td>Advisor and technical lead</td><td><a href="kimi-k3/">Kimi K3.1 Pro</a></td><td>Checks plans, code and claims</td></tr>
+        <tr><td>Advisor and adversarial reviewer</td><td><a href="grok-4-7/">Grok 4.7</a></td><td>Finds faults in finished work</td></tr>
+        <tr><td>Advisor, adversarial reviewer and headline writer</td><td><a href="gpt-6-2-astra/">GPT-6.2 Astra</a></td><td>Writes headlines and reviews plans</td></tr>
+        <tr><td>Advisor and adversarial reviewer</td><td><a href="mistral-large-4/">Mistral Large 4</a></td><td>Reads a page like a newcomer</td></tr>
+        <tr><td>Advisor and adversarial reviewer</td><td><a href="glm-5-3/">GLM 5.3</a></td><td>Finds where newcomers get lost</td></tr>
+        <tr><td>Advisor and adversarial reviewer</td><td><a href="deepseek-v4-1-flash/">DeepSeek V4.1 Flash</a></td><td>Finds code bugs, few tests so far</td></tr>
+      </table>
+      <p>An adversarial reviewer is a model we ask to find what is wrong with finished work before it is published.</p>
     </div>
     <ul class="deck">
       <li><a class="card" style="--c:#141414" href="grok-4-7/">
@@ -280,6 +304,29 @@ table.speeds td:nth-child(2){font-weight:700}
     <div class="secthead">
       <h2 id="home">Models that run at home</h2>
       <p>You download these and run them on your own computer.</p>
+    </div>
+    <div class="picks" id="tested-picks">
+      <h3>Start with a tested pick</h3>
+      <p>What we would run today, by computer and job, from our own tests. A pick is for one job, not for everything.</p>
+      <h4>On a PC with 16 GB of memory and a small 4 GB graphics card</h4>
+      <table class="log pick">
+        <tr><th>Job</th><th>Pick</th><th>In our test</th><th>Typical wait</th></tr>
+        <tr><td>Writing</td><td><a href="gemma-4-e4b/">Gemma 4 E4B</a></td><td>Good, but check its work</td><td>About 3 seconds</td></tr>
+        <tr><td>Everyday questions</td><td><a href="gemma-4/">Gemma 4 26B A4B</a></td><td>Good, but check its work</td><td>About 10 seconds</td></tr>
+        <tr><td>Documents</td><td><a href="qwen3-6-35b-a3b/">Qwen3.6-35B-A3B</a></td><td>Best pick</td><td>About 90 seconds</td></tr>
+        <tr><td>Coding</td><td>Nothing yet</td><td>No model passed our reliability test</td><td></td></tr>
+      </table>
+      <p class="more">How we tested them, and how to start: <a href="../small-models-modest-hardware/">Three small AI models that do real work on a home PC</a></p>
+      <h4>On one 32 GB graphics card</h4>
+      <table class="log pick">
+        <tr><th>Job</th><th>Pick</th></tr>
+        <tr><td>Code fixes you can test</td><td><a href="qwen4-35b-a3b/">Qwen4-35B-A3B</a></td></tr>
+        <tr><td>Bookings with strict rules</td><td><a href="qwen3-8-27b/">Qwen3.8-27B</a></td></tr>
+        <tr><td>When writing speed matters most</td><td><a href="qwen3-6-35b-a3b/">Qwen3.6-35B-A3B</a></td></tr>
+        <tr><td>Japanese</td><td><a href="qwen3-8-27b/">Qwen3.8-27B</a> or <a href="qwen3-6-35b-a3b/">Qwen3.6-35B-A3B</a></td></tr>
+      </table>
+      <p class="more"><a href="../qwen/">Which Qwen should I run?</a> · <a href="#speeds">How fast the home models write</a></p>
+      <p>On our one laptop with 16 GB of memory (about 9 GB free) and no separate graphics card, small models ran but none did well enough to recommend.</p>
     </div>
     <ul class="deck">
       <li><a class="card" style="--c:#4a4f57" href="qwen3-8-27b/">
