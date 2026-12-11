@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In Ollama, “off” left Qwen 4’s thinking on high</title>
+<meta name="description" content="In Ollama, asking Qwen4-35B-A3B to turn thinking “off” left it on high, with no warning. The settings that worked in llama.cpp, Ollama and LM Studio.">
+<link rel="canonical" href="https://graphometer.ai/qwen-4-thinking-settings/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Graphometer">
+<meta property="og:title" content="In Ollama, “off” left Qwen 4’s thinking on high">
+<meta property="og:description" content="In Ollama, asking Qwen4-35B-A3B to turn thinking “off” left it on high, with no warning. The settings that worked in llama.cpp, Ollama and LM Studio.">
+<meta property="og:url" content="https://graphometer.ai/qwen-4-thinking-settings/">
+<meta property="og:image" content="https://graphometer.ai/og/qwen-4-thinking-settings.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Graphometer: In Ollama, “off” left Qwen 4’s thinking on high">
+<meta property="article:published_time" content="2026-12-11">
+<meta property="article:modified_time" content="2026-12-11">
+<meta property="article:author" content="Grant Williams">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="In Ollama, “off” left Qwen 4’s thinking on high">
+<meta name="twitter:description" content="In Ollama, asking Qwen4-35B-A3B to turn thinking “off” left it on high, with no warning. The settings that worked in llama.cpp, Ollama and LM Studio.">
+<meta name="twitter:image" content="https://graphometer.ai/og/qwen-4-thinking-settings.png">
+<link rel="alternate" type="application/atom+xml" title="Graphometer updates" href="https://graphometer.ai/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23faf7f2'/%3E%3Cpath d='M44.9 16.7A20 20 0 1 0 44.9 47.3' fill='none' stroke='%23141414' stroke-width='2.8'/%3E%3Cpath d='M33 32h13' stroke='%23a6332e' stroke-width='3'/%3E%3Ccircle cx='33' cy='32' r='3.2' fill='%23a6332e'/%3E%3C/svg%3E" type="image/svg+xml">
+<style>
+  :root{
+    --bg:#0b0c0e; --panel:#111318; --line:#23262d;
+    --ink:#e7eaef; --dim:#9aa1ac; --faint:#7d8593;
+    --gold:#c9a45c; --gold-dim:#8a7648;
+    --ok:#8fce9a; --warn:#d8b96a;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.65;-webkit-font-smoothing:antialiased;font-size:1.0625rem}
+  a{color:var(--gold);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:980px;margin:0 auto;padding:0 24px}
+  header{padding:30px 0;border-bottom:1px solid var(--line)}
+  .hero{padding:72px 0 48px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px;font-weight:600}
+  .hero h1{font-size:clamp(28px,5vw,42px);font-weight:650;letter-spacing:-.01em;line-height:1.15}
+  section{padding:52px 0;border-bottom:1px solid var(--line)}
+  .secnum{font-family:var(--mono);font-size:13px;color:var(--gold);letter-spacing:.18em;margin-bottom:8px}
+  h2{font-size:clamp(22px,3.5vw,28px);font-weight:650;letter-spacing:-.01em;margin-bottom:16px}
+  section p{color:var(--dim);max-width:66ch;margin-bottom:14px}
+  section p:last-child{margin-bottom:0}
+  section p strong{color:var(--ink);font-weight:600}
+  code{font-family:var(--mono);font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+  ul.plain,ol.plain{margin:6px 0 14px 1.2em;color:var(--dim);max-width:64ch}
+  ul.plain li,ol.plain li{margin-bottom:10px}
+  ul.plain li strong,ol.plain li strong{color:var(--ink);font-weight:600}
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 24px 16px;margin:18px 0 0}
+  .fineprint{font-size:13px;color:var(--faint);margin-top:18px}
+  footer{padding:34px 0 54px}
+  footer p{font-size:12.5px;color:var(--faint);max-width:72ch;margin-top:6px}
+  footer .foot-links{margin-bottom:12px;font-size:13.5px}
+  footer .foot-attrib{font-size:14px;color:var(--dim);margin-bottom:14px}
+  footer .foot-contact{display:flex;flex-wrap:wrap;gap:10px 28px;margin-bottom:22px}
+  footer .foot-contact a{font-size:17px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--gold-dim);padding-bottom:2px}
+</style>
+<style id="light-look">
+  :root{
+    --bg:#faf7f2;--panel:#f1ebdf;--line:#d9d2c4;
+    --ink:#141414;--dim:#2b2823;--faint:#5f5a50;
+    --gold:#a6332e;--gold-dim:#a6332e;--ok:#1f6b43;--warn:#8a4b00;
+    --paper:#faf7f2;--red:#a6332e;--grey:#5f5a50;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;
+    --serif:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua","Times New Roman",serif;
+  }
+  html{background:var(--bg)}
+  body{font-family:var(--serif);font-size:18px;line-height:1.62}
+  a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+  a:hover{color:var(--red)}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:2px}
+  h1,h2,h3,h4,table,.eyebrow,.secnum,.byline,.fineprint,.note .label,footer,.pick-card,.scoreboard,.result-list,.start-box,.detail-block{font-family:var(--sans)}
+  .mast{background:var(--ink);color:var(--paper);padding:18px 0 0;border-bottom:0}
+  .mast .wrap{max-width:1180px;padding:0 28px}
+  .mast .nameplate{display:flex;align-items:center;gap:14px;padding-bottom:16px;text-decoration:none;color:var(--paper)}
+  .mast .nameplate svg{width:44px;height:44px;flex:none}
+  .mast .wordmark{font-family:var(--sans);font-weight:900;letter-spacing:-.03em;font-size:30px;line-height:1}
+  .mast nav{border-top:2px solid var(--paper);display:flex;flex-wrap:wrap}
+  .mast nav a{flex:1 1 auto;text-align:center;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--paper);text-decoration:none;padding:13px 14px;border-left:1px solid #3a3a3a}
+  .mast nav a:first-child{border-left:0}
+  .mast nav a:hover{background:var(--paper);color:var(--ink)}
+  .mast nav a:focus-visible{outline-color:var(--paper);outline-offset:-3px}
+  .mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:var(--sans);font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}
+  .mastsearch:hover{background:#faf7f2;color:var(--ink);text-decoration:none}
+  .mastsearch svg{width:16px;height:16px;flex:none}
+  .hero{padding:44px 0 34px;border-bottom:3px solid var(--ink)}
+  .eyebrow{color:var(--red);font-weight:800;font-size:12.5px;letter-spacing:.2em}
+  .hero h1{font-weight:900;letter-spacing:-.03em;font-size:clamp(34px,5.2vw,56px);line-height:1.04;max-width:17ch}
+  .hero h1 em{font-style:normal;color:var(--red)}
+  .dek{font-family:var(--sans);font-weight:700;font-size:clamp(19px,2.1vw,23px);line-height:1.45;margin:18px 0 0;max-width:42em}
+  .hero p.byline{margin-top:20px;font-size:14px;font-weight:700;color:var(--grey)}
+  h2{font-weight:900;letter-spacing:-.02em;font-size:clamp(25px,3.2vw,32px);line-height:1.1}
+  h3{font-weight:800;font-size:20px;line-height:1.25}
+  .secnum{font-family:var(--sans);font-weight:800;color:var(--red)}
+  section p,ul.plain,ol.plain{max-width:42em}
+  section p strong{font-weight:700}
+  code{font-size:.86em;background:var(--panel);padding:1px 4px;border-radius:3px}
+  .box,.pick-card{border-radius:0}
+  .note{margin:22px 0 0;padding:16px 18px;border-left:4px solid var(--red);background:#fffdf8;color:var(--ink);max-width:42em}
+  .note .label{display:block;font-family:var(--sans);font-size:12px;color:var(--red);letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px;font-weight:800}
+  .note p{color:var(--ink)}
+  .fineprint{font-size:14px;color:var(--grey)}
+  footer{border-top:3px solid var(--ink);margin-top:0}
+  footer p{font-size:14px}footer .foot-links{font-size:15px}
+  footer .foot-contact a{border-bottom:0;text-decoration:underline}
+  @media(max-width:620px){
+    .mast .wrap{padding:0 16px}
+    .mast nav a{flex:1 1 40%;border-top:1px solid #3a3a3a}
+    .mast nav a:nth-child(-n+2){border-top:0}
+    .mast nav a:nth-child(odd){border-left:0}
+  }
+  @media(max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}
+  @media(max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}
+</style>
+<style id="article-extra">
+  .scoreboard{margin-top:24px;border-top:3px solid var(--ink)}
+  .score-row{margin-top:18px;border:2px solid var(--ink);background:#fffdf8}
+  .score-row>div{padding:14px 16px}
+  .score-head{display:none}
+  .score-use{background:var(--ink);color:var(--paper);font-size:19px;font-weight:900}
+  .score-cell+ .score-cell{border-top:1px solid var(--line)}
+  .cell-label{display:block;color:var(--grey);font-size:12px;font-weight:900;letter-spacing:.09em;text-transform:uppercase;margin-bottom:7px}
+  .score-cell .model{display:block;font-size:17px;line-height:1.35;overflow-wrap:anywhere}
+  .score-cell .verdict{display:block;margin-top:6px;font-weight:900;color:var(--red)}
+  .score-cell .wait{display:block;margin-top:3px;color:var(--dim);font-size:15px}
+  .score-note{font-size:15px;margin-top:18px}
+  .picks{display:grid;grid-template-columns:1fr;gap:22px;margin-top:24px}
+  .pick-card{border:2px solid var(--ink);background:#fffdf8;box-shadow:6px 6px 0 var(--ink);padding:22px}
+  .pick-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+  .job{font-size:13px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+  .stamp{display:inline-block;border:2px solid currentColor;padding:4px 8px;color:var(--red);font-size:12px;line-height:1.2;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+  .pick-card h3{font-size:clamp(23px,3vw,29px);overflow-wrap:anywhere;margin-bottom:10px}
+  .pick-card .quick{font-size:19px;color:var(--ink);font-weight:700}
+  .pick-card .result{border-left:4px solid var(--red);padding-left:12px;color:var(--ink)}
+  .pick-card .catch{border-top:1px solid var(--line);padding-top:14px;margin-top:16px}
+  .pick-card .catch strong{color:var(--red)}
+  .download-name{border-top:1px solid var(--line);padding-top:14px;margin-top:16px;font-size:15px}
+  .download-name code{display:inline-block;margin-top:4px}
+  .start-box{border:3px solid var(--ink);padding:22px;background:var(--panel);margin-top:20px}
+  .start-box ol{max-width:44em}
+  .start-box li{margin-bottom:18px}
+  .start-box li::marker{font-weight:900;color:var(--red)}
+  .start-box ul{margin-top:10px}
+  .start-box .last{margin-bottom:0}
+  .detail-block{border-top:3px solid var(--ink);margin-top:30px;padding-top:18px}
+  .detail-block h3{margin-bottom:12px}
+  .detail-block h4{font-size:17px;margin:22px 0 8px}
+  .result-list{list-style:none;margin:10px 0 0;max-width:none}
+  .result-list li{border-bottom:1px solid var(--line);padding:14px 0;font-size:15px}
+  .result-list strong{display:block;color:var(--ink);font-size:16px;margin-bottom:3px}
+  .result-list span{display:block;color:var(--dim)}
+  .result-list .why{margin-top:4px;color:var(--grey)}
+  .facts{border-collapse:collapse;width:100%;margin:18px 0;color:var(--dim);font-family:var(--sans);font-size:15px}
+  .facts th,.facts td{text-align:left;vertical-align:top;padding:12px;border:1px solid var(--line)}
+  .facts th{color:var(--ink);width:32%;font-weight:800}
+  .method-steps{counter-reset:method;list-style:none;margin-left:0}
+  .method-steps li{position:relative;padding-left:42px}
+  .method-steps li::before{counter-increment:method;content:counter(method,decimal-leading-zero);position:absolute;left:0;top:0;font-family:var(--sans);font-size:13px;font-weight:900;color:var(--red)}
+  .data-link{display:inline-block;border:2px solid var(--ink);padding:10px 14px;margin-top:8px;font-family:var(--sans);font-weight:800}
+  @media(min-width:700px){
+    .scoreboard{display:grid;grid-template-columns:145px 1fr 1fr}
+    .score-row{display:contents}
+    .score-head{display:contents}
+    .score-row>div{padding:16px;border-bottom:1px solid var(--line)}
+    .score-use{background:none;color:var(--ink);font-size:17px;padding-left:0}
+    .score-cell+ .score-cell{border-top:0;border-left:1px solid var(--line)}
+    .score-head>div{font-size:12px;font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
+    .score-head>div:first-child{padding-left:0}
+    .score-row>div:nth-child(3n+1){padding-left:0}
+    .cell-label{display:none}
+  }
+  @media(max-width:620px){
+    .wrap{padding:0 18px}.hero{padding-top:34px}section{padding:40px 0}
+    .pick-card{padding:18px;box-shadow:4px 4px 0 var(--ink)}
+    .start-box{padding:18px}
+    .facts,.facts tbody,.facts tr,.facts th,.facts td{display:block;width:100%}.facts th{border-bottom:0;padding-bottom:4px}.facts td{padding-top:4px}
+  }
+  .scroll{overflow-x:auto;margin:8px 0 18px}
+  table.data{border-collapse:collapse;width:100%;min-width:600px;color:var(--ink);font-size:15px}
+  table.data th,table.data td{text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-bottom:1px solid var(--line)}
+  table.data thead th{font-weight:800;color:var(--grey);border-bottom:2px solid var(--ink)}
+  table.data tbody th{font-weight:700}
+</style>
+<meta name="author" content="Grant Williams">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/qwen-4-thinking-settings/#page","url":"https://graphometer.ai/qwen-4-thinking-settings/","headline":"In Ollama, “off” left Qwen 4’s thinking on high","mainEntityOfPage":"https://graphometer.ai/qwen-4-thinking-settings/","datePublished":"2026-12-11","dateModified":"2026-12-11","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"In Ollama, asking Qwen4-35B-A3B to turn thinking “off” left it on high, with no warning. The settings that worked in llama.cpp, Ollama and LM Studio.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/qwen-4-thinking-settings.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="mastrow">
+      <a class="nameplate" href="../">
+        <svg viewBox="0 0 64 64" role="img" aria-label="Graphometer mark">
+          <rect width="64" height="64" rx="14" fill="#faf7f2"/>
+          <path d="M 44.9 16.7 A 20 20 0 1 0 44.9 47.3" fill="none" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>
+          <line x1="33" y1="32" x2="46" y2="32" stroke="#a6332e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="33" cy="32" r="3.2" fill="#a6332e"/>
+        </svg>
+        <span class="wordmark">Graphometer</span>
+      </a>
+      <a class="mastsearch" href="../search/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/><line x1="15.4" y1="15.4" x2="21" y2="21" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Search</a>
+    </div>
+    <nav aria-label="Site">
+      <a href="../models/">Model guides</a>
+      <a href="../studies/">Studies</a>
+      <a href="../incident-reports/">Incident reports</a>
+      <a href="../robots/">Home robots</a>
+      <a href="../tools/">Tools</a>
+      <a href="../downloads/">Downloads</a>
+      <a href="../method/">Method</a>
+      <a href="../about/">About</a>
+    </nav>
+  </div>
+</header>
+
+<main itemscope itemtype="https://schema.org/Article">
+<div class="wrap">
+
+  <div class="hero">
+    <div class="eyebrow">Settings test &middot; Qwen4-35B-A3B in three apps</div>
+    <h1 itemprop="headline">In Ollama, “off” left Qwen 4’s thinking on high</h1>
+    <p class="dek"><strong>With the same request, llama.cpp switched thinking off and LM Studio gave an error. In an OpenAI-style request, <code>none</code> worked across the apps.</strong></p>
+    <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a> &middot; Published 11 December 2026</p>
+  </div>
+
+  <section id="results">
+    <p>For a job with strict rules, we would leave Qwen4-35B-A3B on high. At our pretend equipment desk, it got most orders wrong in all three apps when we used the settings that turned thinking off. It even packed orders it should have turned down.</p>
+    <p>Thinking gives the model room to write out its working before it answers. On 10 December we tried each level on our desktop with one RTX 5090 graphics card. We checked our main model download against ggml-org&rsquo;s listing and used that copy in llama.cpp and LM Studio. In Ollama we downloaded its own copy with <code>ollama pull qwen4</code>. All three started with thinking on high.</p>
+  </section>
+
+  <section id="what-to-put-in-the-request">
+    <div class="secnum">01</div>
+    <h2>What to put in the request</h2>
+    <p>We sent our questions through each app&rsquo;s local server, the part that takes requests from other programs. Your program sends the settings alongside your message. The spelling depends on the format it uses.</p>
+    <p><strong>llama.cpp, build b13146.</strong> Put <code>"reasoning_effort": "off"</code> or <code>"reasoning_effort": "none"</code> at the top level of the request. Turning thinking off also worked on v1.1.1. To leave a little room for thinking, use <code>"low"</code>. Both <code>"high"</code> and <code>"xhigh"</code> (extra high) worked too. Asking for <code>"medium"</code> gave an error. Putting <code>"reasoning_effort": "off"</code> inside the group called <code>chat_template_kwargs</code> also gave an error, even though the same words worked at the top level.</p>
+    <p><strong>Ollama 0.40.21.</strong> In Ollama&rsquo;s own request format, use <code>"think": false</code>, with no quotes around <code>false</code>. In an OpenAI-style request, use <code>"reasoning_effort": "none"</code>. The word <code>"off"</code> left thinking on high in both formats, with no warning. Ollama merged a fix to accept <code>"off"</code> on 4 December. The release we tested did not include it.</p>
+    <p>For low thinking in an OpenAI-style request, use <code>"reasoning_effort": "low"</code>. High and xhigh worked too. The list from <code>ollama show qwen4</code> includes <code>medium</code>, which ran at high, and <code>max</code>, which ran at xhigh. Even <code>minimal</code> and a word we made up, <code>bogus</code>, ran at high without a warning.</p>
+    <p><strong>LM Studio 0.4.31.</strong> In an OpenAI-style request, use <code>"reasoning_effort": "none"</code>. LM Studio refused <code>"off"</code> and listed the words it would accept. It accepted minimal, low, medium and xhigh, but ran them all as high without a warning. We sent the same question at each setting and got the same answer word for word. LM Studio described our imported model as having just two choices, off and on. We did not try its catalogue copy, which may have different settings.</p>
+    <p>When we used the settings that switched thinking off, we saw thinking text in 0 of 67 llama.cpp replies, 0 of 72 Ollama replies and 0 of 69 LM Studio replies.</p>
+  </section>
+
+  <section id="packing-desk">
+    <div class="secnum">02</div>
+    <h2>At the packing desk, some orders should go unfilled</h2>
+    <p>At our pretend equipment desk, the model got an order and an inventory. It had to pick a frame, head and battery that worked together and met the customer&rsquo;s weight and cost limits. If several bundles qualified, the desk&rsquo;s rules decided which to pack. If none qualified, the packing slip should say so.</p>
+    <div class="scroll">
+      <table class="data">
+        <thead><tr><th scope="col">App</th><th scope="col">Orders right with thinking off</th><th scope="col">Orders right at the default (high)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">llama.cpp</th><td>2 of 36</td><td>35 of 36</td></tr>
+          <tr><th scope="row">Ollama</th><td>1 of 36</td><td>33 of 36</td></tr>
+          <tr><th scope="row">LM Studio</th><td>2 of 36</td><td>36 of 36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>For 9 of the 36 orders, no bundle met the rules. With thinking off in llama.cpp, the model packed equipment for all 9 of 9. On low, it got 32 of 36 orders fully right in llama.cpp and 33 of 36 in Ollama. When we switched thinking off, we also changed how the model chose its next word and gave it less room to write. The scores reflect those settings together.</p>
+  </section>
+
+  <section id="code-repairs">
+    <div class="secnum">03</div>
+    <h2>For code repairs, low matched high on the first try in llama.cpp</h2>
+    <p>We asked the model to change small Python programs. In a sound editor, for example, pasted audio had to keep its cue marks. Checks the model never saw helped decide whether each change worked.</p>
+    <p>In llama.cpp, low, high and xhigh each solved 17 of 20 jobs on the first try. With thinking off, 9 of 20 fixes worked. Across those first tries, low took 635 seconds and high took 1,453 seconds. We would need more jobs to know how often low can match high.</p>
+    <p>In Ollama, high solved 15 of 20 on the first try and low solved 13 of 20. After we gave failed jobs one more try, both reached 17 of 20.</p>
+    <p>Each app has a window for the question, the model&rsquo;s working and its answer. We measure that space in tokens (word pieces). We set the window to 65,536 tokens in llama.cpp. Ollama started at 32,768. With thinking on, 9 of 76 Ollama coding requests, including retries, filled the window and left us with no answer.</p>
+    <p>LM Studio&rsquo;s default let four chats share an 8,192-token window. With thinking on, 11 of 20 first tries hit the limit and 10 of 20 gave no usable answer. With one retry allowed, it solved 12 of 20 jobs, the same total as with thinking off. The shorter packing tasks fit in the window. LM Studio got 36 of 36 right with thinking on.</p>
+  </section>
+
+  <section id="speed-settings">
+    <div class="secnum">04</div>
+    <h2>The apps ran with different speed settings</h2>
+    <p>On the packing slips, the median writing speed was 228 tokens a second in Ollama and 171 in llama.cpp. Ollama&rsquo;s speed feature let it draft up to four tokens at a time. We ran llama.cpp with that feature off. LM Studio also left it off, put 29 of 40 model layers on the graphics card and wrote about 30 tokens a second. We did not repeat the tests with matching windows and speed settings or with the whole model on the card in LM Studio.</p>
+    <p>Of 256 Ollama replies, 0 had the reported problem of an empty answer marked as a normal finish. We did see a stray marker. In 2 of 76 thinking replies on code jobs, the model wrote an extra <code>&lt;/think&gt;</code> and Ollama showed it in the answer.</p>
+    <p>Each request started a fresh conversation, so we could not check whether switching levels makes Ollama reread earlier messages. In LM Studio we did not test tools or open the chat window, where users had reported a problem with automatic chat titles.</p>
+    <p class="fineprint">Graphometer is independent and has no affiliation with Qwen, Alibaba, ggml-org, Ollama or LM Studio.</p>
+    <p class="fineprint"><em>Grant Williams, with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a>.</em></p>
+  </section>
+
+  <section id="read-next">
+    <h2>Read next</h2>
+    <ul class="plain">
+      <li><a href="../qwen-4-home-test/">Qwen4-35B fixes code faster but follows instructions less closely</a></li>
+      <li><a href="../qwen/">Which Qwen should I run? A guide by graphics card and memory</a></li>
+      <li><a href="../silent-settings/">llama.cpp and Ollama settings that fail silently: 12 cases</a></li>
+    </ul>
+  </section>
+
+  <section id="sources">
+    <div class="secnum">05</div>
+    <h2>Sources</h2>
+    <ul class="plain">
+      <li><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B on Hugging Face, the maker&rsquo;s page</a></li>
+      <li><a href="https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF">The download we ran in llama.cpp and LM Studio: ggml-org&rsquo;s compressed copies on Hugging Face</a></li>
+      <li><a href="../qwen-4-home-test/">Our home test of Qwen4-35B-A3B</a></li>
+      <li><a href="../models/qwen4-35b-a3b/">Our model guide card for Qwen4-35B-A3B</a></li>
+    </ul>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-attrib">Graphometer is Grant Williams&rsquo;s project, at <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="../about/">About</a></div>
+    <div class="foot-contact">
+      <a href="mailto:hello@graphometer.ai">hello@graphometer.ai</a>
+      <a href="https://github.com/graphometer">github.com/graphometer</a>
+      <a href="https://huggingface.co/grantwilliams-ai">huggingface.co/grantwilliams-ai</a>
+    </div>
+    <p>Built by Grant Williams with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a>. Every measured number is checked against a recorded run.</p>
+    <p>Copyright 2026 Grant Williams. Independent work. Model, app and product names are referenced for identification only and belong to their respective owners. Not affiliated with, endorsed by, or sponsored by any of them or their affiliates. This site is static. No cookies. No ads. Visit counts only.</p>
+    <div class="foot-links"><a href="../">Graphometer</a></div>
+    <p class="related-sites" style="margin-top:14px">Related sites: <a href="https://grantwilliams.ai">grantwilliams.ai</a> &middot; <a href="https://hearth.grantwilliams.ai">The Hearth</a> &middot; <a href="https://friendsof4o.com">Friends of 4o</a> &middot; <a href="https://aisteward.ai">AI Steward</a></p>
+  </div>
+</footer>
+
+</body>
+</html>

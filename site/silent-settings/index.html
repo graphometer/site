@@ -396,6 +396,17 @@
       <div class="secnum">04</div>
       <h2>Corrections and updates</h2>
       <div class="note"><span class="label">Update, 25 October 2026: five more</span><p>This page stays the September list of twelve. Five more turned up between 29 September and 25 October 2026; the pages that measured them hold the records: threads spread over every core instead of pinned (cores 0 to 7 with taskset, 8 threads and an OpenMP spin setting) (<a href="../roster-2026-10/">the October roster</a>, section 02); a reasoning word the chat template does not know, so GLM-5.3-Flash ran at maximum effort when asked for <code>none</code> (<a href="../field-notes-2026-10/">the October field notes</a>, entry 06); no cap on reasoning, so a thinking model spent its whole reply budget thinking and wrote no answer (field notes, entry 06); an 8-bit or 4-bit cache that is slower deep in a conversation (field notes, entry 08); and knowledge-base vectors of the wrong length, which make meaning search fail with no error (field notes, entry 02).</p></div>
+      <div class="note"><span class="label">Update, 11 December 2026: two more, in the apps</span><p>Both
+      caught on Qwen4-35B-A3B on 10 December and written up in
+      <a href="../qwen-4-thinking-settings/">the thinking settings in Ollama
+      and LM Studio</a>: in Ollama 0.40.21,
+      <code>"reasoning_effort": "off"</code> and <code>"think": "off"</code>
+      are silently ignored and the model runs at its default, high (only <code>"reasoning_effort": "none"</code> in an OpenAI-style request or <code>"think": false</code> in Ollama&rsquo;s own format turned thinking off). In LM Studio 0.4.31, with our imported model, low, medium, minimal and extra high are all silently
+      run as high. The October note&rsquo;s fourth item above, an 8-bit cache
+      slower deep in a conversation, is fixed for this model in the newest
+      llama.cpp prerelease (it needs flash attention on, a compressed cache
+      and one cache stream): 155 to 158 tokens a second at 128,000 tokens of
+      input, against 107 to 110 on version 1.1.1.</p></div>
       <p>Already corrected on earlier pages:</p>
       <ul class="plain">
         <li>Item 02, the served windows: September roster, section 05.</li>
