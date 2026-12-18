@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: In Ollama, “off” left Qwen 4 thinking">
 <meta property="article:published_time" content="2026-12-11">
-<meta property="article:modified_time" content="2026-12-17">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="In Ollama, “off” left Qwen 4 thinking">
@@ -188,7 +188,7 @@
   table.data tbody th{font-weight:700}
 </style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/qwen-4-thinking-settings/#page","url":"https://graphometer.ai/qwen-4-thinking-settings/","headline":"In Ollama, “off” left Qwen 4 thinking","mainEntityOfPage":"https://graphometer.ai/qwen-4-thinking-settings/","datePublished":"2026-12-11","dateModified":"2026-12-17","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"In Ollama, asking Qwen4-35B-A3B to turn thinking “off” left it on, with no warning. The settings that worked in llama.cpp, Ollama and LM Studio.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/qwen-4-thinking-settings.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/qwen-4-thinking-settings/#page","url":"https://graphometer.ai/qwen-4-thinking-settings/","headline":"In Ollama, “off” left Qwen 4 thinking","mainEntityOfPage":"https://graphometer.ai/qwen-4-thinking-settings/","datePublished":"2026-12-11","dateModified":"2026-12-18","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"In Ollama, asking Qwen4-35B-A3B to turn thinking “off” left it on, with no warning. The settings that worked in llama.cpp, Ollama and LM Studio.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/qwen-4-thinking-settings.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -227,12 +227,14 @@
     <h1 itemprop="headline">In Ollama, “off” left Qwen 4 thinking</h1>
     <p class="dek"><strong>With the same request, llama.cpp switched thinking off and LM Studio gave an error. In an OpenAI-style request, <code>none</code> worked across the apps.</strong></p>
     <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a> &middot; Published 11 December 2026</p>
+    <div class="note" id="correction-2026-12-18"><span class="label">Corrected 18 December 2026</span><p>We repaired the program that marks packing slips. It had rejected some right answers with extra text. Whenever the repaired program could not tell which answer to mark, two AI models read the reply separately, without knowing which model wrote it. They agreed in every case on which answer the model stood behind. The program then checked that answer against the key.</p>
+      <p>Out of 36 orders, the first llama.cpp run at the default rose from 34 to 35. Ollama rose from 33 to 36 at the default and from 1 to 2 with thinking off. LM Studio rose from 2 to 3 with thinking off. The counts right in the exact format and all other scores stayed the same.</p></div>
     <div class="note" id="correction-2026-12-17"><span class="label">Corrected 17 December 2026</span><p>Our own recheck found errors. Our headline said “off” left Qwen 4’s thinking on high in Ollama. We also called high the default in all three apps. Thinking stayed on. In Ollama and LM Studio, several settings matched high on one question. That cannot tell us which level either app used.</p>
-      <p>We said 9 of 76 Ollama coding requests left no answer. Eight were blank and one gave unfinished code. We reported only the repeat score on high in llama.cpp, 35 of 36 orders right. The first run scored 34.</p></div>
+      <p>We said 9 of 76 Ollama coding requests left no answer. Eight were blank and one gave unfinished code. We had reported only the repeat on high in llama.cpp, 35 of 36 orders right. On 17 December we reported 34 for the first run. We now count 35 for each run after the 18 December correction.</p></div>
   </div>
 
   <section id="results">
-    <p>For a job with strict rules, we would leave Qwen4-35B-A3B on high. At our pretend equipment desk, it got most orders wrong in all three apps when we used the settings that turned thinking off. It even packed orders it should have turned down.</p>
+    <p>For strict rules, keep thinking on. In llama.cpp we would use high to save tokens. In our home test, extra high got 36 orders right against 35 on high and used 1.6 times as many tokens as the repeat on high. At our pretend equipment desk, it got most orders wrong in all three apps when we used the settings that turned thinking off. It even packed orders it should have turned down.</p>
     <p>Thinking gives the model room to write out its working before it answers. On 10 December we tried each level on our desktop with one RTX 5090 graphics card. We checked our main model download against ggml-org&rsquo;s listing and used that copy in llama.cpp and LM Studio. In Ollama we downloaded its own copy with <code>ollama pull qwen4</code>. All three started with thinking on. Matching replies to one question cannot tell us which level an app used.</p>
   </section>
 
@@ -255,13 +257,13 @@
       <table class="data">
         <thead><tr><th scope="col">App</th><th scope="col">Orders right with thinking off</th><th scope="col">Orders right at the default</th></tr></thead>
         <tbody>
-          <tr><th scope="row">llama.cpp</th><td>2 of 36</td><td>34 of 36, then 35 of 36</td></tr>
-          <tr><th scope="row">Ollama</th><td>1 of 36</td><td>33 of 36</td></tr>
-          <tr><th scope="row">LM Studio</th><td>2 of 36</td><td>36 of 36</td></tr>
+          <tr><th scope="row">llama.cpp</th><td>2 of 36</td><td>35 of 36, then 35 of 36</td></tr>
+          <tr><th scope="row">Ollama</th><td>2 of 36</td><td>36 of 36</td></tr>
+          <tr><th scope="row">LM Studio</th><td>3 of 36</td><td>36 of 36</td></tr>
         </tbody>
       </table>
     </div>
-    <p>The table gives the program scores. On the first llama.cpp run at high, the program rejected one correct slip with an explanation. We repeated that run and got the same replies as in our earlier home test.</p>
+    <p>The table gives the scores we count after the 18 December reading. On the first llama.cpp run at high, the old program had rejected one slip because the model added an explanation. After the reading, the program marked that answer right. We repeated that run and got the same replies as in our earlier home test.</p>
     <p>For 9 of the 36 orders, no bundle met the rules. With thinking off in llama.cpp, the model packed equipment for all 9 of 9. On low, it got 32 of 36 orders fully right in llama.cpp and 33 of 36 in Ollama. When we switched thinking off, we also changed how the model chose its next word and gave it less room to write. The scores reflect those settings together.</p>
   </section>
 

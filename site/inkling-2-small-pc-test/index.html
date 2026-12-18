@@ -227,6 +227,8 @@
     <h1 itemprop="headline">Inkling 2 Small is slow on a 224 GB PC but tied our best model</h1>
     <p class="dek"><strong>We ran Thinking Machines' open model on our desktop PC against three models. It matched the best of them on code and strict-rule jobs and was the slowest of the four.</strong></p>
     <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a> &middot; Published 18 December 2026</p>
+    <div class="note" id="correction-2026-12-18"><span class="label">Corrected 18 December 2026</span><p>We repaired the program that marks packing slips in our strict-rule test. It had rejected some right answers with extra text. Whenever the repaired program could not tell which answer to mark, two AI models read the reply separately, without knowing which model wrote it. They agreed in every case on which answer the model stood behind. The program then checked that answer against the key.</p>
+      <p>Sage-Evolve-35B rose from 35 to 36 of 36 strict-rule jobs. Its count right in the exact format stayed at 34 of 36. All other scores stayed the same.</p></div>
   </div>
 
   <section id="overview">
@@ -250,7 +252,7 @@
           <tr><th scope="row">Inkling 2 Small</th><td>20</td><td>36</td><td>23</td><td>1,038 seconds</td></tr>
           <tr><th scope="row">DeepSeek V4.1 Flash 1214</th><td>20</td><td>36</td><td>24</td><td>144 seconds</td></tr>
           <tr><th scope="row">Qwen4-35B-A3B</th><td>17</td><td>35</td><td>22</td><td>59 seconds</td></tr>
-          <tr><th scope="row">Sage-Evolve-35B</th><td>16</td><td>35</td><td>20</td><td>110 seconds</td></tr>
+          <tr><th scope="row">Sage-Evolve-35B</th><td>16</td><td>36</td><td>20</td><td>110 seconds</td></tr>
         </tbody>
       </table>
     </div>
@@ -260,7 +262,7 @@
   <section id="found">
     <div class="secnum">03</div>
     <h2>What we found</h2>
-    <p>On the first try, Inkling 2 Small got 3 code jobs right that Qwen4-35B-A3B missed and 4 that Sage-Evolve-35B missed. With this few jobs, both gaps could be chance, as could the one-order gap on strict-rule jobs and the gaps on office jobs.</p>
+    <p>On the first try, Inkling 2 Small got 3 code jobs right that Qwen4-35B-A3B missed and 4 that Sage-Evolve-35B missed. Inkling 2 Small tied DeepSeek V4.1 Flash 1214 and Sage-Evolve-35B on strict-rule jobs and finished one order ahead of Qwen4-35B-A3B. With so few jobs, that one-order gap, the two code gaps and the office gaps could all be due to chance.</p>
     <p>Its one office miss: told to try buying a product and, if that failed, buy a battery, it searched for the product instead of trying to buy it, then bought the battery. The result was right, but it skipped a step.</p>
     <p>It wrote about 10 tokens a second (a token is a word piece), against about 39 for DeepSeek V4.1 Flash 1214. The 20 code jobs took seven hours in all, and 2 replies took longer than 30 minutes.</p>
   </section>
@@ -278,14 +280,14 @@
   <section id="how-we-tested">
     <div class="secnum">05</div>
     <h2>How we tested</h2>
-    <p>We ran it in llama.cpp, a free program for running models on your own PC, with an RTX 5090 graphics card (32 GB) and 192 GB of system memory, with thinking on at the model's default "high" level. A scoring program marked every reply. The code jobs were 20 changes to small programs, checked against tests the model could not see. The office jobs were 24 tasks in a pretend office.</p>
+    <p>We ran it in llama.cpp, a free program for running models on your own PC, with an RTX 5090 graphics card (32 GB) and 192 GB of system memory, with thinking on at the model's default "high" level. A scoring program marked every reply. For one Sage-Evolve strict-rule job, two AI models read the reply separately, and the program marked the answer they agreed on. The code jobs were 20 changes to small programs, checked against tests the model could not see. The office jobs were 24 tasks in a pretend office.</p>
     <p>Our first code run, on 16 December, capped each reply at 14,500 tokens and cut off 6 of the 20 jobs while the model was still thinking. That limit on reply length was ours, so we set that run aside and reran all 20 jobs with the same 49,152 token limit the other models had.</p>
   </section>
 
   <section id="data">
     <div class="secnum">06</div>
     <h2>Data and related pages</h2>
-    <p>Scores: <a href="inkling-2-small-pc-test-data.zip">Download the scores for every item (zip, 8 KB, 6 files)</a>. Our <a href="../deepseek-v4-1-flash-1214-home-test/">DeepSeek V4.1 Flash 1214 page</a> gives two-run totals. For those models this page uses the first run only.</p>
+    <p>Scores: <a href="inkling-2-small-pc-test-data.zip">Download the scores for every item (zip, 9 KB, 6 files)</a>. Our <a href="../deepseek-v4-1-flash-1214-home-test/">DeepSeek V4.1 Flash 1214 page</a> gives two-run totals. For those models this page uses the first run only.</p>
     <p class="fineprint"><em>Grant Williams, with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a>.</em></p>
   </section>
 
