@@ -67,11 +67,11 @@ index ac3cf09..c105679 100644
 +        return self.gross_purchases() - self.total_refunds()
 +
 +    def category_totals(self) -> Dict[str, Decimal]:
-+        <PERMISSION_ID>: Dict[str, Decimal] = {}
++        per_category: Dict[str, Decimal] = {}
 +        for item in self.transactions:
 +            sign = Decimal("1") if item.kind == "purchase" else Decimal("-1")
-+            <PERMISSION_ID>[item.category] = <PERMISSION_ID>.get(item.category, Decimal("0")) + item.amount * sign
-+        return dict(sorted(<PERMISSION_ID>.items()))
++            per_category[item.category] = per_category.get(item.category, Decimal("0")) + item.amount * sign
++        return dict(sorted(per_category.items()))
 diff --git a/tests/test_categories.py b/tests/test_categories.py
 new file mode 100644
 index 0000000..be17c5a

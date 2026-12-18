@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: Hidden thinking can leave a reasoning model's answer empty">
 <meta property="article:published_time" content="2026-08-10">
-<meta property="article:modified_time" content="2026-11-28">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hidden thinking can leave a reasoning model's answer empty">
@@ -211,7 +211,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/empty-answer/#page","url":"https://graphometer.ai/empty-answer/","headline":"Hidden thinking can leave a reasoning model's answer empty","mainEntityOfPage":"https://graphometer.ai/empty-answer/","datePublished":"2026-08-10","dateModified":"2026-11-28","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Hidden reasoning can use up the output limit and return an empty answer with no error. One fixed prompt tested on two hosted models and one local model.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/empty-answer.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/empty-answer/#page","url":"https://graphometer.ai/empty-answer/","headline":"Hidden thinking can leave a reasoning model's answer empty","mainEntityOfPage":"https://graphometer.ai/empty-answer/","datePublished":"2026-08-10","dateModified":"2026-12-18","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Hidden reasoning can use up the output limit and return an empty answer with no error. One fixed prompt tested on two hosted models and one local model.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/empty-answer.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -257,7 +257,7 @@
           <li><strong>Switching thinking off may do nothing.</strong> In one Ollama version, on two models, only <code>reasoning_effort: "none"</code> of nine request variants cut the thinking on its OpenAI-compatible endpoint; the other switches were accepted and ignored. <a href="#thinking-off">The table</a></li>
         </ul>
       </div>
-      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-10">10 August 2026</time><meta itemprop="dateModified" content="2026-11-21"></p>
+      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-10">10 August 2026</time><meta itemprop="dateModified" content="2026-12-18"></p>
       <p class="getdata" style="margin-top:14px"><a href="empty-answer-data.zip" download style="display:inline-block;padding:7px 14px;border:1px solid currentColor;border-radius:4px;font-size:15px;font-weight:600;text-decoration:none">Download this study's data (zip, 0.3 MB)</a></p>
     </div>
 
@@ -289,7 +289,7 @@ if finish == "length" and text:
       <p>Call that smallest working limit the floor. It costs a few cents to measure on a hosted route and a few minutes on a local one.</p>
       <ul class="plain">
         <li><strong>Use your real prompt, not a toy one.</strong> The floor belongs to the task, not to the model. Take the longest and hardest prompt your application sends.</li>
-        <li><strong>Double the limit from something obviously too small</strong> until you get a complete answer. Record two numbers: the limit where the first visible character appeared, and the limit where <code>finish_reason</code> first came back as <code>stop</code>. The second is the one that matters.</li>
+        <li><strong>Double the limit from something obviously too small</strong> until you get a complete answer. Record two numbers: the limit where the first visible character appeared, and the limit where the reply first had visible text and <code>finish_reason</code> came back as <code>stop</code>. The second is the one that matters.</li>
         <li><strong>Measure again for each route and each deployment.</strong> A floor from a hosted API does not carry over to your own hardware, even under the same brand name. Ours differed by a factor of eight, on one prompt.</li>
         <li><strong>Measure again after any model, software or prompt change.</strong> The floor is a measurement with an expiry date.</li>
         <li><strong>Leave headroom above it.</strong> Harder instances of the same task will need more.</li>
@@ -312,7 +312,7 @@ if finish == "length" and text:
       <ul class="plain">
         <li><strong>Empty.</strong> Zero visible characters, <code>finish_reason: "length"</code>, and on a hosted route a full charge. Nothing in the reply says why.</li>
         <li><strong>Truncated.</strong> The answer began and was cut off mid-sentence, also with <code>length</code>.</li>
-        <li><strong>Complete.</strong> <code>finish_reason: "stop"</code>.</li>
+        <li><strong>Complete.</strong> Visible text, and <code>finish_reason: "stop"</code>.</li>
       </ul>
 
       <h3>Hosted Qwen3.8-Max, through an aggregator</h3>
@@ -383,7 +383,7 @@ if finish == "length" and text:
       </div>
       <p class="tablenote"><strong>These floors belong to the short arithmetic prompt only.</strong> The same hosted model needed more than 12,000 tokens on a real task (<a href="#task">next</a>). Carry the method, not these numbers.</p>
       <p><strong>The floor does not carry over between deployments. Between the hosted Qwen3.8-Max and the local Qwen3.5-397B it differed by a factor of eight.</strong> The two share a brand and little else: different generations, sizes, runtimes, templates and samplers, and the local file uses a three-bit-class compression (a quantization). It is an eight-fold gap between two specific deployments on one prompt, not a constant of any model family and not a ranking of models. The warning is what carries over: a limit tuned against a hosted API and moved to your own hardware can return empty answers with HTTP 200 and no error.</p>
-      <p>At 4,096 the local model stopped by itself after 2,662 completion tokens, so its natural reasoning on this prompt runs past two thousand tokens and every limit up to 1,024 cut it off mid-thought, and at 2,048 the answer began and was cut off. At that limit it wrote 6,380 characters of hidden reasoning against the hosted route's 988 on the same question, about six and a half times as much. Read that ratio loosely: it compares characters on both sides, because the local route reports no reasoning-token count, and the hosted call had already finished and stopped, so the two are not matched on budget. Why it reasons longer is not established: a different model, the compression and different reasoning training are all candidates, and we did not separate them.</p>
+      <p>At 4,096 the local model stopped by itself after 2,662 tokens in all, thinking and answer together; this route does not report how many of them were thinking. Every limit up to 1,024 cut it off before any answer appeared, and at 2,048 the answer began and was cut off. At 4,096, where both finished, the local model wrote 6,380 characters of hidden reasoning against the hosted route's 988, about six and a half times as much. Read that ratio loosely: it compares characters on both sides, because the local route reports no reasoning-token count. Why it reasons longer is not established: a different model, the compression and different reasoning training are all candidates, and we did not separate them.</p>
 
       <h3 id="task">The floor moves with the task</h3>
       <p>The same day, the hosted model got a harder job: a four-question editorial commission with about 3,800 tokens of context and a 12,000-token limit, stated in the prompt so it could finish.</p>
@@ -501,6 +501,7 @@ if finish == "length" and text:
     <section id="updates">
       <div class="secnum">06</div>
       <h2>Corrections and updates</h2>
+      <div class="note" id="correction-2026-12-18"><span class="label">Corrected 18 December 2026</span><p>Our own recheck found an error. We said that at the 2,048 limit the local model wrote 6,380 characters of hidden reasoning against the hosted route's 988. Both figures are from the 4,096 limit, where the local model finished. At 2,048 the local answer began and was cut off, as before. The script in our download also counted a blank reply marked stop as complete. We fixed that check.</p></div>
       <p><strong>Update, September 2026: another instance, on our own hardware.</strong> On 2026-09-13, MiniMax M2.7, a reasoning model from a different vendor served locally under llama.cpp, was given a 900-token output limit on a first coherence test and returned <code>finish=length</code>, 900 completion tokens, 4,034 characters of hidden reasoning and zero visible characters. Its chat template starts it inside a thought block on every turn: the default and three attempts to switch thinking off, eight calls in all, every one produced reasoning. On 2026-09-15, with the server's own reasoning-budget control set to 0, a question still spent its whole 600-token cap and came back with zero visible characters. These measurements were not re-run after the model's launch settings were corrected later that month; the correction changed the model's measured reading speed, and the budget behavior was not retested. The record is the MiniMax M2.7 entry of the <a href="../field-notes-2026-09/">September field notes</a>, with the run logs in its data package.</p>
     </section>
 

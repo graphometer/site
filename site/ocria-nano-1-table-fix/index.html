@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: LiteParse update fills in table cells it used to leave blank">
 <meta property="article:published_time" content="2026-12-03">
-<meta property="article:modified_time" content="2026-12-03">
+<meta property="article:modified_time" content="2026-12-18">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="LiteParse update fills in table cells it used to leave blank">
@@ -183,7 +183,7 @@
   }
 </style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/ocria-nano-1-table-fix/#page","url":"https://graphometer.ai/ocria-nano-1-table-fix/","headline":"LiteParse update fills in table cells it used to leave blank","mainEntityOfPage":"https://graphometer.ai/ocria-nano-1-table-fix/","datePublished":"2026-12-03","dateModified":"2026-12-03","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"LiteParse’s update restores many missing table entries in our tests. Some still come back wrong, so check short entries and totals against the page.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/ocria-nano-1-table-fix.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/ocria-nano-1-table-fix/#page","url":"https://graphometer.ai/ocria-nano-1-table-fix/","headline":"LiteParse update fills in table cells it used to leave blank","mainEntityOfPage":"https://graphometer.ai/ocria-nano-1-table-fix/","datePublished":"2026-12-03","dateModified":"2026-12-18","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"LiteParse’s update restores many missing table entries in our tests. Some still come back wrong, so check short entries and totals against the page.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/ocria-nano-1-table-fix.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -221,6 +221,7 @@
     <div class="eyebrow">Document tools &middot; LiteParse 2.21.5</div>
     <h1 itemprop="headline">LiteParse update fills in table cells it used to leave blank</h1>
     <p class="dek"><strong>LiteParse, LlamaIndex&rsquo;s tool for turning PDFs and pictures of pages into text and tables, now recovers many short entries it used to leave blank. Version 2.21.5 follows a fix by maintainer Logan Markewich, merged on 30 November. That matters when a missing <code>1</code> can break a total. Our re-test found a clear improvement, though some entries now come back wrong instead of blank.</strong></p>
+    <div class="note" id="correction-2026-12-18"><span class="label">Corrected 18 December 2026</span><p>Our own recheck found errors. We said about 2,000 short cells were blank before the fix and that 142 now contain wrong text. About 2,800 were blank. About 2,000 of those now hold text: 1,864 are right and 142 are wrong. We also said the tool cut each of the 150 single digits out sideways. Our records show that for 141 of the 150, the box around the digit was taller than it was wide; they do not show what the tool then did to each. The main before-and-after results stand.</p></div>
     <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><span itemprop="name">Grant Williams</span></span>, with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a> &middot; Published 3 December 2026</p>
   </div>
 
@@ -236,7 +237,7 @@
     <div class="secnum">02</div>
     <h2>From report to fix</h2>
     <p>A LiteParse user, aborruso, reported the problem on 28 November with real Italian tables. It was a follow-up to an earlier report on the project&rsquo;s public issue tracker. Markewich replied the same day that some of it might be a limit of the model, but he was looking into it.</p>
-    <p>Our own tests at Graphometer had shown the same blanks. We are an independent lab with no tie to LlamaIndex. On our computer-drawn test sheets, the tool found 150 of 259 single digits and then threw them away. It cut each one out sideways, misread it and rejected the result as nonsense.</p>
+    <p>Our own tests at Graphometer had shown the same blanks. We are an independent lab with no tie to LlamaIndex. On our computer-drawn test sheets, the tool found 150 of 259 single digits and then threw them away. For 141 of the 150, the box around the digit was taller than it was wide.</p>
     <p>On 29 November, we posted our findings on the same issue. We showed that one of the reporter&rsquo;s missing <code>1</code>s was being read sideways as a dash, and correctly as a <code>1</code> when turned upright. We also shared a computer-drawn test sheet, experimental changes we had tried in our own copy and their drawbacks.</p>
     <p>Markewich wrote his own fix and merged it on 30 November. It addressed the sideways reading and problems with the rules for discarding text. It also kept dashes, <code>si</code> and other cell symbols. He checked it against public benchmarks and used our sheet as one of his checks.</p>
     <p>We cannot say how much our note helped; he was already investigating. LlamaIndex released his fix in LiteParse 2.21.5 a few hours later.</p>
@@ -260,7 +261,7 @@
     <h2>What still goes wrong</h2>
     <p>Recovering more entries does not mean every entry is right.</p>
     <ul class="plain">
-      <li>On 112 clean test sheets using different fonts and sizes, about 2,000 short cells were blank before. Now 142 of them contain wrong text, most often a small <code>x</code> read as a capital <code>X</code>.</li>
+      <li>On 112 clean test sheets using different fonts and sizes, about 2,800 short cells were blank before. About 2,000 of those now hold text: 1,864 are right and 142 are wrong, most often a small <code>x</code> read as a capital <code>X</code>.</li>
       <li>Some previously correct cells got worse: 14 of 7,165 on those clean sheets, and 54 of 6,733 on rough copies.</li>
       <li>Dashes and other single marks returned only in part, including on tables with many closely packed columns.</li>
       <li>Short headings written vertically got worse. Drawn triangles were mistaken for the letter <code>A</code> more often.</li>

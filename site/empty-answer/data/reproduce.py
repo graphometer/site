@@ -201,7 +201,7 @@ def main():
               f"{r['elapsed_s']:>8}")
         if r["visible_answer_present"] and first_visible is None:
             first_visible = r["max_tokens"]
-        if r["finish_reason"] == "stop" and first_complete is None:
+        if r["finish_reason"] == "stop" and r["visible_answer_present"] and first_complete is None:
             first_complete = r["max_tokens"]
 
     answered = [r for r in rows if "error" not in r]
