@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: Silent settings: twelve settings that cost speed or correctness on one desktop without an error, and the one-line check for each">
 <meta property="article:published_time" content="2026-09-27">
-<meta property="article:modified_time" content="2026-11-21">
+<meta property="article:modified_time" content="2026-12-17">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="llama.cpp and Ollama settings that fail silently: 12 cases">
@@ -213,7 +213,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/silent-settings/#page","url":"https://graphometer.ai/silent-settings/","headline":"llama.cpp and Ollama settings that fail silently: 12 cases","mainEntityOfPage":"https://graphometer.ai/silent-settings/","datePublished":"2026-09-27","dateModified":"2026-11-21","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Twelve settings that cost speed or correctness on one RTX 5090 desktop in September 2026, mostly with no error. Each has its symptom and a one-line check.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/silent-settings.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/silent-settings/#page","url":"https://graphometer.ai/silent-settings/","headline":"llama.cpp and Ollama settings that fail silently: 12 cases","mainEntityOfPage":"https://graphometer.ai/silent-settings/","datePublished":"2026-09-27","dateModified":"2026-12-17","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Twelve settings that cost speed or correctness on one RTX 5090 desktop in September 2026, mostly with no error. Each has its symptom and a one-line check.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/silent-settings.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -258,7 +258,8 @@
           <li><strong>On the CPU, set Ollama's thread count yourself</strong> (<code>num_thread</code>). With the vision model Qwen3-VL 30B-A3B, one run each, a 4K picture took 273.17 seconds at the default of 4 of 24 threads and 111.01 at 16. <a href="#item-13">Item 13</a></li>
         </ul>
       </div>
-      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-09-27">27 September 2026</time><meta itemprop="dateModified" content="2026-11-21"></p>
+      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-09-27">27 September 2026</time><meta itemprop="dateModified" content="2026-12-17"></p>
+    <div class="note" id="correction-2026-12-17"><span class="label">Corrected 17 December 2026</span><p>Our own recheck found errors in our 11 December update. We said Qwen 4 ran on high for “off” in Ollama and for several settings in LM Studio. Thinking stayed on, but matching high on one question cannot tell us which level either app used.</p></div>
       <p class="getdata" style="margin-top:14px"><a href="silent-settings-data.zip" download style="display:inline-block;padding:7px 14px;border:1px solid currentColor;border-radius:4px;font-size:15px;font-weight:600;text-decoration:none">Download this study's data (zip, 32 KB)</a></p>
     </div>
 
@@ -401,8 +402,7 @@
       <a href="../qwen-4-thinking-settings/">the thinking settings in Ollama
       and LM Studio</a>: in Ollama 0.40.21,
       <code>"reasoning_effort": "off"</code> and <code>"think": "off"</code>
-      are silently ignored and the model runs at its default, high (only <code>"reasoning_effort": "none"</code> in an OpenAI-style request or <code>"think": false</code> in Ollama&rsquo;s own format turned thinking off). In LM Studio 0.4.31, with our imported model, low, medium, minimal and extra high are all silently
-      run as high. The October note&rsquo;s fourth item above, an 8-bit cache
+      left thinking on without a warning (only <code>"reasoning_effort": "none"</code> in an OpenAI-style request or <code>"think": false</code> in Ollama&rsquo;s own format turned thinking off). Both replies to “off” matched high on our question. In LM Studio 0.4.31, with our imported model, low, medium, minimal and extra high all gave the same answer as high on that question. The app gave no warning. The October note&rsquo;s fourth item above, an 8-bit cache
       slower deep in a conversation, is fixed for this model in the newest
       llama.cpp prerelease (it needs flash attention on, a compressed cache
       and one cache stream): 155 to 158 tokens a second at 128,000 tokens of
