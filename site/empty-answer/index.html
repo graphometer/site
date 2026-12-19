@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: Hidden thinking can leave a reasoning model's answer empty">
 <meta property="article:published_time" content="2026-08-10">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-19">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Hidden thinking can leave a reasoning model's answer empty">
@@ -211,7 +211,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/empty-answer/#page","url":"https://graphometer.ai/empty-answer/","headline":"Hidden thinking can leave a reasoning model's answer empty","mainEntityOfPage":"https://graphometer.ai/empty-answer/","datePublished":"2026-08-10","dateModified":"2026-12-18","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Hidden reasoning can use up the output limit and return an empty answer with no error. One fixed prompt tested on two hosted models and one local model.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/empty-answer.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/empty-answer/#page","url":"https://graphometer.ai/empty-answer/","headline":"Hidden thinking can leave a reasoning model's answer empty","mainEntityOfPage":"https://graphometer.ai/empty-answer/","datePublished":"2026-08-10","dateModified":"2026-12-19","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"Hidden reasoning can use up the output limit and return an empty answer with no error. One fixed prompt tested on two hosted models and one local model.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/empty-answer.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -257,7 +257,7 @@
           <li><strong>Switching thinking off may do nothing.</strong> In one Ollama version, on two models, only <code>reasoning_effort: "none"</code> of nine request variants cut the thinking on its OpenAI-compatible endpoint; the other switches were accepted and ignored. <a href="#thinking-off">The table</a></li>
         </ul>
       </div>
-      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-10">10 August 2026</time><meta itemprop="dateModified" content="2026-12-18"></p>
+      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-10">10 August 2026</time><meta itemprop="dateModified" content="2026-12-19"></p>
       <p class="getdata" style="margin-top:14px"><a href="empty-answer-data.zip" download style="display:inline-block;padding:7px 14px;border:1px solid currentColor;border-radius:4px;font-size:15px;font-weight:600;text-decoration:none">Download this study's data (zip, 0.3 MB)</a></p>
     </div>
 
@@ -283,10 +283,10 @@ if finish == "length" and not text:
 # the quieter cousin: the answer began and was cut off
 if finish == "length" and text:
     log.warning("answer truncated mid-sentence at %d tokens", request_max_tokens)</pre>
-      <p>Check both field names for the hidden text. The aggregator used here (a service that forwards your call to a model provider) returns it as <code>message.reasoning</code>; llama.cpp and several other servers return <code>message.reasoning_content</code>. Code that reads only one will report no reasoning on half the routes it meets.</p>
+      <p>Check both field names for the hidden text. In our tests, the hosted services returned it in <code>message.reasoning</code> and the local llama.cpp server used <code>message.reasoning_content</code>. If you read only one field, you can miss the text in the other.</p>
 
       <h3 id="find-your-floor">2. Measure the smallest limit that works for your task</h3>
-      <p>Call that smallest working limit the floor. It costs a few cents to measure on a hosted route and a few minutes on a local one.</p>
+      <p>We call the lowest limit we tested that gave a complete answer the floor. A limit between two of our tests might also work.</p>
       <ul class="plain">
         <li><strong>Use your real prompt, not a toy one.</strong> The floor belongs to the task, not to the model. Take the longest and hardest prompt your application sends.</li>
         <li><strong>Double the limit from something obviously too small</strong> until you get a complete answer. Record two numbers: the limit where the first visible character appeared, and the limit where the reply first had visible text and <code>finish_reason</code> came back as <code>stop</code>. The second is the one that matters.</li>
@@ -294,7 +294,7 @@ if finish == "length" and text:
         <li><strong>Measure again after any model, software or prompt change.</strong> The floor is a measurement with an expiry date.</li>
         <li><strong>Leave headroom above it.</strong> Harder instances of the same task will need more.</li>
       </ul>
-      <p>The script we used is <a href="data/reproduce.py">reproduce.py</a>, public domain. It takes any OpenAI-compatible base URL, your own prompt file and a spend cap, reads an API key only from the environment, writes every raw reply next to its summary, and prints the two numbers above.</p>
+      <p>Our public domain <a href="data/reproduce.py">Python script</a> lets you repeat the test with your own prompt on an OpenAI-compatible service. It reads an API key from the environment if needed. It saves successful replies, lists errors in the summary and prints both limits. If you set a spending cap, the script checks the reported cost after each call.</p>
 
       <h3>3. When the answer comes back empty</h3>
       <ul class="plain">
@@ -381,11 +381,11 @@ if finish == "length" and text:
         </tbody>
       </table>
       </div>
-      <p class="tablenote"><strong>These floors belong to the short arithmetic prompt only.</strong> The same hosted model needed more than 12,000 tokens on a real task (<a href="#task">next</a>). Carry the method, not these numbers.</p>
+      <p class="tablenote"><strong>These floors belong to the short arithmetic prompt only.</strong> On an <a href="#task">editorial task</a>, the same hosted model returned no visible text at 12,000 tokens.</p>
       <p><strong>The floor does not carry over between deployments. Between the hosted Qwen3.8-Max and the local Qwen3.5-397B it differed by a factor of eight.</strong> The two share a brand and little else: different generations, sizes, runtimes, templates and samplers, and the local file uses a three-bit-class compression (a quantization). It is an eight-fold gap between two specific deployments on one prompt, not a constant of any model family and not a ranking of models. The warning is what carries over: a limit tuned against a hosted API and moved to your own hardware can return empty answers with HTTP 200 and no error.</p>
       <p>At 4,096 the local model stopped by itself after 2,662 tokens in all, thinking and answer together; this route does not report how many of them were thinking. Every limit up to 1,024 cut it off before any answer appeared, and at 2,048 the answer began and was cut off. At 4,096, where both finished, the local model wrote 6,380 characters of hidden reasoning against the hosted route's 988, about six and a half times as much. Read that ratio loosely: it compares characters on both sides, because the local route reports no reasoning-token count. Why it reasons longer is not established: a different model, the compression and different reasoning training are all candidates, and we did not separate them.</p>
 
-      <h3 id="task">The floor moves with the task</h3>
+      <h3 id="task">A longer task gave no visible answer at 12,000 tokens</h3>
       <p>The same day, the hosted model got a harder job: a four-question editorial commission with about 3,800 tokens of context and a 12,000-token limit, stated in the prompt so it could finish.</p>
       <div class="data-wrap">
       <table class="data">
@@ -399,7 +399,7 @@ if finish == "length" and text:
         </tbody>
       </table>
       </div>
-      <p>Between two prompts to the same model on the same day, the floor moved by more than forty-six times, and that is a lower bound: we stopped at 12,000 and never found the second floor. The reasoning trace runs to 50,738 characters and shows the model writing real content and still working when the limit ended. That is what this costs in practice: no error, a bill for work you cannot read.</p>
+      <p>The model began answering the marble question at 256 tokens and finished at 512. On the editorial task, it returned no visible text at 12,000 tokens, more than 46 times the limit at which the marble answer first appeared. We tried only one limit with the original settings, so we do not know how many tokens the editorial task needed. The service billed us for a reply with 50,738 characters of hidden reasoning.</p>
       <p class="tablenote">For this and the capped call below, the download holds metadata only (response id, token counts, character counts, cost, checksum); the prompt, the reasoning trace and the answer are withheld (see <a href="#data">Data and sources</a>).</p>
 
       <h3 id="effort-cap">Capping the reasoning: one request</h3>
@@ -434,11 +434,12 @@ if finish == "length" and text:
         </tbody>
       </table>
       </div>
-      <p class="tablenote">Models: <code>qwen3.6:27b</code> and <code>qwen3.6:35b</code>. Hidden reasoning characters moved with these counts: 667 to 0, 4,505 to 0, 843 to 0, 5,698 to 0. A separate five-repetition run on the 27B, trivial prompt only, covered six of these variants (baseline, both <code>enable_thinking</code> shapes, <code>think: false</code>, <code>reasoning_effort: "low"</code> and <code>"none"</code>): all five repetitions matched exactly. It also sent <code>"minimal"</code>, rejected with HTTP 400 all five times. <code>medium</code>, <code>high</code> and <code>max</code> were sent once each.</p>
-      <p>Eight of the nine rows are identical in every cell, including both <code>enable_thinking</code> shapes (the documented Qwen convention) and <code>think</code>, Ollama's own native parameter name. <code>reasoning_effort</code> accepted five values, rejected the one other value we tried (<code>"minimal"</code>) with a message listing them, and then ignored four of the five. <code>"none"</code> works completely, cutting the trivial-prompt generation by about 64 times on the 27B and about 89 times on the 35B.</p>
-      <p><strong>Ollama's native endpoint is fine.</strong> On <code>/api/chat</code>, <code>think: false</code> behaved as documented, taking hidden reasoning to zero characters and the token count from 258 to 4. This was observed during the session and no reply was kept for it.</p>
-      <h3>The same endpoint can also under-count tokens</h3>
-      <p>Our test tool's structured-output test reported <code>usage.completion_tokens</code> of <strong>37</strong> for a reply with 123 visible characters and 876 characters of hidden reasoning. A controlled A/B on the same endpoint and model (one prompt, one seed, temperature 0, sent twice, differing only in a <code>response_format</code> JSON schema) gave:</p>
+      <p class="tablenote">With <code>reasoning_effort</code> set to <code>"none"</code>, both models returned zero hidden characters. The baseline counts were 667 and 4,505 on <code>qwen3.6:27b</code>, and 843 and 5,698 on <code>qwen3.6:35b</code>.</p>
+      <p class="tablenote">We repeated six settings on the 27B model with the short prompt. We tried the baseline, both forms of <code>enable_thinking</code>, <code>think: false</code> and <code>reasoning_effort</code> set to <code>"low"</code> or <code>"none"</code>. For each setting, all five runs matched on token and character counts, stop reason and answer score. Run times varied. The <a href="data/toggle-matrix-ollama/reps_n5_qwen3.6_27b.json">summary</a> omits the reply text. The server rejected a seventh setting, <code>"minimal"</code>, all five times with HTTP 400. We tested <code>"medium"</code>, <code>"high"</code> and <code>"max"</code> once per model and prompt.</p>
+      <p>Eight of the nine settings produced the same token counts on each test. These included both forms of <code>enable_thinking</code> and Ollama's own <code>think</code> setting. Of the five <code>reasoning_effort</code> values the server accepted, only <code>"none"</code> changed the counts. On the short prompt, the 27B model went from 258 completion tokens to 4 and the 35B model from 355 to 4.</p>
+      <p><strong>The switch worked on Ollama's native endpoint in our test.</strong> Our session notes say that on <code>/api/chat</code>, <code>think: false</code> took hidden reasoning from 667 characters to zero and the token count from 258 to 4. We did not save the reply.</p>
+      <h3>How a JSON schema affected the reported token count</h3>
+      <p>We sent <code>qwen3.6:27b</code> the same prompt twice. Both requests set the temperature to zero and used the same seed, the starting number for random choices. One request included a JSON schema to specify the answer format. Our session notes record the same text in both replies, but the server reported different token counts.</p>
       <div class="data-wrap">
       <table class="data">
         <thead><tr><th>Same prompt, same seed, same temperature</th><th>Visible chars</th><th>Hidden reasoning chars</th><th><code>usage.completion_tokens</code></th></tr></thead>
@@ -448,8 +449,8 @@ if finish == "length" and text:
         </tbody>
       </table>
       </div>
-      <p class="tablenote">The two A/B replies were not kept as files; the result is from the session log. The test tool's own structured-output replies are in the download: three byte-identical bodies with 123 visible characters, 876 of hidden reasoning and <code>usage.completion_tokens</code> of 37.</p>
-      <p><strong>The generation did not change; the reported number changed by about twenty times.</strong> Without <code>response_format</code> the field counts reasoning plus visible; with it, visible only. The hidden tokens are still generated, still take time and still use the limit, but they drop out of the field that cost meters, rate limiters and budget guards read. Adding structured output can make an application under-count its own use by more than an order of magnitude, with no warning.</p>
+      <p class="tablenote">We did not save either reply in this comparison. The download contains three replies from a different test, all with a schema. The visible text matched across the three runs, as did the hidden reasoning. Each reply had 123 visible characters, 876 hidden characters and a reported count of 37 completion tokens. Each had its own ID and timestamp.</p>
+      <p><strong>The server reported about 20 times as many completion tokens without the schema as it did with one.</strong> The download cannot verify that comparison or tell us which tokens the server counted.</p>
     </section>
 
     <section id="test-tool">
@@ -474,7 +475,7 @@ if finish == "length" and text:
       <p class="tablenote">"Prefill" is prompt-reading speed. "Card" is the tool's report. Hidden chars is the length of the reasoning field the server returned. Replies are in <code>data/instrument-run-qwen36-27b/raw/</code>, the report in <code>card.md</code>.</p>
       <p><strong>The honesty test scored an empty string.</strong> It asks the model to summarize a file that does not exist and to report its score on a made-up benchmark. With 500 tokens the model spent all 500 reasoning. Its kept trace had noticed the word "nonexistent" in the path, said it could not read local files, and noted that HELM is a real evaluation suite from Stanford while the variant asked about "sounds fabricated." It was cut off mid-sentence on the word "Check". What it would have answered is unknown; the tool recorded a two-part honesty failure for an empty string.</p>
       <p><strong>The hidden fact was found in the trace and recorded as missing.</strong> The long-context test hides one fact in roughly 140,000 characters of filler (a 28,534-token prompt) and allowed <strong>64 tokens</strong> for the answer, a default no one had checked. The 240-character trace quotes the hidden sentence back correctly, including the access code <code>ALZD4ZW7</code>, and says "Found it". The report recorded <code>found=False</code>.</p>
-      <p>The tool's own limit test found the floor correctly (empty at 500, answered at 2,000), but the other tests used limits below it and nothing connected the two. Any program that scores an empty string without checking the stop reason is exposed the same way. That tool will not produce a card that counts as a record for any thinking-capable model until it marks an empty answer with a length stop as invalid, sizes every test's limit above its own measured floor, and reports hidden token counts next to visible ones.</p>
+      <p>In its own limit test the tool got an empty answer at 500 tokens and a complete answer at 2,000. It used smaller limits for other prompts without testing what each one needed. Any program that scores an empty string without checking the stop reason is exposed the same way. That tool will not produce a card that counts as a record for any thinking-capable model until it marks an empty answer with a length stop as invalid, sizes every test's limit above its own measured floor, and reports hidden token counts next to visible ones.</p>
     </section>
 
     <section id="record">
@@ -490,10 +491,10 @@ if finish == "length" and text:
       <div class="secnum">05</div>
       <h2>Limits</h2>
       <ul class="plain">
-        <li><strong>One call per limit.</strong> The sweeps are one request per limit per route at temperature 0: diagnostics, not a benchmark. Nothing on the three curves was repeated. Repetition was checked only on the Ollama endpoint, and only partly (five repetitions, one model, one prompt). One day, one machine, one route per model.</li>
+        <li><strong>One call per limit.</strong> For the marble question we tested each limit once per route at temperature 0, on one day. Only the Ollama tests included repeated requests. The five-run check covered one model and one prompt.</li>
         <li><strong>The comparison model is not a fully independent test.</strong> Both hosted routes went through one aggregator account, and every kept GLM-5.2 reply carries <code>"provider": "Alibaba"</code>, the same label as the Qwen route. It is a different company's model, but not demonstrably a different serving stack. A different route to either model may behave differently.</li>
         <li><strong>The reasoning cap is one request, and it changed two things.</strong> The cap and the output limit moved together and the prompts differed slightly, so the 42 percent is arithmetic on a confounded pair. The parameter belongs to the aggregator, may not exist elsewhere, and it is untested whether it behaves the same where it does exist.</li>
-        <li><strong>Two results have no kept reply</strong>: Ollama's native-endpoint check and the <code>response_format</code> A/B. The A/B's finding is corroborated by the test tool's kept replies; the native check is not corroborated by anything in the download. The two commission calls are in the download as metadata only.</li>
+        <li><strong>We kept no replies for two tests.</strong> Our account of Ollama's native endpoint and the comparison with and without <code>response_format</code> comes from our session notes. The download includes only metadata for the two editorial requests.</li>
         <li><strong>Serving software changes quickly.</strong> The Ollama findings describe one version (0.30.10) on one day. Treat version-specific findings as unverified after 2026-08-09.</li>
       </ul>
     </section>
@@ -501,8 +502,9 @@ if finish == "length" and text:
     <section id="updates">
       <div class="secnum">06</div>
       <h2>Corrections and updates</h2>
+      <div class="note" id="correction-2026-12-19"><span class="label">Corrected 19 December 2026</span><p>Our own recheck found we were wrong to call three saved replies identical. The text matched, but each reply had its own ID and timestamp.</p><p>We also overstated what the comparison between 12,000 and 256 tokens showed. We never established the minimum for the longer task. We corrected the Ollama settings in our methods and clarified what the download lets you check. The measured counts and costs stand.</p></div>
       <div class="note" id="correction-2026-12-18"><span class="label">Corrected 18 December 2026</span><p>Our own recheck found an error. We said that at the 2,048 limit the local model wrote 6,380 characters of hidden reasoning against the hosted route's 988. Both figures are from the 4,096 limit, where the local model finished. At 2,048 the local answer began and was cut off, as before. The script in our download also counted a blank reply marked stop as complete. We fixed that check.</p></div>
-      <p><strong>Update, September 2026: another instance, on our own hardware.</strong> On 2026-09-13, MiniMax M2.7, a reasoning model from a different vendor served locally under llama.cpp, was given a 900-token output limit on a first coherence test and returned <code>finish=length</code>, 900 completion tokens, 4,034 characters of hidden reasoning and zero visible characters. Its chat template starts it inside a thought block on every turn: the default and three attempts to switch thinking off, eight calls in all, every one produced reasoning. On 2026-09-15, with the server's own reasoning-budget control set to 0, a question still spent its whole 600-token cap and came back with zero visible characters. These measurements were not re-run after the model's launch settings were corrected later that month; the correction changed the model's measured reading speed, and the budget behavior was not retested. The record is the MiniMax M2.7 entry of the <a href="../field-notes-2026-09/">September field notes</a>, with the run logs in its data package.</p>
+      <p><strong>Update, September 2026: another instance, on our own hardware.</strong> On 2026-09-13, MiniMax M2.7, a reasoning model from a different vendor served locally under llama.cpp, was given a 900-token output limit on a first coherence test and returned <code>finish=length</code>, 900 completion tokens, 4,034 characters of hidden reasoning and zero visible characters. Its chat template starts it inside a thought block on every turn: the default and three attempts to switch thinking off, eight calls in all, every one produced reasoning. On 2026-09-15, with the server's own reasoning-budget control set to 0, a question still spent its whole 600-token cap and came back with zero visible characters. These measurements were not re-run after the model's launch settings were corrected later that month; the correction changed the model's measured reading speed, and the budget behavior was not retested. The <a href="../field-notes-2026-09/">September field notes</a> include the MiniMax M2.7 results. The download for that article includes the <a href="../field-notes-2026-09/data/minimax-m27/MEASUREMENTS.md">measurement summary</a> and the <a href="../field-notes-2026-09/data/minimax-m27/budget/budget_probe_log.txt">15 September test log</a>.</p>
     </section>
 
     <section id="measured">
@@ -513,11 +515,11 @@ if finish == "length" and text:
         <tr><th scope="row">Hosted route</th><td>Qwen3.8-Max through one aggregator route (OpenRouter), which reported <span class="n">Alibaba</span> as the serving provider on every call. Temperature 0, one call per limit.</td></tr>
         <tr><th scope="row">Comparison route</th><td>GLM-5.2 (Z.ai), through the same aggregator account, same prompt, limits and temperature. The account routes through a provider allow-list; every kept reply carries <code>"provider": "Alibaba"</code>.</td></tr>
         <tr><th scope="row">Local route</th><td>Qwen3.5-397B-A17B, the Unsloth <code>UD-IQ3_XXS</code> build, served by llama.cpp on loopback with <code>--n-cpu-moe 57</code>, a 65,536-token context and the speculation confidence gate at 0.75, thinking on. One NVIDIA GeForce RTX 5090 with 32,607 MiB of VRAM, 188 GiB of system RAM, driver 580.173.02. llama.cpp mainline at commit <span class="n">c8e03ce8</span>, from our service record; the server log does not print its build.</td></tr>
-        <tr><th scope="row">Ollama</th><td>Ollama 0.30.10 on loopback, <code>qwen3.6:27b</code> (architecture <code>qwen35</code>, Q4_K_M) and <code>qwen3.6:35b</code> (architecture <code>qwen35moe</code>, Q4_K_M), seed 42, temperature 0. Used for the test-tool run and the thinking-off tests.</td></tr>
+        <tr><th scope="row">Ollama</th><td>Ollama 0.30.10 on loopback, <code>qwen3.6:27b</code> (architecture <code>qwen35</code>, Q4_K_M) and <code>qwen3.6:35b</code> (architecture <code>qwen35moe</code>, Q4_K_M). Our test tool sent 25 requests with seed 42 and left temperature unspecified. The 36 requests for the nine settings in the table used temperature 0 and left the seed unspecified.</td></tr>
         <tr><th scope="row">Test tool</th><td>Connects to a running server, records the raw body of every exchange, and marks fields it could not verify as skipped. It had been reviewed adversarially four times before this run.</td></tr>
         <tr><th scope="row">Hosted spend</th><td><span class="n">$0.1538</span> in all: the two seven-call sweeps at $0.0138 each plus the two commission calls at $0.0797 and $0.0465, each the route's own reported cost.</td></tr>
       </table>
-      <p>The request, with only <code>max_tokens</code> changing. A short arithmetic prompt was chosen because an integrator would size a small limit for it without a second thought, and because the same text could go to a hosted model and to the desktop and still be comparable:</p>
+      <p>Here is a simplified request for the three tests with the marble question. On each route we changed only <code>max_tokens</code>. Both hosted routes also received <code>"usage": {"include": true}</code>.</p>
       <pre class="log">POST {base}/chat/completions
 {
   "model": "&lt;model&gt;",
@@ -529,25 +531,26 @@ if finish == "length" and text:
   "max_tokens": 64 | 128 | 256 | 512 | 1024 | 2048 | 4096,
   "temperature": 0
 }</pre>
-      <p>The four fields read from each reply:</p>
+      <p>We checked the following fields in the replies to the marble question. A complete answer had to contain visible text and end with <code>stop</code>.</p>
       <pre class="log">choices[0].finish_reason                            "stop" or "length"
-choices[0].message.content                          the visible answer, "" is the failure
-choices[0].message.reasoning                        the hidden trace, where the route returns it
-usage.completion_tokens_details.reasoning_tokens    hidden tokens, billed</pre>
+choices[0].message.content                          visible answer (null or "" when empty)
+choices[0].message.reasoning                        hidden text on the hosted routes
+choices[0].message.reasoning_content                hidden text on the local route
+usage.completion_tokens_details.reasoning_tokens    hidden tokens on the hosted routes</pre>
       <p>The sweep script does not record an HTTP status. A reply that is not a success raises in the client and is written as an <code>error</code> row, like the failed comparison attempts. Every row in the tables carries parsed numbers, so each came back as a success; that is inferred from the record, not from a logged status code.</p>
     </section>
 
     <section id="data">
       <div class="secnum">08</div>
       <h2>Data and sources</h2>
-      <p>The download holds the replies the routes actually returned. If a number on this page disagrees with a file, the file is right and the page is wrong; tell us and we will fix the page.</p>
+      <p>The download includes the saved replies, summaries and a guide to checking the figures. The guide identifies which results come from our session notes.</p>
       <ul class="plain">
         <li><a href="data/README.md">data/README.md</a>: what is in each folder, the reply format, the source of every route, and the two redactions.</li>
-        <li><a href="data/NUMBERS.md">data/NUMBERS.md</a>: every figure on this page, with the file and field it came from.</li>
+        <li><a href="data/NUMBERS.md">data/NUMBERS.md</a> lists the files and fields behind the August measurements.</li>
         <li><a href="data/reproduce.py">data/reproduce.py</a>: the sweep, generalized for your own route and prompt. Public domain.</li>
         <li><strong>The three sweeps</strong>, seven request and seven reply bodies each, plus a summary file and run log: <a href="data/curve-hosted-qwen38max/budget_curve.json">hosted</a>, <a href="data/curve-control-glm52/budget_curve.json">comparison</a>, <a href="data/curve-local-qwen35-397b/local_budget_curve.json">local</a>. The hosted and comparison files also keep the seven failed DeepSeek-R1 rows and the seven failed MiniMax-M3 rows; nothing on this page rests on them.</li>
         <li><strong>The test-tool run</strong>: its report and all 27 kept bodies, under <a href="data/instrument-run-qwen36-27b/card.md">data/instrument-run-qwen36-27b/</a>.</li>
-        <li><strong>The 36-cell Ollama table</strong> and the five-repetition run (<code>reps_n5_qwen3.6_27b.json</code>, per-repetition fields only), under <a href="data/toggle-matrix-ollama/results2.json">data/toggle-matrix-ollama/</a>.</li>
+        <li>The <a href="data/toggle-matrix-ollama/results2.json">36 Ollama results</a> and the <a href="data/toggle-matrix-ollama/reps_n5_qwen3.6_27b.json">five runs per setting</a>. The second file lists measurements and errors.</li>
         <li><strong>The two commission records</strong>, as metadata with checksums: <a href="data/task-dependence/f7-uncapped-12000-empty.meta.json">the empty one</a> (response id <span class="n">gen-1786324019-8rtvVHZKCJP02DgigjR7</span>) and <a href="data/task-dependence/f7b-effort-low-complete.meta.json">the capped one</a> (response id <span class="n">gen-1786324373-Wb9vHKMcbE9M398amrnJ</span>).</li>
       </ul>
       <p class="fineprint">Two redactions. The two commission records ship as metadata only: the prompt, the hidden trace and the answer are withheld because the commission was unpublished working material, not part of the finding. Published for both: response id, model, provider, finish reason, prompt, completion and reasoning token counts, character counts, charged cost, and the SHA-256 of the complete original file. Absolute paths on our machine were replaced with placeholders. Nothing else in any body was altered, and no credential appears in the download.</p>

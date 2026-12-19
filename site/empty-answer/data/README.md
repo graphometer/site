@@ -1,12 +1,13 @@
 # The empty answer: data package
 
-Everything behind the tables on **https://graphometer.ai/empty-answer/**, as the
-raw request and response bodies the routes actually returned on **2026-08-09**
-(clock dates inside some bodies read 2026-08-10 UTC; the session ran across the
-UTC midnight and we date it by the local day it was run).
+These are the records for the [Empty Answer study](https://graphometer.ai/empty-answer/).
+We ran the tests on 9 August 2026. Some files show 10 August because the session
+crossed midnight UTC. [NUMBERS.md](NUMBERS.md) shows how to check the figures.
 
-Nothing here is summarised. If a number on the page disagrees with a file in
-here, the file is right and the page is wrong; tell us and we will fix the page.
+**Corrected 19 December 2026.** We overstated what matched across repeated runs
+and gave one set of field names for two different file formats. This guide now
+shows where to find each reply and which results come from session notes.
+The measurements and original records are unchanged.
 
 ---
 
@@ -17,53 +18,42 @@ here, the file is right and the page is wrong; tell us and we will fix the page.
 | `curve-hosted-qwen38max/` | One fixed prompt, seven budgets, hosted Qwen3.8-Max through OpenRouter. 7 request bodies, 7 response bodies, a rolled-up `budget_curve.json`, the run log. | The hosted lane of the three-lane table |
 | `curve-control-glm52/` | The identical prompt and budgets against GLM-5.2 (Z.ai), a different vendor's model and a different family. Same file shape. Also holds the seven failed MiniMax-M3 rows: see "The failed controls" below. | The cross-vendor control |
 | `curve-local-qwen35-397b/` | The identical prompt and budgets against a local Qwen3.5-397B-A17B (UD-IQ3_XXS) served by llama.cpp on loopback. Same file shape. | The local lane |
-| `instrument-run-qwen36-27b/` | The complete run of our own field-card instrument against `qwen3.6:27b` on Ollama: the card it produced (`card.md`, `card.json`) and all 27 retained bodies under `raw/`. | The instrument section |
-| `toggle-matrix-ollama/` | The 36-cell thinking-toggle matrix: two models × two prompt difficulties × nine request variants, plus the rolled-up `results2.json`. | The "turning it off" section |
-| `task-dependence/` | Two metadata-only records for the pair of requests that show the floor moving with the task. **Redacted. See below.** | The task-dependence section and the measured fix |
+| `instrument-run-qwen36-27b/` | Our report (`card.md`, `card.json`) and 27 records under `raw/`. These include 25 model replies, a failed server check and a record of how we made the long test document. | The test tool section |
+| `toggle-matrix-ollama/` | 36 requests and replies covering two models, two prompts and nine settings, plus `results2.json` and a separate summary of repeated runs. | The "turning it off" section |
+| `task-dependence/` | Two records of the editorial task, with metadata only. The second request changed both the reasoning setting and the output limit. **Redacted. See below.** | The two editorial requests |
 | `reproduce.py` | The sweep, generalised, so you can measure your own route on your own prompt. | The method |
 
 ---
 
-## The schema you will actually read
+## Where to find each answer
 
-Two shapes appear in this package.
+| Test | Request | Reply |
+|---|---|---|
+| Three output limit tests (`curve-*/`) | `*.req.json` | `*.resp.json` |
+| Test tool (`instrument-run-qwen36-27b/raw/`) | `request_body` | `response_json` |
+| Thinking settings (`toggle-matrix-ollama/raw/`) | `request` | `response` |
 
-**1. Plain OpenAI-style bodies** (`curve-*/`, `task-dependence/`). A `*.req.json`
-is exactly what was sent. A `*.resp.json` is exactly what came back. The four
-fields that decide whether a caller got an answer:
+In each reply, read `choices[0].message.content` for the visible text and
+`choices[0].finish_reason` for the reason the model stopped. For example, open
+`instrument-run-qwen36-27b/raw/C8_rep1.json`. Its visible text is in
+`response_json.choices[0].message.content`. Its reported count of 37 is in
+`response_json.usage.completion_tokens`.
 
-```
-choices[0].finish_reason                      "stop" | "length" | "tool_calls"
-choices[0].message.content                    the visible answer; "" is the failure
-choices[0].message.reasoning                  the hidden trace, when the route returns it
-usage.completion_tokens_details.reasoning_tokens   hidden tokens, billed
-```
+In the three output limit tests, the hosted services returned `null` for an
+empty answer. The local server returned `""`. The summaries count an answer
+as visible if it contains at least one character after trimming whitespace.
+[reproduce.py](reproduce.py) counts an answer as complete only when it has
+visible text and `finish_reason` is `"stop"`. In the separate test tool run,
+both C7 replies correctly left the text empty and requested a tool call.
 
-Note the naming split: OpenRouter returns the hidden trace as `message.reasoning`;
-llama.cpp and several other servers return `message.reasoning_content`. Code that
-only checks one of them will report "no reasoning" on half the routes it meets.
-`reproduce.py` checks both.
+For hidden text, the hosted services and Ollama used `message.reasoning`.
+The local llama.cpp server used `message.reasoning_content`. The script
+checks both. The hosted replies also give a token count in
+`usage.completion_tokens_details.reasoning_tokens`.
 
-**2. Instrument-wrapped bodies** (`instrument-run-qwen36-27b/raw/`,
-`toggle-matrix-ollama/raw/`). Our harness stores an envelope around each
-exchange, because the timing and the failure mode are evidence too:
-
-```
-{ "ok": true|false,
-  "elapsed_seconds": float,
-  "status_code": int,                 (present on failures)
-  "error": null | string,
-  "request_body":   { ... exactly what was sent ... },
-  "response_headers": { ... },
-  "response_json":  { ... exactly what came back ... } }
-```
-
-So the real payload is one level down, at `response_json.choices[0].message`.
-
-The rolled-up `budget_curve.json` / `local_budget_curve.json` files carry the
-prompt, the budget ladder and one row per call. `visible_answer_present` in those
-rows is `bool(content.strip())`, deliberately the crudest possible test, because
-the failure this package documents is not a bad answer, it is no answer.
+The two files in `task-dependence/` contain metadata only. Read
+`visible_content_chars`, `hidden_reasoning_chars`, `finish_reason` and
+`usage` directly from each file.
 
 ---
 
@@ -71,12 +61,11 @@ the failure this package documents is not a bad answer, it is no answer.
 
 **`task-dependence/` ships metadata only: the two raw bodies are withheld.**
 The two records (`f7-uncapped-12000-empty.meta.json`, the empty 12,000-token
-call behind the page's task-dependence section, and
-`f7b-effort-low-complete.meta.json`, the capped re-send behind the measured-fix
-section) are real requests with real accounting, and every number quoted on the
-page is present in them: **response id**, model, provider, finish reason,
-prompt/completion/reasoning token counts, visible and hidden character counts,
-and the charged cost. What is withheld is the prompt text, the hidden reasoning
+call with the original settings, and
+`f7b-effort-low-complete.meta.json`, the follow-up request) give the
+response ID, model, provider, finish reason, prompt and completion token
+counts, reasoning token count, visible and hidden character counts, and
+charged cost. What is withheld is the prompt text, the hidden reasoning
 trace and the answer body, in both records, because that request was an
 internal editorial commission for this project and its contents are unpublished
 working material: campaign-internal editorial text, not part of the finding.
@@ -127,32 +116,29 @@ account routing preference and not a credential.
   in the 404 bodies above). The control is a different vendor's model on a
   different model card; from these artifacts we cannot show that it was served
   by independent infrastructure, and the page says so.
-- **Two results quoted on the page have no body in this package**, and both are
-  marked on the page as the session's account rather than as artifacts: the
-  native `/api/chat` check (`think: false` behaving as documented) and the
-  `response_format` A/B on `usage.completion_tokens` (702 without, 34 with, on
-  a byte-identical generation of 62 visible and 2,209 hidden characters). The
-  A/B's direction is corroborated by a retained body:
-  `instrument-run-qwen36-27b/raw/C8_rep{1,2,3}.json`, where a structured-output
-  response with 123 visible and 876 hidden characters reports
-  `usage.completion_tokens` of 37. The native check is corroborated by nothing
-  here.
-- **Repetition coverage.** `toggle-matrix-ollama/reps_n5_qwen3.6_27b.json` is a
-  five-repetition run on the 27B, trivial prompt only, over seven request
-  variants: six that appear in the page's nine-variant table (`baseline`,
-  `top_enable_thinking_false`, `ctk_enable_thinking_false`, `top_think_false`,
-  `reasoning_effort_low`, `reasoning_effort_none`), all five repetitions
-  identical on every recorded field, plus `reasoning_effort_minimal`, which
-  returned HTTP 400 on all five. `medium`, `high` and `max` were not repeated,
-  and nothing in the three budget curves was repeated at all. The file ships
-  the per-repetition fields; the per-repetition bodies are a project record and
-  are not in this package.
+- **Two results come from session notes.** With `think: false` on
+  Ollama's native `/api/chat` endpoint, we recorded a drop from 667 hidden
+  characters to zero and from 258 tokens to 4. In a separate comparison on
+  `/v1/chat/completions`, the same text gave 702 reported completion tokens
+  without a JSON schema and 34 with one. We kept no replies for either test.
+  The three saved C8 replies all used a schema. Each reported 37 completion
+  tokens for 123 visible and 876 hidden characters. Their text matched, but
+  their IDs and timestamps differed. These examples cannot verify the
+  comparison with and without a schema.
+- **Repeated settings.** `toggle-matrix-ollama/reps_n5_qwen3.6_27b.json` has
+  five runs per setting on the 27B model with the short prompt. For each of
+  the six accepted settings, the token count, character counts, stop reason
+  and answer score matched across all five runs. Timings varied. The file
+  contains measurements and errors only. The server rejected `"minimal"`
+  five times with HTTP 400. We did not repeat `"medium"`, `"high"` or `"max"`.
 - Local lane: llama.cpp on loopback, one call per budget, thinking left on,
   the operational serving profile for that model (`--n-cpu-moe 57`, 64K context,
   the speculation gate at 0.75). The server log for that process is a project
   record, not in this package; the model file and the profile are named on the page.
-- Instrument run: Ollama 0.30.10 on loopback, `qwen3.6:27b`, seed 42, three
-  repetitions where the test defines them.
+- **Ollama 0.30.10.** The test tool sent 25 requests to `qwen3.6:27b` with
+  seed 42 and left temperature unspecified. The 36 requests in
+  `toggle-matrix-ollama/raw/` set temperature to 0 and left the seed
+  unspecified.
 - Every table on the page is one call per cell unless the page says otherwise.
   These are diagnostics on one day on one machine, not a benchmark.
 
