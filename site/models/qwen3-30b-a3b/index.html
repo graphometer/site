@@ -204,26 +204,27 @@ table.speeds td:nth-child(2){font-weight:700}
       <p class="name">Qwen3-30B-A3B-Instruct-2507</p>
       <p class="pos">Needs a reminder before each message</p>
       <dl>
-        <div><dt>Runs</dt><dd>At home</dd></div>
+        <div><dt>Runs</dt><dd>On a PC</dd></div>
         <div><dt>Download</dt><dd>Unsloth Q8_0<br>32.5 GB</dd></div>
-        <div><dt>Ran on</dt><dd>One 32 GB card<br>plus about 31 GB of RAM</dd></div>
+        <div><dt>Ran on</dt><dd>One 32 GB card<br>plus about 31 GiB of RAM</dd></div>
         <div><dt>License</dt><dd>Apache 2.0</dd></div>
       </dl>
     </div>
 
     <div>
-      <p class="label"><a href="../">Model guides</a> · Qwen · At home</p>
+      <p class="label"><a href="../">Model guides</a> · Qwen · On a PC</p>
       <h1 itemprop="headline">Qwen3-30B-A3B needed a reminder before every message</h1>
       <p class="standfirst">Qwen3-30B-A3B-Instruct-2507 is a small, fast model from the Qwen team that answers without thinking first. In one long chat it mostly ignored an instruction given at the start, and followed the same words sent right before each message.</p>
       <div class="short">
         <h2>In short</h2>
         <ul>
-          <li><strong>Reminded right before each message, it asked a question back every time.</strong> We sent the instruction to ask the user a question back as its own short message, right before the user&rsquo;s newest one. It did in 6 of 6 answers.</li>
+          <li><strong>Reminded right before each message, it asked a question back in 6 of 6 answers.</strong> We sent the instruction to ask the user a question back as its own short message, right before the user&rsquo;s newest one.</li>
           <li><strong>The same instruction given at the start was mostly ignored.</strong> In ten set-ups with the instruction in the system prompt (the standing instructions a model gets at the start) or in its saved memory, it asked a question in 3 of 60 answers. Without a reminder it also described a moment that never happened.</li>
           <li><strong>Free to download.</strong> The Qwen team publishes it under the Apache 2.0 license. We run Unsloth&rsquo;s compressed copy of 32.5 GB.</li>
         </ul>
       </div>
       <p class="speed"><strong>Writing speed: very fast.</strong> It wrote about 148 tokens a second (short replies on our desktop), so a 300-word answer takes about 3 seconds. That time is worked out from the writing speed, not timed. The home models in our speed table run from about 1 to about 224 tokens a second. <a href="../#speeds">Compare them all</a>.</p>
+      <p class="catch" id="correction-2026-12-18"><strong>Corrected 18 December 2026.</strong> Our own recheck found two errors. We gave system memory as about 31 GB and card memory as 30.3 GB. We measured 31.2 GiB of system memory at start and 30,251 MiB on the card at peak. The speeds stand.</p>
       <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span>, who runs Graphometer · Facts checked 21 November 2026</p>
     </div>
 
@@ -235,12 +236,12 @@ table.speeds td:nth-child(2){font-weight:700}
     <section id="good">
       <h2>What our tests showed</h2>
       <div class="catch">
-        <h3>Reminded before each message, it asked a question back every time</h3>
+        <h3>Reminded before each message, it asked a question back in 6 of 6 answers</h3>
         <p>With one long conversation history, we asked it to ask the user a real question back. Sent as a short system message right before the user&rsquo;s message, the instruction worked in 6 of 6 answers. One of the six was a stock question about how the user was doing. More in <a href="../../note-before-the-message/">our study</a>.</p>
       </div>
       <div class="catch">
-        <h3>Changing how it uses memory made short replies about five times faster</h3>
-        <p>With all its expert parts in system memory, the busiest cached on the graphics card and a smaller, 8-bit store for the conversation, a short answer went from 29.67 to 147.98 tokens a second (a token is a word or part of a word). These are settings in llama.cpp, the program that runs it. Measured on our desktop.</p>
+        <h3>A newer build and new memory settings made short replies about five times faster</h3>
+        <p>With a newer build of llama.cpp (the program that runs it), all its expert parts in system memory, the busiest cached on the graphics card and a smaller, 8-bit store for the conversation, a short answer went from 29.67 to 147.98 tokens a second (a token is a word or part of a word). The new build and these settings changed together. Measured on our desktop.</p>
       </div>
       <div class="catch">
         <h3>The faster setup scored about the same on our short tests</h3>
@@ -273,7 +274,7 @@ table.speeds td:nth-child(2){font-weight:700}
       <details>
         <summary>What do you need to run it?</summary>
         <div class="in">
-          <table><tr><th>Item</th><th>What we used</th></tr><tr><td>The file</td><td>Unsloth&rsquo;s Q8_0, a compressed copy, 32.5 GB</td></tr><tr><td>The machine</td><td>One RTX 5090 graphics card (32 GB) and system memory</td></tr><tr><td>At a 262,144-token window</td><td>30.3 GB of the card, 31.2 GiB of system memory held at start</td></tr></table>
+          <table><tr><th>Item</th><th>What we used</th></tr><tr><td>The file</td><td>Unsloth&rsquo;s Q8_0, a compressed copy, 32.5 GB</td></tr><tr><td>The machine</td><td>One RTX 5090 graphics card (32 GB) and system memory</td></tr><tr><td>At a 262,144-token window</td><td>30,251 MiB of the card at peak, 31.2 GiB of system memory held at start</td></tr></table>
         </div>
       </details>
       <details>

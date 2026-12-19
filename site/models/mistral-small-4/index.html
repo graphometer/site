@@ -204,7 +204,7 @@ table.speeds td:nth-child(2){font-weight:700}
       <p class="name">Mistral Small 4</p>
       <p class="pos">Quick, but rejects some chat layouts</p>
       <dl>
-        <div><dt>Runs</dt><dd>At home</dd></div>
+        <div><dt>Runs</dt><dd>On a PC</dd></div>
         <div><dt>Download</dt><dd>68.7 GiB<br>Unsloth UD-Q4_K_M</dd></div>
         <div><dt>Ran on</dt><dd>32 GB card and 70.8 GiB of RAM at peak</dd></div>
         <div><dt>License</dt><dd>Apache 2.0</dd></div>
@@ -212,18 +212,19 @@ table.speeds td:nth-child(2){font-weight:700}
     </div>
 
     <div>
-      <p class="label"><a href="../">Model guides</a> · Mistral AI · At home</p>
+      <p class="label"><a href="../">Model guides</a> · Mistral AI · On a PC</p>
       <h1 itemprop="headline">Fast Mistral Small 4 refuses some chat layouts</h1>
       <p class="standfirst">Mistral Small 4 is a 119B mixture-of-experts model that runs on one desktop in our lab. Once tuned it writes quickly and found planted codes in long documents, but its chat format refuses some message layouts.</p>
       <div class="short">
         <h2>In short</h2>
         <ul>
-          <li><strong>Quick for its size, and it found codes in long prompts.</strong> Tuned, it wrote prose at 49.28 and 52.41 tokens a second and found every code we had planted in long prompts to see whether it could find them. A token is a word or part of a word.</li>
+          <li><strong>Quick for its size, and it found codes in long prompts.</strong> Tuned, it wrote prose at 41.13 and 44.18 tokens a second and found every code we had planted in long prompts to see whether it could find them. A token is a word or part of a word.</li>
           <li><strong>It refused some message layouts.</strong> Its chat format refuses two user messages in a row and a system message mid-conversation, which broke one of our tests.</li>
-          <li><strong>Free to download, if you have the memory.</strong> Mistral AI publishes it under Apache 2.0. The copy we run is 68.7 GiB and held 70.8 GiB of system memory at its peak.</li>
+          <li><strong>Free to download, if you have the memory.</strong> Mistral AI publishes it under Apache 2.0. The copy we run is 68.7 GiB and held 70.8 GiB of system memory at its peak, on the test build.</li>
         </ul>
       </div>
-      <p class="speed"><strong>Writing speed: fast.</strong> It wrote 49 to 52 tokens a second (ordinary writing, on our desktop), so a 300-word answer takes about 8 seconds. That time is worked out from the writing speed, not timed. The home models in our speed table run from about 1 to about 224 tokens a second. <a href="../#speeds">Compare them all</a>.</p>
+      <p class="speed"><strong>Writing speed: fast.</strong> It wrote 41 to 44 tokens a second (ordinary writing, on our desktop), so a 300-word answer takes about 9 seconds. That time is worked out from the writing speed, not timed. The home models in our speed table run from about 1 to about 224 tokens a second. <a href="../#speeds">Compare them all</a>.</p>
+      <p class="catch" id="correction-2026-12-18"><strong>Corrected 18 December 2026.</strong> Our own recheck found two errors. We gave speeds from a test build as our everyday speeds. The released build wrote prose at 41.13 and 44.18 tokens a second and code at 68.43 and 76.98. We said every setup found every hidden code, but one earlier run missed all three at the longest length. The chat-layout findings stand.</p>
       <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span>, who runs Graphometer · Facts checked 21 November 2026</p>
     </div>
 
@@ -236,11 +237,11 @@ table.speeds td:nth-child(2){font-weight:700}
       <h2>What our tests showed</h2>
       <div class="catch">
         <h3>A newer setup wrote faster than our older one</h3>
-        <p>It is a mixture-of-experts model: for each word it uses only some of its parts, called experts. With all experts read once into system memory and the busy ones cached on the graphics card, it wrote prose at 49.28 and 52.41 tokens a second and code at 71.45 and 78.38. Our older setup wrote prose at 34.73 and 27.81.</p>
+        <p>It is a mixture-of-experts model: for each word it uses only some of its parts, called experts. With all experts read once into system memory and the busy ones cached on the graphics card, it wrote prose, on the released build of llama.cpp, at 41.13 and 44.18 tokens a second and code at 68.43 and 76.98. A test build with a change that was never released, and one more setting, wrote prose at 49.28 and 52.41 and code at 71.45 and 78.38. Our older setup wrote prose at 34.73 and 27.81.</p>
       </div>
       <div class="catch">
-        <h3>Found every planted code and passed 5 of 5 tool checks</h3>
-        <p>Every setup we tried found 3 of 3 hidden codes at all three lengths, up to about 97,000 tokens, and passed 5 of 5 tool-call checks. At its full 262,144-token window, the most text it can take in at once, it read 231,065 tokens and found all three codes.</p>
+        <h3>Found every planted code in five of six runs, and passed 5 of 5 tool checks</h3>
+        <p>Across six runs, all passed 5 of 5 tool-call checks, and five found 3 of 3 hidden codes at all three lengths, up to about 97,000 tokens. One earlier run on the older build found none of the three at about 97,000 tokens; a repeat of that setup found all three. At its full 262,144-token window, the most text it can take in at once, it read 231,065 tokens and found all three codes.</p>
       </div>
       <div class="catch">
         <h3>It correctly said a Python function did not exist</h3>
@@ -270,13 +271,13 @@ table.speeds td:nth-child(2){font-weight:700}
       <details>
         <summary>What do you need to run it?</summary>
         <div class="in">
-          <table><tr><th>Item</th><th>What we use</th></tr><tr><td>The file</td><td>Unsloth&rsquo;s UD-Q4_K_M, a compressed copy: three files, 68.7 GiB</td></tr><tr><td>The machine</td><td>One RTX 5090 graphics card (32 GB) and a desktop with 188 GiB of system memory</td></tr><tr><td>Memory in use</td><td>70.8 GiB of system memory at its peak</td></tr></table><p>We run it in llama.cpp, the open-source program that runs model files.</p>
+          <table><tr><th>Item</th><th>What we use</th></tr><tr><td>The file</td><td>Unsloth&rsquo;s UD-Q4_K_M, a compressed copy: three files, 68.7 GiB</td></tr><tr><td>The machine</td><td>One RTX 5090 graphics card (32 GB) and a desktop with 188 GiB of system memory</td></tr><tr><td>Memory in use</td><td>70.8 GiB of system memory at its peak, on the test build</td></tr></table><p>We run it in llama.cpp, the open-source program that runs model files.</p>
         </div>
       </details>
       <details>
         <summary>How fast is it?</summary>
         <div class="in">
-          <table><tr><th>Setup, 131,072-token window</th><th>Prose, tokens a second</th><th>Code, tokens a second</th></tr><tr><td>Older build, experts of 26 layers in memory</td><td>34.73, 27.81</td><td>26.12, 34.08</td></tr><tr><td>All experts in memory, busy ones cached on the card, with guessing</td><td>49.28, 52.41</td><td>71.45, 78.38</td></tr></table><p>Our tests on one desktop, two runs each. The faster setup changed several settings at once.</p>
+          <table><tr><th>Setup, 131,072-token window</th><th>Prose, tokens a second</th><th>Code, tokens a second</th></tr><tr><td>Older build, experts of 26 layers in memory</td><td>34.73, 27.81</td><td>26.12, 34.08</td></tr><tr><td>All experts in memory, busy ones cached on the card, with guessing, on the released build</td><td>41.13, 44.18</td><td>68.43, 76.98</td></tr><tr><td>All experts in memory, busy ones cached on the card, with guessing, on a test build with a change that was never released, plus one more setting (--moe-cache-cpu-share auto)</td><td>49.28, 52.41</td><td>71.45, 78.38</td></tr></table><p>Our tests on one desktop, two runs each. The faster setup changed several settings at once.</p>
         </div>
       </details>
       <details>

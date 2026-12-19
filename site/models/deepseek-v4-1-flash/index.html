@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeepSeek-V4.1-Flash: finds code bugs, few tests so far</title>
-<meta name="description" content="What one independent lab has learned so far from DeepSeek’s V4.1 Flash on one desktop: what our first tests showed, what broke, and what we plan next.">
+<title>DeepSeek-V4.1-Flash: finds code bugs, can return nothing</title>
+<meta name="description" content="What one independent lab found in its first tests of DeepSeek’s V4.1 Flash, the October update, on one desktop: what worked, what broke and what we planned.">
 <link rel="canonical" href="https://graphometer.ai/models/deepseek-v4-1-flash/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Graphometer">
-<meta property="og:title" content="DeepSeek-V4.1-Flash: finds code bugs, few tests so far">
-<meta property="og:description" content="What one independent lab has learned so far from DeepSeek’s V4.1 Flash on one desktop: what our first tests showed, what broke, and what we plan next.">
+<meta property="og:title" content="DeepSeek-V4.1-Flash: finds code bugs, can return nothing">
+<meta property="og:description" content="What one independent lab found in its first tests of DeepSeek’s V4.1 Flash, the October update, on one desktop: what worked, what broke and what we planned.">
 <meta property="og:url" content="https://graphometer.ai/models/deepseek-v4-1-flash/">
 <meta property="article:author" content="Grant Williams">
 <meta property="og:image" content="https://graphometer.ai/og/models.png">
@@ -161,7 +161,7 @@ table.speeds td:nth-child(2){font-weight:700}
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/models/deepseek-v4-1-flash/#page","url":"https://graphometer.ai/models/deepseek-v4-1-flash/","name":"DeepSeek-V4.1-Flash: finds code bugs, few tests so far","dateModified":"2026-11-21","description":"What one independent lab has learned so far from DeepSeek’s V4.1 Flash on one desktop: what our first tests showed, what broke, and what we plan next.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/models.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/models/deepseek-v4-1-flash/#page","url":"https://graphometer.ai/models/deepseek-v4-1-flash/","name":"DeepSeek-V4.1-Flash: finds code bugs, can return nothing","dateModified":"2026-12-18","description":"What one independent lab found in its first tests of DeepSeek’s V4.1 Flash, the October update, on one desktop: what worked, what broke and what we planned.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/models.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -202,9 +202,9 @@ table.speeds td:nth-child(2){font-weight:700}
       <div class="band"><span>DeepSeek</span><span class="no">No. 15</span></div>
       <div class="face"><svg viewBox="0 0 100 80" aria-hidden="true"><path d="M 78 14 A 34 34 0 1 0 78 66" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg><span class="fam">DeepSeek Flash</span><b>4.1</b></div>
       <p class="name">DeepSeek-V4.1-Flash</p>
-      <p class="pos">Finds code bugs, few tests so far</p>
+      <p class="pos">Finds code bugs, can return nothing</p>
       <dl>
-        <div><dt>Runs</dt><dd>At home</dd></div>
+        <div><dt>Runs</dt><dd>On a PC</dd></div>
         <div><dt>Download</dt><dd>501.8 GB<br>our own 4-bit conversion</dd></div>
         <div><dt>Ran on</dt><dd>One RTX 5090<br>and about 130 GiB of memory</dd></div>
         <div><dt>License</dt><dd>MIT</dd></div>
@@ -214,16 +214,18 @@ table.speeds td:nth-child(2){font-weight:700}
     <div>
       <p class="label"><a href="../">Model guides</a> · DeepSeek</p>
       <h1 itemprop="headline">DeepSeek-V4.1-Flash found bugs but can return nothing</h1>
-      <p class="standfirst">DeepSeek-V4.1-Flash is the heaviest model we run at home, and we have only just started working with it. Here is what our first tests showed, what broke, and what we plan.</p>
+      <p class="standfirst">DeepSeek-V4.1-Flash takes the whole graphics card and about 130 GiB of system memory on our desktop. This guide covers our first tests of its October update; we have since tested the <a href="../../deepseek-v4-1-flash-1214-home-test/">December update</a> too. Here is what the first tests showed, what broke, and what we planned.</p>
       <div class="short">
         <h2>In short</h2>
         <ul>
           <li><strong>Found the serious bug and got five of six questions right.</strong> In our first tests it found the most serious bug in a code review and scored full marks on five of six reasoning questions.</li>
-          <li><strong>It fills the graphics card, and our tests are few.</strong> It takes the whole graphics card and about 130 GiB of system memory, and our testing so far is a handful of single runs.</li>
-          <li><strong>Download it, or use DeepSeek&rsquo;s API.</strong> DeepSeek publishes it under the MIT license, and its own API now serves this version under the name deepseek-flash.</li>
+          <li><strong>It fills the graphics card, and these tests were few.</strong> It takes the whole graphics card and about 130 GiB of system memory. Many of the results on this page came from a single run each. Our December study adds six sets of tests on the newer release.</li>
+          <li><strong>Download it. DeepSeek also offered it through its API.</strong> DeepSeek publishes it under the MIT license, and its own API served this version under the name deepseek-flash when we checked on 21 November 2026.</li>
         </ul>
       </div>
       <p class="speed"><strong>Writing speed: slow.</strong> It wrote about 9 tokens a second (after a long prompt, in one run on our desktop), so a 300-word answer takes about 40 seconds. That time is worked out from the writing speed, not timed. The home models in our speed table run from about 1 to about 224 tokens a second. <a href="../#speeds">Compare them all</a>.</p>
+      <p class="catch" id="correction-2026-12-18"><strong>Corrected 18 December 2026.</strong> Our own recheck found an error. We called the reply &ldquo;391&rdquo; a two-word reply. It was two tokens. The short check still passed.</p>
+      <p class="catch"><strong>Update, 18 December 2026.</strong> This page is our guide to the October update. We published <a href="../../deepseek-v4-1-flash-1214-home-test/">our test of the December release</a>, DeepSeek V4.1 Flash 1214, on 16 December 2026. We deleted our 2-bit ISTA-DASLab copy of the October update on 14 December 2026.</p>
       <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span>, who runs Graphometer · Facts checked 21 November 2026</p>
     </div>
 
@@ -234,10 +236,10 @@ table.speeds td:nth-child(2){font-weight:700}
     <section id="use">
       <h2>What we use it for</h2>
       <ul class="jobs">
-        <li><h3>Its answers sit beside GPT-4o&rsquo;s on friendsof4o.com</h3><p>It is one of five open models that answered the same questions as GPT-4o for <a href="https://friendsof4o.com">friendsof4o.com</a>, all run on our own computer. Its answers sit beside GPT-4o&rsquo;s there.</p></li>
+        <li><h3>Its answers sit beside GPT-4o&rsquo;s on friendsof4o.com</h3><p>It is one of the open models we ran on our own computer to answer the same questions as GPT-4o for <a href="https://friendsof4o.com">friendsof4o.com</a>. Its answers sit beside GPT-4o&rsquo;s there.</p></li>
         <li><h3>Available in our coding and chat programs</h3><p>We can call it from our coding agent (where a model works on its own through a coding program, step by step) and our chat apps. Real requests through each of them have passed.</p></li>
-        <li><h3>Passed an entry check, but no long-running AI uses it yet</h3><p>It passed the entry check for <a href="https://hearth.grantwilliams.ai">the Hearth</a>, our private home for long-running AIs, but no long-running AI runs on it. Testing it as the model behind one is a plan, not yet started.</p></li>
-        <li><h3>Our fixes to its program are not yet sent back</h3><p>We changed the community program we run it on to make it work here. Sending those fixes to its author is planned for later.</p></li>
+        <li><h3>Passed an entry check, but no long-running AI ran on it then</h3><p>It passed the entry check for <a href="https://hearth.grantwilliams.ai">the Hearth</a>, our private home for long-running AIs, but no long-running AI ran on it. When we wrote this guide, testing it as the model behind one was a plan, not yet started.</p></li>
+        <li><h3>We had not yet sent our fixes to its program back</h3><p>We changed the community program we run it on to make it work here. When we wrote this guide, sending those fixes to its author was planned for later.</p></li>
       </ul>
     </section>
 
@@ -265,7 +267,7 @@ table.speeds td:nth-child(2){font-weight:700}
       </div>
       <div class="catch">
         <h3>Passed short tests, then a long request ran out of memory</h3>
-        <p>With one memory setting, it passed a chat, a tool call and a two-word reply. The first long request then failed when the graphics card ran out of memory. A smaller setting fixed it, and three long requests then went through. Details are in <a href="../../field-notes-2026-11/">our November field notes</a>.</p>
+        <p>With one memory setting, it passed a chat, a tool call and a two-token reply (the number 391). The first long request then failed when the graphics card ran out of memory. A smaller setting fixed it, and three long requests then went through. Details are in <a href="../../field-notes-2026-11/">our November field notes</a>.</p>
       </div>
       <div class="catch">
         <h3>A compressed copy described a made-up treaty as fact</h3>
@@ -279,7 +281,7 @@ table.speeds td:nth-child(2){font-weight:700}
       <details>
         <summary>What do you need to run it?</summary>
         <div class="in">
-          <table><tr><th>Item</th><th>What we use</th></tr><tr><td>The main file</td><td>Our own 4-bit (MXFP4) conversion of DeepSeek&rsquo;s October weights: 11 files, 501.8 GB, read from a fast drive as it runs</td></tr><tr><td>A smaller file</td><td>ISTA-DASLab&rsquo;s 2-bit compressed copy (GSQ-RCO IQ2_XXS) of the same weights: 248.84 GB by its makers&rsquo; count</td></tr><tr><td>The machine</td><td>One RTX 5090 graphics card (32 GB) and system memory: the main file holds the whole card and about 130 GiB of memory while it runs, and needs 150 GB free</td></tr></table><p>Nothing else can run on the card beside it. We have not tried it on a smaller machine.</p>
+          <table><tr><th>Item</th><th>What we use</th></tr><tr><td>The main file</td><td>Our own 4-bit (MXFP4) conversion of DeepSeek&rsquo;s October weights: 11 files, 501.8 GB, read from a fast drive as it runs</td></tr><tr><td>Smaller October file, deleted 14 December 2026</td><td>ISTA-DASLab&rsquo;s 2-bit compressed copy (GSQ-RCO IQ2_XXS) of the same weights: 248.84 GB by its makers&rsquo; count. The results from it on this page stand.</td></tr><tr><td>The machine</td><td>One RTX 5090 graphics card (32 GB) and system memory: the main file holds the whole card and about 130 GiB of memory while it runs, and needs 150 GB free</td></tr></table><p>Nothing else can run on the card beside it. We have not tried it on a smaller machine.</p>
         </div>
       </details>
       <details>
@@ -291,13 +293,13 @@ table.speeds td:nth-child(2){font-weight:700}
       <details>
         <summary>What is it, according to DeepSeek?</summary>
         <div class="in">
-          <p>A mixture-of-experts model (each word uses only a small part of it) that reads images and text and writes text. DeepSeek&rsquo;s page for V4.1 Flash gives it 552 billion parameters in its main body and lists 8B / 16B as active. It takes up to one million tokens.</p><p>The version we run is DeepSeek-V4.1-Flash-1017, which DeepSeek calls a minor update to DeepSeek-V4.1-Flash. DeepSeek posted it on Hugging Face on 17 October 2026.</p>
+          <p>A mixture-of-experts model (each word uses only a small part of it) that reads images and text and writes text. DeepSeek&rsquo;s page for V4.1 Flash gives it 552 billion parameters in its main body and lists 8B / 16B as active. It takes up to one million tokens.</p><p>The version this guide covers is DeepSeek-V4.1-Flash-1017, which DeepSeek calls a minor update to DeepSeek-V4.1-Flash. DeepSeek posted it on Hugging Face on 17 October 2026.</p>
         </div>
       </details>
       <details>
         <summary>Where can you use it, and what does it cost?</summary>
         <div class="in">
-          <p>Download it free from DeepSeek&rsquo;s page on Hugging Face, under the MIT license. DeepSeek&rsquo;s page says no ready chat template is included, though one has since been added to its files.</p><p>DeepSeek&rsquo;s own API serves this version under the model name deepseek-flash, with a one-million-token window and up to 384K tokens of output. Per million tokens, off-peak: $0.15 to read (uncached) and $0.6 to write. Peak rates are double.</p>
+          <p>Download it free from DeepSeek&rsquo;s page on Hugging Face, under the MIT license. DeepSeek&rsquo;s page says no ready chat template is included, though one has since been added to its files.</p><p>DeepSeek&rsquo;s own API served this version under the model name deepseek-flash when we checked on 21 November 2026, with a one-million-token window and up to 384K tokens of output. At that time, per million tokens, off-peak: $0.15 to read (uncached) and $0.6 to write. Peak rates were double.</p>
         </div>
       </details>
       <p class="checked">From DeepSeek&rsquo;s model pages on Hugging Face and its API pricing page, read 21 November 2026, and our own test records.</p>
@@ -307,6 +309,7 @@ table.speeds td:nth-child(2){font-weight:700}
       <h2>Read more</h2>
       <ul class="links">
         <li><a href="../../deepseek-v4-flash/"><div>DeepSeek V4 Flash on one desktop or two machines<span>Our field card for the earlier version, with a section on V4.1 Flash.</span></div></a></li>
+        <li><a href="../../deepseek-v4-1-flash-1214-home-test/"><div>DeepSeek V4.1 Flash 1214 on a 224 GB PC<span>Our later test of the December release, with six sets of tests.</span></div></a></li>
         <li><a href="../../mistral-large-4/"><div>Mistral Large 4 at home<span>Our study with the blind six-question check, where the 2-bit copy scored 15 of 18.</span></div></a></li>
         <li><a href="../../field-notes-2026-11/"><div>November field notes<span>Where short tests passed and the first full-size request ran out of memory.</span></div></a></li>
         <li><a href="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017"><div>DeepSeek-V4.1-Flash-1017 on Hugging Face<span>The maker&rsquo;s own page, license and download.</span></div></a></li>
