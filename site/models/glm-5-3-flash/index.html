@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GLM-5.3-Flash: slow local code reviews, needs lots of memory</title>
+<title>GLM-5.3-Flash: slow code reviews on a 224 GB PC</title>
 <meta name="description" content="How one independent lab uses Z.ai’s GLM-5.3-Flash: as the slow, careful reviewer of code on its own desktop. What it caught, where it slips, what it needs.">
 <link rel="canonical" href="https://graphometer.ai/models/glm-5-3-flash/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Graphometer">
-<meta property="og:title" content="GLM-5.3-Flash: slow local code reviews, needs lots of memory">
+<meta property="og:title" content="GLM-5.3-Flash: slow code reviews on a 224 GB PC">
 <meta property="og:description" content="How one independent lab uses Z.ai’s GLM-5.3-Flash: as the slow, careful reviewer of code on its own desktop. What it caught, where it slips, what it needs.">
 <meta property="og:url" content="https://graphometer.ai/models/glm-5-3-flash/">
 <meta property="article:author" content="Grant Williams">
@@ -161,7 +161,7 @@ table.speeds td:nth-child(2){font-weight:700}
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/models/glm-5-3-flash/#page","url":"https://graphometer.ai/models/glm-5-3-flash/","name":"GLM-5.3-Flash: slow local code reviews, needs lots of memory","dateModified":"2026-11-21","description":"How one independent lab uses Z.ai’s GLM-5.3-Flash: as the slow, careful reviewer of code on its own desktop. What it caught, where it slips, what it needs.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/models.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/models/glm-5-3-flash/#page","url":"https://graphometer.ai/models/glm-5-3-flash/","name":"GLM-5.3-Flash: slow code reviews on a 224 GB PC","dateModified":"2026-11-21","description":"How one independent lab uses Z.ai’s GLM-5.3-Flash: as the slow, careful reviewer of code on its own desktop. What it caught, where it slips, what it needs.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/models.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -215,16 +215,17 @@ table.speeds td:nth-child(2){font-weight:700}
     <div>
       <p class="label"><a href="../">Model guides</a> · Z.ai</p>
       <h1 itemprop="headline">GLM-5.3-Flash catches code faults on a PC, but slowly</h1>
-      <p class="standfirst">GLM-5.3-Flash runs on one desktop in our lab. Of the models we run locally, it has the best judgment on code, and it is slow. Here is what it caught and where it fell short.</p>
+      <p class="standfirst">We ran GLM-5.3-Flash on one desktop, a 224 GB PC with a 32 GB graphics card, to review code changes. It found serious faults that a larger hosted model had missed, but one large review took 39 minutes and it once called a high-severity problem fine.</p>
       <div class="short">
         <h2>In short</h2>
         <ul>
-          <li><strong>The best judge of code among the models we run locally.</strong> In our reviews of real code changes it stood out among the local models, and it found serious faults a larger hosted model had missed.</li>
+          <li><strong>It caught faults a hosted model missed.</strong> Reviewing one change to our small program for asking local models for second opinions, it found two serious defects that a larger hosted model had missed, in 33 minutes.</li>
           <li><strong>It took 13.5 times as long as the fastest.</strong> A review of a large change took more than half an hour, and our coding test took it 13.5 times as long as the fastest local model.</li>
           <li><strong>Download it, if you have the memory.</strong> Z.ai publishes it under the MIT license. The file we run is 137.4 GiB, and most of it sits in system memory beside one graphics card.</li>
         </ul>
       </div>
       <p class="speed"><strong>Writing speed: moderate.</strong> It wrote about 20 tokens a second (short replies on our desktop), so a 300-word answer takes about 20 seconds. That time is worked out from the writing speed, not timed. The local models in our speed table run from about 1 to about 224 tokens a second. <a href="../#speeds">Compare them all</a>.</p>
+      <p class="catch" id="correction-2026-12-18"><strong>Corrected 18 December 2026.</strong> Our own recheck found that we called GLM-5.3-Flash the best judge of code we run, and our tests support less than that. It had the best judgment of fault severity on one change among four local models, was credited with 5 of 8 known problems on one security change, the most of the four we tried, and found two serious defects a larger hosted model had missed on another. We now describe those results without ranking it against every model we run, and the other results on this page stand.</p>
       <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span>, who runs Graphometer · Facts checked 21 November 2026</p>
     </div>
 
