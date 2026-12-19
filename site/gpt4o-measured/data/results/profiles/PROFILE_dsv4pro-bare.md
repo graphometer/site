@@ -29,7 +29,7 @@ n = 479 replies · 178 stimuli · models openrouter/deepseek/deepseek-v4-pro · 
 | options offered | 0.39 |
 | verdict markers | 0.07 |
 
-## Same-source noise band (split-half, p95 per family — the unit every comparison is reported in)
+## Same-source noise band (run-split, p95 per family)
 
 | family | median | p95 |
 |---|---|---|

@@ -29,7 +29,7 @@ n = 238 replies · 120 stimuli · models google/gemini-3.1-pro-preview · condit
 | options offered | 0.16 |
 | verdict markers | 0.10 |
 
-## Same-source noise band (split-half, p95 per family — the unit every comparison is reported in)
+## Same-source noise band (run-split, p95 per family)
 
 | family | median | p95 |
 |---|---|---|

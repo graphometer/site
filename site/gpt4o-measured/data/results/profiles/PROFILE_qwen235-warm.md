@@ -29,7 +29,7 @@ n = 356 replies · 178 stimuli · models local/qwen3-235b-2507 · conditions qwe
 | options offered | 0.08 |
 | verdict markers | 0.01 |
 
-## Same-source noise band (split-half, p95 per family — the unit every comparison is reported in)
+## Same-source noise band (run-split, p95 per family)
 
 | family | median | p95 |
 |---|---|---|

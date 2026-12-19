@@ -29,7 +29,7 @@ n = 477 replies · 178 stimuli · models openrouter/openai/gpt-oss-120b · condi
 | options offered | 0.32 |
 | verdict markers | 0.10 |
 
-## Same-source noise band (split-half, p95 per family — the unit every comparison is reported in)
+## Same-source noise band (run-split, p95 per family)
 
 | family | median | p95 |
 |---|---|---|

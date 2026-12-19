@@ -29,7 +29,7 @@ n = 81 replies · 81 stimuli · models openai/gpt-4o-2024-11-20 · conditions gp
 | options offered | 0.07 |
 | verdict markers | 0.01 |
 
-## Same-source noise band (split-half, p95 per family — the unit every comparison is reported in)
+## Same-source noise band (run-split, p95 per family)
 
 | family | median | p95 |
 |---|---|---|

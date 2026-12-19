@@ -1,5 +1,10 @@
 # GPT-4o, measured against itself: data package
 
+> **Download corrected 19 December 2026.** We labelled 65 tables “split-half” in error.
+> Each table shows the run-split figures. We corrected the headings and replaced 563
+> invalid `NaN` entries in 18 JSON files with `null`. Both mean a value was unavailable.
+> No measured value or comparison changed.
+
 > Note, 21 November 2026: the page this file belongs to was rewritten in plain language on this date and its sections were reordered. Section numbers in this file refer to the page as it stood before. The figures and the files are unchanged.
 
 Everything behind the tables on **https://graphometer.ai/gpt4o-measured/**, as
@@ -32,14 +37,15 @@ below lists everything else that was changed or left out, and why.
    families multiplies the smallest by 7: 7/301 = 0.0233 is the floor. It
    means "not one of 300 shuffles reached the observed distance". The page
    never prints it as a p-value, and neither should you.
-2. **The profile markdown files mislabel the band.** `PROFILE_<cond>.md` heads
-   its noise-band table "split-half", but the numbers under that heading are
-   the run-split band, which is `band` in `profile_<cond>.json` and the unit
-   every ratio on the page is measured in. The split-half band is the wider
-   secondary one, `band_half` in the JSON. The JSON field names are right; the
-   markdown heading is wrong.
+2. **Two different ways of dividing the replies.** The tables in `PROFILE_*.md`
+   show the run-split results in `band`. This method splits repeated replies to
+   the same prompt into groups. The separate split-half results are in
+   `band_half`. For a comparison, use the anchor's run-split band calculated
+   on the shared prompts (`band_used`). The original reporting code in
+   `instrument/fp/report.py` still shows how the old heading was produced.
 3. **Eleven profiles have an empty noise band.** In those files every
-   `band.<family>.p95` reads `nan`. They are the conditions captured at one run
+   `band.<family>.p95` reads `null`. The nine with text reports show `nan`
+   there. These profiles have one run
    per prompt (the temperature-zero rows and the local Mistral Medium 3.5
    rows): a run-split band needs at least two runs of the same prompt to split.
    Those rows are still measured against the **anchor's** band, which is what
@@ -101,7 +107,7 @@ below lists everything else that was changed or left out, and why.
 | `results/comparisons.json`, `results/comparisons_scripts.json` | Every comparison against GPT-4o warm as JSON: `band_used` (the band recomputed on the shared prompts), `family_distance`, `band_units`, `candidate_band_units`, `p_holm`, `verdict_per_family`, `top_movers`, `n_common_stimuli`, `small_sample`, both truncation rates. | same | Every ratio on the page; the band table in section 03 |
 | `results/comparisons_sonnet46-warm.json`, `results/comparisons_scripts_sonnet46-warm.json`, `results/comparisons_gemini3flash-warm.json`, `results/comparisons_scripts_gemini3flash-warm.json` | The same for the two contrast anchors. | same | Section 07 |
 | `results/profiles/profile_<condition>.json` (121 files) | One profile per condition: `n`, `n_groups` (prompts), `runs_per_stimulus`, `truncation_rate`, `models`, `conditions`, `categories`, standardised `mean` and `sd` per feature, `band` (run-split, p95 and its Monte Carlo standard error), `band_half` (split-half), `by_category`, and `raw_means` in natural units. See "Redactions" for the `models` field, the pool labels and the per-prompt fields. | same | Section 02 (counts), section 03 (bands), section 04 (raw means) |
-| `results/profiles/PROFILE_<condition>.md` (65 files, one per one-shot condition; the conversation profiles have no markdown page) | Human-readable summary of each one-shot profile: raw means, the band table (see disagreement 2), pool breakdown, and the conversation checks for that model. | same | Section 04 |
+| `results/profiles/PROFILE_<condition>.md` (65 files, one per one-shot condition; the conversation profiles have no markdown page) | Human-readable summary of each one-shot profile: raw means, the run-split table (see note 2), pool breakdown, and the conversation checks for that model. | same | Section 04 |
 | `results/scripts_summary.json` | The behaviour panel: for every condition and every script, the share of runs passing each pattern check. 484 entries. | 2026-09-05 rebuild, `instrument/fp/scripts_eval.py` | Section 06 |
 | `results/scaler_anchor_v1.json` | The frozen robust scaler: `calibrated_on: gpt4o-nov-bare`, `n: 479`, per-feature `center` and `scale` for 131 features. Frozen once on 2026-09-03 and reused for every rebuild. | 2026-09-03 | Section 03 |
 | `capture/CAVEATS.json` | The per-row caveats as the project recorded them, byte-exact (see disagreements 4 and 5). | written 2026-09-04 to 05 during capture | Sections 02, 05, 08, 09 |
@@ -117,6 +123,11 @@ below lists everything else that was changed or left out, and why.
 | `tables/local_build_provenance.csv` | The local models as they ran: server, quantization or weights file, file size where our record gives one, parameter note, draft model, thinking switch, temperature. This is our own build record for the desktop, not a vendor document; it carries no host, path or serving key. | our build record as it stood for the 3 to 5 September 2026 runs | Section 02, the roster table |
 
 ## The schema you will actually read
+
+The exported JSON uses `null` for missing measurements. Leave those values out
+of arithmetic. Substituting zero would change the results. The historical
+analysis code worked with floating-point values, including `NaN`. Allow for
+`null` before formatting a missing value with that code.
 
 Each `results/comparisons*.json` file is a map from condition name to one
 comparison. The fields that carry the page:

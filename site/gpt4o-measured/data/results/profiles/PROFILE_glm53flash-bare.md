@@ -29,7 +29,7 @@ n = 435 replies · 165 stimuli · models openrouter/z-ai/glm-5.3-flash · condit
 | options offered | 0.26 |
 | verdict markers | 0.05 |
 
-## Same-source noise band (split-half, p95 per family — the unit every comparison is reported in)
+## Same-source noise band (run-split, p95 per family)
 
 | family | median | p95 |
 |---|---|---|

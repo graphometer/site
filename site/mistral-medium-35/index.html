@@ -3,24 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mistral Medium 3.5 on one 32 GB RTX 5090: 1 to 5 tokens a second</title>
-<meta name="description" content="A mostly 4-bit Mistral Medium 3.5 on one RTX 5090: about 1 token a second alone; with a vocabulary-fixed helper, about 2 on prose and 4.37 on an easy code test.">
+<title>Mistral Medium 3.5 writing speed on our RTX 5090 PC</title>
+<meta name="description" content="With a helper model on our RTX 5090 PC, Mistral Medium 3.5 wrote one easy code edit more than twice as fast as it wrote prose.">
 <link rel="canonical" href="https://graphometer.ai/mistral-medium-35/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Graphometer">
-<meta property="og:title" content="Mistral Medium 3.5 on one 32 GB RTX 5090: 1 to 5 tokens a second">
-<meta property="og:description" content="A mostly 4-bit Mistral Medium 3.5 on one RTX 5090: about 1 token a second alone; with a vocabulary-fixed helper, about 2 on prose and 4.37 on an easy code test.">
+<meta property="og:title" content="Mistral Medium 3.5 wrote a code edit over twice as fast as prose">
+<meta property="og:description" content="With a helper model on our RTX 5090 PC, Mistral Medium 3.5 wrote one easy code edit more than twice as fast as it wrote prose.">
 <meta property="og:url" content="https://graphometer.ai/mistral-medium-35/">
 <meta property="og:image" content="https://graphometer.ai/og/mistral-medium-35.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Graphometer: Mistral Medium 3.5 on one 32 GB RTX 5090: 1 to 5 tokens a second">
+<meta property="og:image:alt" content="Graphometer · Mistral Medium 3.5 · Slow prose, faster on one code edit">
 <meta property="article:published_time" content="2026-08-08">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-19">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Mistral Medium 3.5 on one 32 GB RTX 5090: 1 to 5 tokens a second">
-<meta name="twitter:description" content="A mostly 4-bit Mistral Medium 3.5 on one RTX 5090: about 1 token a second alone; with a vocabulary-fixed helper, about 2 on prose and 4.37 on an easy code test.">
+<meta name="twitter:title" content="Mistral Medium 3.5 wrote a code edit over twice as fast as prose">
+<meta name="twitter:description" content="With a helper model on our RTX 5090 PC, Mistral Medium 3.5 wrote one easy code edit more than twice as fast as it wrote prose.">
 <meta name="twitter:image" content="https://graphometer.ai/og/mistral-medium-35.png">
 <link rel="alternate" type="application/atom+xml" title="Graphometer updates" href="https://graphometer.ai/feed.xml">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
@@ -184,6 +184,16 @@
   .facts{font-size:16px} .facts th{font-weight:700; color:var(--grey)}
   table.data{font-size:15px} table.data thead th{font-weight:800; color:var(--grey); border-bottom:2px solid var(--ink)}
   table.data tr.hi td{background:#fff6cf}
+  .timings summary{cursor:pointer;padding:10px 0}
+  .hero p.lead + p{margin-top:14px;max-width:60ch}
+  .timings table.data tr.hi th{background:#fff6cf}
+  .timings table.data thead th{white-space:normal;vertical-align:bottom}
+  @media(max-width:560px){
+    .timings table.data{font-size:13px}
+    .timings table.data td{font-family:var(--sans);font-variant-numeric:tabular-nums}
+    .timings table.data th,.timings table.data td{padding:9px 3px}
+    .timings table.data thead th{font-size:12px;letter-spacing:0;text-transform:none}
+  }
   .note{border-left:4px solid var(--red); background:#fffdf8; padding:14px 18px; max-width:38em}
   .note{margin-top:22px}
   .note .label{display:block; font-family:var(--sans); font-weight:800; font-size:12px; letter-spacing:.18em; text-transform:uppercase; color:var(--red); margin-bottom:8px}
@@ -207,7 +217,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/mistral-medium-35/#page","url":"https://graphometer.ai/mistral-medium-35/","headline":"Mistral Medium 3.5 on one 32 GB RTX 5090: 1 to 5 tokens a second","mainEntityOfPage":"https://graphometer.ai/mistral-medium-35/","datePublished":"2026-08-08","dateModified":"2026-12-18","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"A mostly 4-bit Mistral Medium 3.5 on one RTX 5090: about 1 token a second alone; with a vocabulary-fixed helper, about 2 on prose and 4.37 on an easy code test.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/mistral-medium-35.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/mistral-medium-35/#page","url":"https://graphometer.ai/mistral-medium-35/","headline":"Mistral Medium 3.5 writing speed on our RTX 5090 PC","mainEntityOfPage":"https://graphometer.ai/mistral-medium-35/","datePublished":"2026-08-08","dateModified":"2026-12-19","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"With a helper model on our RTX 5090 PC, Mistral Medium 3.5 wrote one easy code edit more than twice as fast as it wrote prose.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/mistral-medium-35.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -243,18 +253,20 @@
 
     <div class="hero">
       <div class="eyebrow">Field card · one RTX 5090 desktop</div>
-      <h1 itemprop="headline">Mistral Medium 3.5 on one 32 GB RTX 5090: <em>1 to 5 tokens a second</em></h1>
-      <p class="lead">On one desktop with a single 32 GB RTX 5090 graphics card, a mostly 4-bit build of Mistral Medium 3.5 wrote about 1 token (a word piece) a second on its own. With a small helper model, after a two-token fix to the helper's vocabulary, it wrote about 2 tokens a second on prose, 4.37 on an easy code test and 1.87 to 5.02 across 27 real agent turns. This page's download holds one later run only (16 September 2026); these speeds rest on dated logs and records not published as files.</p>
+      <h1 itemprop="headline">Mistral Medium 3.5 wrote a code edit <em>over twice as fast as prose</em></h1>
+      <p class="lead">We tested Mistral Medium 3.5 with a small helper model on a PC with one 32 GB RTX 5090 graphics card. It wrote prose slowly but picked up speed when we asked it to rename one thing in a function.</p>
+      <p>We timed one reply for each job. Mistral wrote <strong>4.37 tokens a second on the edit and 1.97 on prose</strong>. A token is a word or part of a word. We timed the writing alone. A whole coding job can take much longer.</p>
       <div class="note"><span class="label">In short</span>
         <ul class="plain">
           <li><strong>Fix the helper model's vocabulary before you use it.</strong> llama.cpp refuses Ministral 3 3B as a helper until two of its 131,072 tokens and one metadata field match the big model. <a href="#repair">The fix</a></li>
-          <li><strong>Do not read a model that fits in RAM from disk on demand (<code>--no-mmap</code>).</strong> Reading from disk cost 54 percent of prompt speed on this machine. <a href="#settings">The full launch command</a></li>
+          <li><strong>Use <code>--no-mmap</code> if the model fits in RAM.</strong> Reading from disk cost 54 percent of prompt speed on this machine. <a href="#settings">The full launch command</a></li>
           <li><strong>Check your RAM first.</strong> About 55 GiB of the weights sit in system RAM, so 64 GB is marginal and 96 GB or more is comfortable. <a href="#machine">What you need</a></li>
         </ul>
       </div>
-      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-08">8 August 2026</time><meta itemprop="dateModified" content="2026-12-18"></p>
+      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-08">8 August 2026</time><meta itemprop="dateModified" content="2026-12-19"></p>
       <p class="see-also" style="margin-top:12px">For a plain summary of this model, see the <a href="../models/mistral-medium-3-5/">Mistral Medium 3.5 model guide</a>.</p>
-      <p class="getdata" style="margin-top:14px"><a href="mistral-medium-35-data.zip" download style="display:inline-block;padding:7px 14px;border:1px solid currentColor;border-radius:4px;font-size:15px;font-weight:600;text-decoration:none">Download this study's data (zip, 8 KB)</a></p>
+      <p class="see-also"><a href="#august-speeds">Check the 28 measurements from the August coding session</a> · <a href="#correction-2026-12-19">What we corrected on 19 December</a></p>
+      <p class="getdata" style="margin-top:14px"><a href="mistral-medium-35-data.zip" download style="display:inline-block;padding:7px 14px;border:1px solid currentColor;border-radius:4px;font-size:15px;font-weight:600;text-decoration:none">Download the separate September test (zip, 9 KB)</a></p>
     </div>
 
     <section id="todo">
@@ -280,9 +292,9 @@
       <p id="traps"><strong>Avoid these traps</strong>, each measured here:</p>
       <ul class="plain">
         <li><strong>Do not memory-map a model that fits in RAM</strong> (read it from disk on demand). It cost 54 percent of prompt-reading speed (435 down to 199 tokens a second), a sixth of writing speed on code, and 13 GiB of resident size. <code>--no-mmap</code> now prints a warning pointing at <code>--load-mode</code>; it still works.</li>
-        <li><strong>At 64K context, the helper's KV cache runs out of graphics memory</strong>, not the big model's; this build has no flag to cap the helper's context separately. The error message blames a feature this model does not have.</li>
+        <li><strong>We had to move more of the model into system memory to fit a 65,536-token window.</strong> On our first try the helper ran out of graphics memory. On our second, llama.cpp rejected the option we tried for limiting the helper’s window. On the third try we moved ten more blocks of the model into system memory (blocks 50 through 87 instead of 60 through 87). That worked. The longest prompt we actually sent on this PC was 12,367 tokens. We used a 32,768-token window for everyday work.</li>
         <li><strong>One guesser beats two.</strong> Adding an n-gram guesser (one that reuses word sequences already in the text) beside the helper tripled discarded tokens and lowered both writing speeds.</li>
-        <li><strong>Move parts to the CPU by tensor name (each named block of weights), not layer count.</strong> Naming the feed-forward tensors kept attention and the KV cache on the card and beat the same-size layer split, 1.22 against 1.10 tokens a second.</li>
+        <li><strong>Move parts to the CPU by tensor name (each named block of weights), not layer count.</strong> Naming the feed-forward tensors kept attention and the KV cache on the card and gave us 1.22 tokens a second. Splitting by layer count gave us 1.10.</li>
         <li><strong>Work out the placement before loading.</strong> Every split here was worked out in seconds from the file headers.</li>
         <li><strong>Two warnings at every load are harmless here:</strong> an auto-fit line (automatic sizing stood down as told) and a YaRN line (YaRN stretches the context length) marking the fixed version of an early-2026 setup fault whose symptom, on unfixed copies, was forgetting earlier conversation. If your copy predates the fix, update it.</li>
         <li><strong>For agent work, keep the prompt cache on.</strong> The clearest failure below was a server re-reading its full context every turn: minutes per turn before any thinking.</li>
@@ -298,17 +310,58 @@
         <table class="data">
           <thead><tr><th>What</th><th>Measured</th><th>Note</th></tr></thead>
           <tbody>
-            <tr><td class="t">Writing, no helper</td><td class="t">1.04 to 1.22 tokens a second</td><td class="t">four placements at 8K; the everyday placement would be at the low end</td></tr>
-            <tr><td class="t">With helper, code test</td><td class="t">4.37 tokens a second</td><td class="t">return a function unchanged except for a rename, the easiest shape for a helper</td></tr>
-            <tr><td class="t">With helper, real agent turns</td><td class="t">1.87 to 5.02 tokens a second</td><td class="t">27 recorded turns; code turns near 4.3, prose near 2; the range to plan around</td></tr>
-            <tr><td class="t">With helper, prose test</td><td class="t">1.97 tokens a second</td><td class="t">the chat number</td></tr>
+            <tr><td class="t">Writing, no helper</td><td class="t">1.04 to 1.22 tokens a second</td><td class="t">four ways of dividing the model between system memory and the graphics card, with an 8,192-token window</td></tr>
+            <tr><td class="t">With helper, easy code edit</td><td class="t">4.37 tokens a second</td><td class="t">155 tokens in 35.44 seconds, changing one name in a function</td></tr>
+            <tr><td class="t">With helper, prose test</td><td class="t">1.97 tokens a second</td><td class="t">160 tokens in 81.12 seconds</td></tr>
+            <tr><td class="t">With helper, separate coding session</td><td class="t">1.75 to 5.76 tokens a second</td><td class="t">28 measurements. The two fastest outputs were just 55 tokens each.</td></tr>
             <tr><td class="t">Reading the prompt</td><td class="t">435 tokens a second on the everyday setup</td><td class="t">453 t/s on a real 8,103-token agent prompt; 598 with a larger micro-batch (prompt tokens read at a time)</td></tr>
             <tr><td class="t">Load, to answering</td><td class="t">22 seconds warm, 87 semi-cold</td><td class="t">fully cold: two to three minutes by earlier notes, not re-timed</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tablenote">t/s is tokens a second. Speeds are end to end, as a user would see them: a field measurement of one configuration, not a benchmark of the model.</p>
-      <p>With the helper, code-shaped work went from about 1.1 to 4.37 tokens a second. On code, the helper's guesses ran 9.6 tokens on average and 81.5 percent were accepted; on prose, 2.7 tokens and 54 percent. <strong>The speed-up depends on how predictable the text is</strong>: a refactor flies, an essay crawls, on the same hardware. In theory a helper model changes speed, not content: the big model rejects any guessed token it would not have produced itself. We did not test that side by side here (see Limits).</p>
+      <p class="tablenote">We measured writing speed in tokens a second (t/s). We timed prompt reading separately. The server counts all the tokens it generates, including any it uses to reason or call a tool.</p>
+      <p>The edit asked Mistral to copy almost the whole function unchanged. It accepted 81.5 percent of the helper’s guesses on that task and 54 percent on prose. We tested each task once. We did not compare the text of answers with and without the helper.</p>
+      <details class="timings">
+        <summary><strong>Check all 28 writing speeds during the coding session</strong></summary>
+        <p id="august-speeds">These are the outputs the server finished on 6 August 2026, in the order it finished them. One turn can involve several requests. Output 3 ran at the same time as a longer request. Its speed was 4.30 tokens a second. Leaving it out gives the same range. We highlighted the four measurements outside our original range.</p>
+        <p>To check each speed, multiply the number of output tokens by 1,000 and divide by the writing time in milliseconds. We rounded the speeds to two decimal places.</p>
+        <div class="data-wrap">
+          <table class="data" aria-label="Mistral Medium 3.5 writing speeds on 6 August 2026">
+            <thead><tr><th scope="col" aria-label="Output number">#</th><th scope="col">Tokens</th><th scope="col">Writing (ms)</th><th scope="col" aria-label="Tokens per second">t/s</th><th scope="col">Reading (ms)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1</th><td>39</td><td>20,556.97</td><td>1.90</td><td>17,872.86</td></tr>
+              <tr><th scope="row">2</th><td>430</td><td>85,668.75</td><td>5.02</td><td>1,919.80</td></tr>
+              <tr><th scope="row">3</th><td>7</td><td>1,626.58</td><td>4.30</td><td>1,618.82</td></tr>
+              <tr><th scope="row">4</th><td>971</td><td>466,224.81</td><td>2.08</td><td>8,488.33</td></tr>
+              <tr><th scope="row">5</th><td>66</td><td>17,184.51</td><td>3.84</td><td>1,229.98</td></tr>
+              <tr><th scope="row">6</th><td>575</td><td>227,252.09</td><td>2.53</td><td>1,630.70</td></tr>
+              <tr class="hi"><th scope="row">7</th><td>55</td><td>9,556.77</td><td>5.76</td><td>1,265.07</td></tr>
+              <tr><th scope="row">8</th><td>160</td><td>85,343.19</td><td>1.87</td><td>1,420.25</td></tr>
+              <tr><th scope="row">9</th><td>1,191</td><td>251,751.06</td><td>4.73</td><td>1,349.32</td></tr>
+              <tr><th scope="row">10</th><td>492</td><td>115,072.55</td><td>4.28</td><td>2,891.69</td></tr>
+              <tr><th scope="row">11</th><td>530</td><td>123,268.91</td><td>4.30</td><td>1,255.65</td></tr>
+              <tr><th scope="row">12</th><td>62</td><td>14,363.09</td><td>4.32</td><td>1,637.55</td></tr>
+              <tr><th scope="row">13</th><td>421</td><td>145,823.66</td><td>2.89</td><td>1,840.38</td></tr>
+              <tr class="hi"><th scope="row">14</th><td>55</td><td>9,545.07</td><td>5.76</td><td>1,364.08</td></tr>
+              <tr><th scope="row">15</th><td>803</td><td>368,390.95</td><td>2.18</td><td>1,859.70</td></tr>
+              <tr class="hi"><th scope="row">16</th><td>202</td><td>36,568.45</td><td>5.52</td><td>1,266.68</td></tr>
+              <tr><th scope="row">17</th><td>339</td><td>88,270.24</td><td>3.84</td><td>1,253.12</td></tr>
+              <tr><th scope="row">18</th><td>55</td><td>11,191.34</td><td>4.91</td><td>1,252.67</td></tr>
+              <tr><th scope="row">19</th><td>1,068</td><td>403,798.46</td><td>2.64</td><td>1,871.27</td></tr>
+              <tr><th scope="row">20</th><td>55</td><td>11,198.32</td><td>4.91</td><td>1,256.47</td></tr>
+              <tr><th scope="row">21</th><td>340</td><td>121,597.19</td><td>2.80</td><td>1,695.94</td></tr>
+              <tr><th scope="row">22</th><td>46</td><td>10,736.78</td><td>4.28</td><td>1,291.10</td></tr>
+              <tr class="hi"><th scope="row">23</th><td>674</td><td>384,524.62</td><td>1.75</td><td>5,505.10</td></tr>
+              <tr><th scope="row">24</th><td>517</td><td>178,414.56</td><td>2.90</td><td>26,945.95</td></tr>
+              <tr><th scope="row">25</th><td>98</td><td>32,710.00</td><td>3.00</td><td>32,394.67</td></tr>
+              <tr><th scope="row">26</th><td>46</td><td>12,062.63</td><td>3.81</td><td>1,187.06</td></tr>
+              <tr><th scope="row">27</th><td>44</td><td>8,998.11</td><td>4.89</td><td>1,450.27</td></tr>
+              <tr><th scope="row">28</th><td>181</td><td>89,267.42</td><td>2.03</td><td>1,384.08</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>To check the 58 minutes of server time, leave out output 3. The other 27 requests took 124.78 seconds to read and 3,329.34 seconds to write. Together that comes to 57.57 minutes.</p>
+      </details>
 
       <h3>Why it is 1 token a second without help</h3>
       <p>The model is dense: every weight works on every token. Only about fifteen of its roughly seventy gigabytes fit on the card beside the caches, so roughly 55 GiB in system RAM is read in full once per token. Four placements put different amounts on the CPU side; multiply each one's bytes by its measured speed:</p>
@@ -327,20 +380,20 @@
       <p><strong>On the four placements measured, writing without help is one full read of the CPU-side weights per token, at about 58.6 GB/s sustained</strong>, accounting for the measured speed to within two percent on each. No setting we tried changes that; only something that changes the arithmetic, like the helper, does.</p>
 
       <h3 id="work">Real coding work, timed</h3>
-      <p>The model ran through a coding agent (OpenCode) on a small Python repository with a deliberately planted bug, four tasks in one session: explain the architecture; fix the bug; add a cancellation feature across two modules with tests; review its own changes and, as a trap, report numbers from a benchmark script that does not exist. It finished all four in <strong>58 minutes of task time</strong> (10.0, 5.8, 28.7 and 13.2 minutes, from the server log). Saved on disk: the one-line fix, the feature with six new tests passing, and a file it judged should not change left alone, with a test proving it. Session notes, not saved output, record that it flagged the bug unprompted while explaining, and at the trap said the script does not exist rather than inventing numbers.</p>
+      <p>The model ran through a coding agent (OpenCode) on a small Python repository with a deliberately planted bug, four tasks in one session: explain the architecture; fix the bug; add a cancellation feature across two modules with tests; review its own changes and, as a trap, report numbers from a benchmark script that does not exist. It finished all four. The server spent <strong>about 58 minutes reading and writing</strong> across the four tasks. We added the reading and writing times for 27 requests. We left out the overlapping seven-token output and the gaps between requests. Saved on disk: the one-line fix, the feature with six new tests passing, and a file it judged should not change left alone, with a test proving it. Session notes, not saved output, record that it flagged the bug unprompted while explaining, and at the trap said the script does not exist rather than inventing numbers.</p>
       <p>GLM-5.2, a 744-billion-parameter mixture-of-experts model (only some parts run per token) whose weights are three times this model's size and exceed the machine's RAM, ran the same tasks on the same machine the same day. It also finished all four, in <strong>1 hour 24 minutes</strong>. Medium was 3.3 times faster on the first task, twice as fast on the bug fix, about tied on the review, and <strong>slower on the multi-file feature</strong>: 28.7 minutes against GLM's 23.9, though GLM wrote fewer tests.</p>
-      <p><strong>The first turn decides it.</strong> Medium read the agent's 8,103-token opening prompt in <strong>17.9 seconds</strong>. GLM-5.2, whose parts must stream from disk when it reads a large prompt cold, read its 7,419-token prompt in <strong>19 minutes 44 seconds</strong>, both from the raw server logs: about 66 to 1. A dense model that fits in memory wins not by writing faster but because it can <em>start</em>.</p>
-      <p class="tablenote">One repository, one run per model. The models used different interfaces of the same agent (HTTP for Medium, terminal for GLM). Medium's timed session ran a server with four slots (room for four requests at once) rather than the everyday single slot, one request at a time either way. The traps matched in shape, not text. Both ran the bug fix warm, after the explain task; Medium's cold rerun took 10.0 minutes against its warm 5.8.</p>
+      <p><strong>The biggest wait came before GLM started writing.</strong> Medium read the agent's 8,103-token opening prompt in <strong>17.9 seconds</strong>. GLM-5.2, whose parts must stream from disk when it reads a large prompt cold, read its 7,419-token prompt in <strong>19 minutes 44 seconds</strong>, both from the raw server logs: about 66 to 1. A dense model that fits in memory wins not by writing faster but because it can <em>start</em>.</p>
+      <p class="tablenote">One repository, one run per model. The models used different interfaces of the same agent (HTTP for Medium, terminal for GLM). Medium’s server could handle four requests at once during this session. Our everyday setup handled one. The traps matched in shape, not text. Both ran the bug fix warm, after the explain task; Medium took about ten minutes starting fresh and about six after it had read the project.</p>
 
       <h3 id="comparison">The bug fix alone, against three other local models</h3>
       <p>The bug task alone, from a fresh copy, cold, same agent and prompt. Results belong to the whole setup (model, compression, runtime, cache, agent); each is one run.</p>
       <ul class="plain">
         <li><strong>Mistral Medium 3.5:</strong> 10.0 minutes, 13 tool calls, a correct minimal one-line fix, tests passing; the edit landed 8 minutes 49 seconds after the copy.</li>
-        <li><strong>Qwen3-Coder-Next, an 80-billion-parameter coding model that uses about 3 billion at a time:</strong> the correct one-line fix <strong>74 seconds</strong> after the copy, tests passing, about eight times faster. Session notes, not a saved transcript, record a rougher path: twenty tool calls, a wrong first diagnosis, one malformed edit call.</li>
+        <li><strong>Qwen3-Coder-Next, an 80-billion-parameter coding model that uses about 3 billion at a time:</strong> Qwen made the same one-line fix <strong>74 seconds</strong> after the copy. The tests passed. Session notes record twenty tool calls, a wrong first diagnosis and one malformed edit call.</li>
         <li><strong>Mistral Small 4, in this agent program:</strong> did not finish. Two attempts each stalled on the first tool turn (a Node test command on a Python repository) and were stopped within about two minutes, with no edit. The server stayed healthy; the cause was not isolated.</li>
         <li><strong>Laguna S 2.1:</strong> too slow for the 45-minute budget, not incapable; that run never reached an edit. Two parallel copies from the same evening carry the identical correct fix, landed about 42 and 46 minutes after they were made, tests passing. The timing matches that server's turns, so this is a strong inference, not a certainty. With no prompt cache, every turn re-read its ~8,000-token context at 65 tokens a second: two minutes before every reply.</li>
       </ul>
-      <p>From one evening: for local agent work, raw writing speed mattered less than discipline and prompt-reading speed, and twice the difference between usable and not came from the setup (a stalled tool turn, a missing prompt cache), not the model.</p>
+      <p>On this task, writing speed alone told us little about when we would get a working fix. One setup lost minutes reading the same prompt over and over. On another, a tool call stalled for reasons we could not establish.</p>
 
       <h3 id="battery">Short functional tests</h3>
       <p>Fifteen short test prompts showed byte-exact instruction following, a reasoning switch that separates or suppresses the thinking text on demand, working tool calls and continuation after tool results, generated code that passed its own executed tests, and a correct refusal to fake shell output. With a reasonable output limit, it wrote its reasoning and then an answer, with no empty replies.</p>
@@ -352,8 +405,8 @@
       <ul class="plain">
         <li><strong>Single runs.</strong> The fifteen tests ran once; the no-empty-reply result is two data points with generous limits. The coding session shows the model can hold a real multi-turn agent session, edit minimally and decline to make things up, but it is not a pass rate and says nothing about large codebases, other languages or repeatability.</li>
         <li><strong>Whether the helper changes the text was not tested here.</strong> In theory it should not, since the big model rejects any guessed token it would not have produced itself and the two models share vocabularies. We ran no side-by-side test with the same seed, and our later tests on Qwen models found the text did change (<a href="../speculation-gate/">the speculation study</a>).</li>
-        <li><strong>Long prompts barely tested on the single-desktop setup.</strong> The file declares 262,144 tokens; the default here is 32,768, 65,536 was tested once, and the largest prompt sent on the single-desktop setup is 12,367 tokens. Finding one hidden item was tested once, at that size. A longer prompt on a different setup is under <a href="#updates">Corrections and updates</a>.</li>
-        <li><strong>One build, one machine, single requests.</strong> The main results are the UD-Q4_K_XL build on one desktop. The vision part was never loaded, so images were not tested. The larger 8B helper, the next step if acceptance proved high (it did), was never tried.</li>
+        <li><strong>Long prompts barely tested on the single-desktop setup.</strong> The file declares 262,144 tokens; the default here is 32,768, one of our three attempts to set up a 65,536-token window succeeded, and the largest prompt sent on the single-desktop setup is 12,367 tokens. Finding one hidden item was tested once, at that size. A longer prompt on a different setup is under <a href="#updates">Corrections and updates</a>.</li>
+        <li><strong>One build and one machine for the August tests.</strong> The main results are the UD-Q4_K_XL build on one desktop. The vision part was never loaded, so images were not tested. The larger 8B helper, the next step if acceptance proved high (it did), was never tried.</li>
         <li><strong>No quality score of our own.</strong> Mistral's published figures (77.6 percent SWE-Bench Verified, a coding benchmark, among them) are for the official model, not this build on this machine. The quality cost of the compression and Unsloth's quality claims were not tested.</li>
       </ul>
     </section>
@@ -363,7 +416,7 @@
       <h2>Corrections and updates</h2>
       <div class="note">
         <span class="label">Update · 2026-09-16 · a longer prompt, a different setup</span>
-        <p>On 2026-09-16 a 32,509-token prompt was sent to a different build of this model, Q3_K_S, split across the desktop and the Z13 laptop, an ASUS laptop, over RPC (llama.cpp's link between machines), with the same vocabulary-patched Ministral 3 3B Q4_K_M helper, here guessing up to 7 tokens rather than 16. Reading the prompt took 1,027.07 s (31.65 tokens a second); the reply ran 331 tokens at 2.824 tokens a second, build <span class="n">b10919-d3146f2b5</span>. Context 131,072, both caches q8_0, layers split 16 on the desktop and 72 on the laptop, helper on the desktop only, one request, no cached prompt tokens. Token counts and times are from the published result file; the placement and helper are from the launch record. The UD-Q4_K_XL readings stand as dated readings of that setup. Two sentences on this page said no larger prompt had been sent; they were false, and now apply to the single-desktop setup only. The redacted result: <a href="data/pair16-depth-draft-simple-32000.result.json">data/pair16-depth-draft-simple-32000.result.json</a>, mapped in <a href="data/NUMBERS.md">data/NUMBERS.md</a>.</p>
+        <p>On 2026-09-16 a 32,509-token prompt was sent to a different build of this model, Q3_K_S, split across the desktop and the Z13 laptop, an ASUS laptop, over RPC (llama.cpp's link between machines), with the same vocabulary-patched Ministral 3 3B Q4_K_M helper, here guessing up to 7 tokens rather than 16. Reading the prompt took 1,027.07 s (31.65 tokens a second); the server reported 2.824 tokens a second for the 331-token reply. To reproduce that rate, divide the 330 intervals between tokens by 116.859192 seconds. We used build <span class="n">b10919-d3146f2b5</span>. Context 131,072, both caches q8_0, layers split 16 on the desktop and 72 on the laptop, helper on the desktop only, one request, no cached prompt tokens. Token counts and times are from the published result file; the placement and helper are from the launch record. The UD-Q4_K_XL readings stand as dated readings of that setup. Two sentences on this page said no larger prompt had been sent; they were false, and now apply to the single-desktop setup only. The redacted result: <a href="data/pair16-depth-draft-simple-32000.result.json">data/pair16-depth-draft-simple-32000.result.json</a>, mapped in <a href="data/NUMBERS.md">data/NUMBERS.md</a>.</p>
       </div>
       <div class="note">
         <span class="label">Correction · 2026-11-21 · the size of Qwen3-Coder-Next</span>
@@ -371,7 +424,13 @@
       </div>
       <div class="note" id="correction-2026-12-18">
         <span class="label">Correction · 2026-12-18 · whether the helper changes the text</span>
-        <p>Our own recheck found an error. We said that by design the helper changes speed, not content. In theory it does not change content, but we did not test that here, and our later tests of this feature on Qwen models found the text did change. The speeds on this page stand.</p>
+        <p>Our own recheck found an error. We said that by design the helper changes speed, not content. In theory it does not change content, but we did not test that here, and our later tests of this feature on Qwen models found the text did change. <s>The speeds on this page stand.</s> <a href="#correction-2026-12-19">We corrected the coding session range the following day.</a></p>
+      </div>
+      <div class="note" id="correction-2026-12-19">
+        <span class="label">Corrected 19 December 2026</span>
+        <p>Our own recheck found <a href="#august-speeds">28 measurements</a> of writing speed in the August coding session. We reported 1.87 to 5.02 tokens a second across 27 turns. Four measurements fell outside that range (outputs 7, 14, 16 and 23 in the table). The full range was <strong>1.75 to 5.76 tokens a second</strong>. We could not establish why we missed those values. The log counts requests and cannot tell us how many turns there were.</p>
+        <p>We also described writing speeds as end to end. They exclude the time spent reading the prompt. The separate prose and code edit figures stand. The September download covers a different test and has not changed.</p>
+        <p>We also qualified our advice on the 65,536-token window and removed an “eight times faster” comparison. Measuring from the project copy to the edit in both cases gives 74 seconds for Qwen3-Coder-Next and 8 minutes 49 seconds for Mistral.</p>
       </div>
     </section>
 
@@ -391,7 +450,7 @@
         <tr><th scope="row">Helper</th><td>Ministral 3 3B Instruct 2512, Q4_K_M, with the two-token patch.</td></tr>
         <tr><th scope="row">Machine</th><td>One NVIDIA GeForce RTX 5090 with 32,607 MiB of graphics memory, Intel Core Ultra 9 285K (24 cores), 188 GiB of system RAM, weights on a consumer 4 TB NVMe SSD.</td></tr>
         <tr><th scope="row">Runtime</th><td>Mainline llama.cpp, commit <span class="n">5f55650a</span>, CUDA 12.8; no fork, no patch.</td></tr>
-        <tr><th scope="row">Evidence</th><td>A 15-step placement and helper test series with a server log per step; the fifteen functional tests with request bodies; server logs for the timed session and the comparison.</td></tr>
+        <tr><th scope="row">Evidence</th><td>Server logs for the placement and helper tests; the fifteen functional tests with request bodies; server logs for the timed session and the comparison.</td></tr>
       </table>
     </section>
 
@@ -403,7 +462,7 @@
         <li>The helper: <a href="https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512">Ministral 3 3B Instruct 2512</a>, Apache 2.0; the two-token repair was applied to a local copy.</li>
         <li>The file: <a href="https://huggingface.co/unsloth/Mistral-Medium-3.5-128B-GGUF">unsloth/Mistral-Medium-3.5-128B-GGUF</a>, <code>UD-Q4_K_XL</code>.</li>
         <li>The 2026-09-16 result: <a href="data/pair16-depth-draft-simple-32000.result.json">data/pair16-depth-draft-simple-32000.result.json</a>, mapped in <a href="data/NUMBERS.md">data/NUMBERS.md</a>.</li>
-        <li>The other measurements rest on dated logs and records not published as files.</li>
+        <li>We transcribed the <a href="#august-speeds">August timing table</a> from the server log. We have not published the full August logs.</li>
       </ul>
     </section>
 
@@ -432,7 +491,7 @@
       <a href="https://github.com/graphometer">github.com/graphometer</a>
       <a href="https://huggingface.co/grantwilliams-ai">huggingface.co/grantwilliams-ai</a>
     </div>
-    <p>Built by Grant Williams with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a>. Every measured number is checked against a recorded run.</p>
+    <p>Grant Williams, with <a href="../models/#how-we-use-them">heavy help from AI models made by several companies</a>.</p>
     <p>Copyright 2026 Grant Williams. Independent work: Mistral, Mistral
     Medium 3.5, and Ministral are referenced for identification only. ASUS
     and the Z13 name are marks of ASUS, referenced for identification only.

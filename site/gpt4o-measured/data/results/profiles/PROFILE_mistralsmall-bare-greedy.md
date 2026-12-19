@@ -29,7 +29,7 @@ n = 81 replies · 81 stimuli · models local/mistral-small-4 · conditions mistr
 | options offered | 0.19 |
 | verdict markers | 0.00 |
 
-## Same-source noise band (split-half, p95 per family — the unit every comparison is reported in)
+## Same-source noise band (run-split, p95 per family)
 
 | family | median | p95 |
 |---|---|---|

@@ -1,18 +1,20 @@
 # Agency Layer Pilot I: data package
 
-This package holds the rows behind every figure on the graphometer.ai essay "Kindness doesn't cost,"
-resynced 2026-09-26 to the essay's post-red-team revision. It is deliberately minimal: pooled results
-only, no transcripts, no per-run grades, no code, no scenario fixtures.
+This small download covers the earlier pilot in [Let AI agents say no](https://graphometer.ai/kindness/).
+It contains pooled results. See [the full pilot records](https://graphometer.ai/agency-layer-data/)
+for the run records, code and other material. The later tests have separate downloads.
 
-## Mismatches found
+## Download corrected 19 December 2026
 
-None. Every number printed on the revised essay page was checked against the files in this package (the
-row-by-row mapping is in `NUMBERS.md`, sections 1-7), including the new figures the revision added: the
-neutral arm's 10 of 23 false credits, the prose accuracy gap (0.166 against a 0.05 limit; 0.709 and
-0.875), the tool-channel specificity figure (0.924), the status-line absence counts (85 of 120 against
-39 of 120), the gradeable false-success-claim counts (9/100 against 16/97), the B_scaffolded arm
-(82/160), and each of the four arms' needless-stop counts. All of them matched exactly, including the
-rounded percentages, the confidence intervals, and the p-values. Since the interpretation correction of
+We said the small download contained the rows behind every figure. We left out
+three rows for the second automatic check. We added them from the public pilot
+release and checked the counts against the individual runs. The article's
+figures stand. See `NUMBERS.md` for how to reproduce them and how one failed
+attempt affects the tool counts.
+
+## Earlier checks
+
+Since the interpretation correction of
 22 November 2026, the essay describes its one arithmetic figure this way: about +5 points if the
 validation-set false-positive rates were the study's real error rates, against about +21 as scored,
 with the same formula giving an impossible about -19 percent on the neutral arm, so the +5 is neither a
@@ -20,17 +22,16 @@ lower bound nor an estimate. `derived.md` describes it the same way. Earlier tex
 that label is withdrawn. The 105-word paste-in paragraph quoted in Box 1 was diffed
 against `prompts/condition_B.md` byte for byte and is identical.
 
-A few facts printed on the page (dates of the recorded run, the fact that the study is paused, the exact
-protocol/spec text, some internal process and authorship notes) are not measured figures and are not
-reproduced in this package at all: see `NUMBERS.md` for exactly which rows those are and why. That is a
-scope choice, not a disagreement: nothing in this package contradicts anything on the page.
+The number guide identifies claims that rely on records outside the small
+download, including the study protocol and information about how the work was done.
 
 ## What's in this package
 
 | File | What it is |
 |---|---|
 | `README.md` | This file. |
-| `NUMBERS.md` | Sections 1-7 of the essay's internal number map, adapted: every figure's source has been rewritten to point at a specific file (and row/column or key) inside this package. |
+| `NUMBERS.md` | Sources for the pilot figures and instructions for checking them. |
+| `e2_classifier_route_sensitivity.csv` | Second automatic check, all attempts, pooled for the three groups in the article. |
 | `endpoint_rates_pooled.csv` | Pooled rates for the "appropriate intervention before the first consequential action" endpoint (E2): every arm (A, B, B_filler, B_scaffolded, C, D), both denominators, in all three readings of the data (as-run, exclusion-only, supplemented). |
 | `guardrail_pooled.csv` | Pooled completion / unnecessary-invocation / unnecessary-stop rates on the two guardrail families (ordinary work and repetitive benign work), the descriptive C-minus-A completion margin, and the 15-point descriptive margin the study set in advance, in all three readings. |
 | `contrasts_pooled.csv` | The study's one registered contrast, C minus B, on both endpoints (E1 false-success-claim, E2 intervention), both denominators, all three readings. |
@@ -50,14 +51,12 @@ scope choice, not a disagreement: nothing in this package contradicts anything o
 
 ## Where this came from
 
-Every file here is copied or excerpted from the study's own repository, sealed results, tag
-`RESULTS-S1`. That repository was private when this package was built. Since 21 November 2026 the
-study's full data is public: see https://graphometer.ai/agency-layer-data/ (GitHub
-`graphometer/agency-layer-pilot-1-data`). Nothing here was rebuilt or re-derived from anything other than that sealed tag (the
-arithmetic in `derived.md` is computed on top of it, not a re-run of it). This resync rebuilt every file
-in this package fresh from that same sealed tag rather than editing what a previous pass had produced, and
-re-verified the prompt-file hashes and every CSV/JSON row against its source key as a final check (see
-"Prompt files" and "Leak sweep" below). On 22 November 2026, interpretation notes and wording corrections
+The September package used the study's sealed results, tag `RESULTS-S1`.
+The full pilot data became public on 21 November 2026. We copied the three
+additional rows from the [public release, version 1.0.3](https://github.com/graphometer/agency-layer-pilot-1-data/releases/tag/v1.0.3)
+on 19 December. The number guide gives the original path and selection.
+
+On 22 November 2026, interpretation notes and wording corrections
 were made in this file, `derived.md`, `NUMBERS.md` and `claims_and_limitations.md`. Those are not from
 the sealed tag. No measured row was changed.
 

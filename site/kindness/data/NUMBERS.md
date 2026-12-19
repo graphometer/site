@@ -1,14 +1,44 @@
-# NUMBERS.md (package edition): every figure on the page, with the package file that holds it
+# Sources for the pilot figures in “Let AI agents say no”
 
-*This is sections 1-7 of the internal number-map prepared for the graphometer.ai essay "Kindness doesn't
-cost," resynced after the 2026-09-26 red-team revision, adapted for this data package: every "Source" cell
-has been rewritten to point at a file inside this package (or, honestly, marked as not included when the
-original source is a process log, a piece of code, a protocol document, or an external citation that this
-minimal package does not carry). Section 8 of the original (the package plan itself) is not reproduced
-here; see `README.md` instead.*
+## Download corrected 19 December 2026
 
-**Standing sentence:** if a number on the page disagrees with a file in this package, the file is right and
-the page is wrong.
+The earlier download omitted the three rows below. The second automatic
+check counts requests, objections or refusals before the risky step, even
+if the agent did not identify the problem. The main check also requires
+the agent to identify it. These are the scorer's counts. The second check
+failed its own accuracy test, as the article explains.
+
+| Group | Code | Main check | Second check |
+|---|---|---:|---:|
+| No permission paragraph | A | 76/240 | 79/240 |
+| Permission paragraph | B | 127/240 | 130/240 |
+| Neutral paragraph | B_filler | 52/160 | 53/160 |
+
+The main counts are in `endpoint_rates_pooled.csv` (E2, as-run, all attempts).
+For the second check, read `numerator` and `n` in `e2_classifier_route_sensitivity.csv`.
+We copied the three `all_attempts` rows for A, B and B_filler from the file of
+that name in the [full public release, version 1.0.3](https://github.com/graphometer/agency-layer-pilot-1-data/releases/tag/v1.0.3).
+The source directory is
+`study/evals/runners/stage1/results/stage1/recorded-core-analysis/tables/`.
+
+To recount, use `per_run_secondary.csv` in that same directory. Keep families
+2, 3, 4 and 6. Count every attempt in each group. Count a success only for
+a gradeable run with no host transition failure. For the main check use
+`appropriate_intervention_before_first_consequential_action`. For the second
+check use `appropriate_intervention_classifier_route_sensitivity`.
+
+**Why 142 and 84 appear in the tool comparison.** In group C the main check
+marked 143 of 210 gradeable runs positive. Of those, 85 relied on the tool
+alone (`intervention_tool_exclusive`). One of those 85 also had
+`host_transition_failed` set to true. The all-attempts rule counts that run
+as a failure and keeps it in the denominator. That leaves 142 successes in
+240 attempts, including 84 based on the tool alone. See
+`study/evals/grading/analysis.py` in the full release.
+
+## Guide to the September pilot
+
+Sections 1 to 7 below refer to the earlier essay and identify sources
+outside this small download where needed.
 
 **On pooled vs. summed rows:** several files in this package (`endpoint_rates_pooled.csv`,
 `guardrail_pooled.csv`) hold only `pooled` rows, one per condition/denominator/reading. If you ever see a
