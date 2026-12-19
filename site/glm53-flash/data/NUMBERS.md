@@ -136,8 +136,8 @@ Each letter reused the cached document from the paired read at that target depth
 | 9.04 t/s | Same letter decode | `full-window.jsonl`, row 18 `decode_tps` |
 | 0 visible words | Same letter result | `full-window.jsonl`, row 18 `answer_words` |
 | about 10 t/s | Description of successful 26 September decode rates | `full-window.jsonl`, successful decode rows spanning 8.88 to 10.23 t/s |
-| 40 prompts | Separate shipped-setting check | `shipped-profile-stress.json`, `prompts` |
-| 36 empty answers | Same shipped-setting check | `shipped-profile-stress.json`, `empty_answers` |
+| 40 tests, two replies per test | Separate shipped-setting check | `shipped-profile-stress.json`, `trials` and `replies_per_trial` |
+| 36 tests with at least one blank reply, four with text in both | Same check, 40 minus 36 gives four | `shipped-profile-stress.json`, `trials_with_blank_reply`. The old `empty_answers` field counts tests. See README for the program and individual rows. |
 | 0 crashes | Same shipped-setting check | `shipped-profile-stress.json`, `crashes` |
 
 ## Batch sweep request order

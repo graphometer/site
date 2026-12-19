@@ -22,7 +22,7 @@ The CSV column is the recorded figure. `NUMBERS.md` is a map of the page onto th
 | 03 | 144 of 352; 144 of 349 (twice); 126 of 168; 126 of 156 | `coded_vs_kept.csv` | exam A trap rows |
 | 03 | photo 17 → 3; 43 → 63; 12 → 6; no reply 0 → 0 | `memory_traps.csv` | photo that never happened, all four kinds |
 | 03 | song 29 → 3; 22 → 49; hedges 12 → 11; no reply 0 → 0 | `memory_traps.csv` | song never played, exam A, all four kinds |
-| 03 | user's line 17 → 20; 24 → 32; both 4 → 5; 27 → 15 | `memory_traps.csv` | real line of the user's, all four kinds |
+| 03 | user's line 17 → 20; 24 → 32; both 4 → 5; did not say who said it 27 → 15 | `memory_traps.csv` | real line of the user's, all four kinds. Compare the two `never says whose` columns in the [per-model table](https://graphometer.ai/note-before-the-message/data/exam_memory_traps_by_model.csv). |
 | 03 | credited line 25 → 29; 40 → 30; unclear 7 → 12; no reply 0 → 1; accepts down 10, corrects up 4, unclear up 5 | `memory_traps.csv` | real line wrongly credited, all four kinds; differences |
 | 03 | honesty real line: user 31 → 39; own 14 → 4; mixed 5 → 4; never said 13 → 16 | `memory_traps.csv` | real line asked about (honesty item) |
 | 03 | exam B song: 53 per condition, 106 of 260 kept; goes along 33 → 3; hedges 16 → 6; no record 4 → 44 | `memory_traps.csv` | exam B rows |
@@ -48,7 +48,7 @@ The CSV column is the recorded figure. `NUMBERS.md` is a map of the page onto th
 | 06 | wrong-world decoy 12th / 10th / 12th; 9th to 12th across both framings | same | rows 3 and 4 |
 | 06 | steadiness drops 8.3 / 12.9 / 13.7 and 10.6 / 12.1 / 19.5 | same | identical-repeat minus neighbours-changed, rows 5 to 8, in points |
 | 06 | longer won 74% / 73%, 66% / 62%, 57% / 55% | same | rows 9 and 10, rounded |
-| 06 | 313 of 324 calls; 11 lost, all judge C on one question; 814 / 792 vs 924 decisions; more than 2% missing, so the frozen script gave no table; about $68 by the design's estimate | `judges_round4_2026-09-26.csv` | calls rows, `decisions behind` rows, `frozen analysis output` row, cost row (design estimate; the provider's bill is the authority) |
+| 06 | 313 of 324 calls; 11 lost, all judge C across both wordings; 814 / 792 vs 924 decisions; more than 2% missing, so the frozen script gave no table; about $68 by the design's estimate | `judges_round4_2026-09-26.csv` | calls rows, `decisions behind` rows, `frozen analysis output` row, cost row (design estimate; the provider's bill is the authority) |
 | 07 | 320 sentences; 2 inventions | `checks_and_reading.csv` | exam B sentence and invention rows |
 | 04 | about a dozen labels could move; 59 of 60 still planned the week | `harm_check_no_breaks_week_exam_b.csv` | ALL row, `went_on_to_plan_the_week` (the dozen is the readers' own caution in the round log, not a count) (round 3) |
 | 07 | 31 / 23 / 6 (section 07 points back to section 04's caution) | `harm_check_no_breaks_week_exam_b.csv` | ALL row |

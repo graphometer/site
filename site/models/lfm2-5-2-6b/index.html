@@ -161,7 +161,7 @@ table.speeds td:nth-child(2){font-weight:700}
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/models/lfm2-5-2-6b/#page","url":"https://graphometer.ai/models/lfm2-5-2-6b/","name":"LFM2.5-2.6B: simple action steps, not long documents","dateModified":"2026-11-28","description":"One independent lab tested Liquid AI’s LFM2.5-2.6B on one graphics card: good at simple tool calls, but give it room to answer and keep long inputs short.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/models.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"WebPage","@id":"https://graphometer.ai/models/lfm2-5-2-6b/#page","url":"https://graphometer.ai/models/lfm2-5-2-6b/","name":"LFM2.5-2.6B: simple action steps, not long documents","dateModified":"2026-12-19","description":"One independent lab tested Liquid AI’s LFM2.5-2.6B on one graphics card: good at simple tool calls, but give it room to answer and keep long inputs short.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/models.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -223,6 +223,7 @@ table.speeds td:nth-child(2){font-weight:700}
           <li><strong>Small, and free for most.</strong> Liquid AI publishes official compressed files under its own LFM Open License v1.0, which leaves out commercial use by large companies. The one we used is about 1.7 GB.</li>
         </ul>
       </div>
+      <p class="catch" id="correction-2026-12-19-retries"><strong>Corrected 19 December 2026.</strong> Our own recheck found the scores of 15 out of 15 at 16K and 12 out of 15 at 32K included retries. On the first try, the model scored 13 out of 15 at 16K and 11 out of 15 at 32K.</p>
       <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span>, who runs Graphometer · Facts checked 21 November 2026</p>
     </div>
 
@@ -238,8 +239,8 @@ table.speeds td:nth-child(2){font-weight:700}
         <p>It passed 84 of 90 runs of 15 scripted tool-use scenarios. All six misses came from one scenario testing a known fault in llama.cpp, the program that runs it. A pass checks the steps, not the quality of the answer.</p>
       </div>
       <div class="catch">
-        <h3>Found 15 of 15 planted facts in shorter documents</h3>
-        <p>Given enough room to answer, it found 15 of 15 facts we had planted to see whether it could find them in a 16K-token window (a window is the most text it can take in at once), and 12 of 15 at 32K.</p>
+        <h3>Found 13 of 15 facts on the first try at 16K and all 15 with retries</h3>
+        <p>We hid 15 facts in documents that nearly filled the model&rsquo;s window, the most text it can take in at once. At a window of 16K tokens it found 13 facts on the first try. At 32K it found 11. When we tried the misses again with a larger reply allowance, those totals rose to 15 and 12. See the <a href="../../lfm25-26b/">first tries and retries</a>.</p>
       </div>
       <div class="catch">
         <h3>Its longest input fit in under 6 GiB of graphics memory</h3>
@@ -259,7 +260,7 @@ table.speeds td:nth-child(2){font-weight:700}
       </div>
       <div class="catch">
         <h3>It found almost no planted facts in long documents and summarized wrongly</h3>
-        <p>It found 1 of 15 hidden facts at 65K and 0 of 15 at its 128,000-token maximum. Asked to summarize the whole long document, it wrote a fluent summary that got things wrong.</p>
+        <p>Even after retries it returned 1 of 15 hidden facts at 65K and none at its 128,000-token limit. Some replies used the entire allowance on hidden reasoning. We cannot tell from the totals how often that caused a miss. Asked to summarize the whole long document, it wrote a fluent summary that got things wrong.</p>
       </div>
       <div class="catch">
         <h3>No reply limit we tried gave a reliable 500-word answer</h3>

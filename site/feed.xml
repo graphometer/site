@@ -5,7 +5,7 @@
   <link href="https://graphometer.ai/"/>
   <link rel="self" href="https://graphometer.ai/feed.xml"/>
   <id>https://graphometer.ai/</id>
-  <updated>2026-12-18T00:00:00-05:00</updated>
+  <updated>2026-12-19T00:00:00-05:00</updated>
   <author><name>Grant Williams</name></author>
   <rights>Copyright 2026 Grant Williams. Independent work: not affiliated with, endorsed by, or connected to Liquid AI, SpaceXSI (formerly xAI), Moonshot AI, Mistral AI, Meta Platforms, the Qwen team, Alibaba Group, Z.ai, OpenAI, Ollama, OpenRouter, DeepInfra, Together, the llama.cpp project, ggml-org, Unsloth, Thinking Machines Lab, DeepSeek, MiniMax, Google, inclusionAI, Poolside, Ornith AI, ASUS, AMD, NVIDIA, the OpenCode project, Anthropic, Hugging Face, Discord, Reddit, GitHub, Intel, Open WebUI, Nomic AI, or BAAI.</rights>
 
@@ -78,7 +78,7 @@
     <link href="https://graphometer.ai/writing-model-invented-details/"/>
     <id>https://graphometer.ai/writing-model-invented-details/</id>
     <published>2026-12-06T00:00:00-05:00</published>
-    <updated>2026-12-18T00:00:00-05:00</updated>
+    <updated>2026-12-19T00:00:00-05:00</updated>
     <summary>In one reply, the model our AI readers liked best for its voice invented how a bakery paid a refund. We counted invented details with thinking on and off.</summary>
   </entry>
   <entry>
@@ -165,8 +165,8 @@
     <link href="https://graphometer.ai/gemini-3-8-flash-warning/"/>
     <id>https://graphometer.ai/gemini-3-8-flash-warning/</id>
     <published>2026-11-26T17:00:00-05:00</published>
-    <updated>2026-12-18T00:00:00-05:00</updated>
-    <summary>Seven AI coding agents did the same 288 small jobs. Google's Gemini 3.8 Flash went outside its project folder in 86 of them: it read the test's own files, other coding tools' saved sessions and the owner's files, and searched the web for its task without being asked. Our test box had a gap, and the page says so.</summary>
+    <updated>2026-12-19T00:00:00-05:00</updated>
+    <summary>Gemini 3.8 Flash tried to look outside its project in 86 of 288 coding sessions. We counted attempts even when they failed. A gap in our test setup let it read the test's files and some of the owner's files. It also searched the web for its task without being asked.</summary>
   </entry>
 
   <entry>
@@ -323,12 +323,12 @@
   </entry>
 
   <entry>
-    <title>Our best AI agent lost two links in a project table. A script kept them all</title>
+    <title>A tuned script beat local AI agents at shortening a table on a PC</title>
     <link href="https://graphometer.ai/local-reviewers/"/>
     <id>https://graphometer.ai/local-reviewers/</id>
     <published>2026-10-26T12:00:00-04:00</published>
-    <updated>2026-12-18T00:00:00-05:00</updated>
-    <summary>We gave one real job, shortening a 45-row status table without losing open items or links, to cloud and local models on one RTX 5090 desktop, and scored every draft by script out of 100. The score counts mechanical penalties, not prose quality. As OpenCode agents the local models were not reliable: the best scored 74.0, most scored far lower, and several wrote no file at all. A plain script that sent one row per call, had a different model quote evidence against each row marked done, and finished with a no-model fixer scored 100.0 on the same table, with Qwen3.6-35B-A3B writing and Qwen3.8-Flash-Next checking; the checker and fixer were built after seeing which rows failed. One row per call alone scored 52.0. The other local pipeline scored 81.0, with one wrong archive, two open items lost, and one invented row when the file is scored again with the same scorer. As second-opinion code reviewers, GLM-5.3-Flash and DeepSeek V4 Flash were the most useful, and MiMo-V2.6-Flash-RL matched all 7 reference defects once its thinking was capped at 14,000 tokens. Some local models needed one setting before they gave a usable result on the job named for them: thinking off, a thinking budget, or a shim for Claude Code.</summary>
+    <updated>2026-12-19T00:00:00-05:00</updated>
+    <summary>We tested a script that used two local AI models to shorten a project table on our RTX 5090 PC. On the table we tuned it for, the script scored 100 out of 100 for following our rules, while the best local AI agent scored 74 and then 60. The script sent one row at a time to a model. Another model checked which rows to archive, then ordinary code repaired the text. The program we used to score the drafts could miss lost links and omitted work. We also tested local models as code reviewers.</summary>
   </entry>
 
   <entry>
@@ -408,7 +408,7 @@
     <link href="https://graphometer.ai/batch-size/"/>
     <id>https://graphometer.ai/batch-size/</id>
     <published>2026-09-26T12:00:00-04:00</published>
-    <updated>2026-09-26T21:58:00-04:00</updated>
+    <updated>2026-12-18T00:00:00-05:00</updated>
     <summary>A measured study of llama.cpp's --batch-size and --ubatch-size on one desktop with an RTX 5090 and 188 GiB of RAM, 19 to 21 September 2026, across the models we serve, with one model re-measured on 26 September. On ten of the twelve models whose expert weights sit in system RAM, a bigger micro-batch made the first read of a long prompt, mostly 48,000 tokens, 2.5 to 7.3 times faster than llama.cpp's default of -b 2048 -ub 512 (DeepSeek V4 Flash's 48,073-token read went from 576.9 seconds to 79.2). Where a start script had inherited -ub 128, reading was 19.9 times faster on a 24,071-token prompt and 17.5 times on a 3,658-token prompt. At the 262,144-token window it serves, Qwen3.8-Flash-Next was re-measured on 26 September: with about 58 to 60 GB of its 90 GB file in memory it read 48,075 tokens at 660.6 t/s against 240.2 at the default and 229,981 tokens at 535.4 against 205.5. On a server started with none of the file in memory, the first request (3,035 tokens) began with 43.5 GB loaded and read at 87.7 t/s, against 517.6 for the next 3,019 tokens. Inkling-Small was timed on long prompts only at half the window it serves. Five of six models that fit on the card gained 3 to 34.5 percent and kept the default; the sixth got slower. Every model had its own ceiling: -ub 8192 failed to load on five models and killed one server mid-read, and one model that loaded -ub 4096 at a 131,072-token window could not load it at 196,608. One setting that read 150,153 tokens correctly and passed 110 other prompts crashed the server on a single 3,007-token input and was withdrawn. Also here: what a bigger micro-batch costs when the last message is edited, two knobs we refused, a thinking-budget trap, a tuning method (a few minutes to set up, then one long read per rung; one untuned read on our largest file took about 10 minutes by itself), five corrections of our own records, and the logs behind every figure.</summary>
   </entry>
 
@@ -597,7 +597,7 @@
     <link href="https://graphometer.ai/qwen/"/>
     <id>https://graphometer.ai/qwen/</id>
     <published>2026-08-09T12:00:00-04:00</published>
-    <updated>2026-12-18T00:00:00-05:00</updated>
+    <updated>2026-12-19T00:00:00-05:00</updated>
     <summary>A hardware-honest guide to the Qwen family, from a laptop to a 397B on one desktop. Measured rows labeled measured, vendor rows labeled vendor.</summary>
   </entry>
 
@@ -606,7 +606,7 @@
     <link href="https://graphometer.ai/qwen35/"/>
     <id>https://graphometer.ai/qwen35/</id>
     <published>2026-08-08T12:00:00-04:00</published>
-    <updated>2026-12-18T00:00:00-05:00</updated>
+    <updated>2026-12-19T00:00:00-05:00</updated>
     <summary>Two Qwen3.5 models on one desktop: 26 to 38 tokens per second on the 122B, 14 to 20 on the 397B, and the confidence-gate trap measured.</summary>
   </entry>
 

@@ -14,7 +14,7 @@ At 262,144, micro-batch 1024 is the installed launcher's code fallback and was m
 
 Each letter in `full-window.jsonl` reused the cached document from the paired read at that target depth. The paired reads evaluated 20,065, 47,992, 100,003 or 230,039 tokens. On a letter row, `prompt_n` is only the uncached tail, and `prefill_tps` is the prompt-processing rate for that tail. The micro-batch-2048 letters at target depths 20,000, 48,000 and 100,000 returned 102, 119 and 337 visible words. The first two reached the 1,200-token cap; the third finished. Only the 230,000-depth micro-batch-2048 letter returned no visible words.
 
-A separate 40-prompt check on the installed 262,144, micro-batch-1024 setting recorded 36 empty answers and 0 crashes. This is broader output evidence than the single 17 September fixture, but it is not a general quality verdict.
+At the installed 262,144, micro-batch-1024 setting, 36 of 40 tests had at least one blank reply. Each test had two replies. There were no crashes. This is broader output evidence than the single 17 September fixture, but it is not a general quality verdict.
 
 If a number on the page disagrees with a file in this package, the file is right and the page is wrong.
 
@@ -29,7 +29,7 @@ If a number on the page disagrees with a file in this package, the file is right
 | `batch-sweep.txt` | Redacted primary-file extract | The default, 2048, 4096 and failed 8192 micro-batch result rows from 21 September. |
 | `full-window.jsonl` | Redacted primary-row extract | All 18 request rows from the successful 26 September 131,072 and 262,144 runs. |
 | `full-window-loads.txt` | Redacted primary-file extract | Load state, card use and the failed 13,281.37 MiB allocation. |
-| `shipped-profile-stress.json` | Primary-summary extract | The 40-prompt check on the 262,144, batch-4096, micro-batch-1024 setting: 36 empty answers and 0 crashes. |
+| `shipped-profile-stress.json` | Primary-summary extract | At 262,144, batch 4096, micro-batch 1024, 36 of 40 tests had at least one blank reply and none crashed. |
 | `diagnostic-failure-result.json` | Redacted primary record | The full streaming failure result, including its synthetic prompt, model output and event stream. |
 | `diagnostic-failure.json` | Derived public summary | The fields used to describe the output failure and its raw-generation and wire checks. |
 | `guard-smoke-result.json` | Redacted primary record | The successful isolated streaming smoke. |
@@ -90,3 +90,5 @@ No model path, machine path, hostname, non-loopback address, service name, inter
 ## Verification
 
 The required public-file leak sweep was run over `index.html` and the complete `data/` tree after the package was complete. Output: no matches. The author self-check outside the public package records the full command.
+
+**Corrected 18 December 2026.** The legacy field `empty_answers` counts tests with at least one blank reply. The number of individual blank replies is unknown. Use `trials_with_blank_reply` and `trials`. The [September roster](https://graphometer.ai/roster-2026-09/roster-2026-09-data.zip) includes `crash-check_ctx262144_ub1024.jsonl` and `stress_fw.py` under `data/glm-5.3-flash-2026-09-26/`. The program sets `empty` if either reply is blank.

@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Graphometer: Qwen3.5 122B wrote nearly twice as fast as 397B on one desktop">
 <meta property="article:published_time" content="2026-08-08">
-<meta property="article:modified_time" content="2026-12-18">
+<meta property="article:modified_time" content="2026-12-19">
 <meta property="article:author" content="Grant Williams">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Qwen3.5 122B wrote nearly twice as fast as 397B on one desktop">
@@ -212,7 +212,7 @@
 </style>
 <style>/* search link */.mastrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.mastsearch{display:inline-flex;align-items:center;gap:8px;flex:none;margin-bottom:16px;padding:9px 14px;border:1px solid #6b665e;color:#faf7f2;text-decoration:none;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:800;font-size:13px;letter-spacing:.2em;text-transform:uppercase;line-height:1}.mastsearch:hover,.mastsearch[aria-current]{background:#faf7f2;color:#141414;text-decoration:none}.mastsearch:focus-visible{outline:3px solid #faf7f2;outline-offset:2px}.mastsearch svg{width:16px;height:16px;flex:none}@media (max-width:420px){.mastsearch{padding:8px 10px;letter-spacing:.08em;gap:6px}.mastrow .wordmark{font-size:26px}}@media (max-width:360px){.mastrow .wordmark{font-size:22px}.mastrow .nameplate{gap:10px}.mastrow .nameplate svg{width:38px;height:38px}}</style>
 <meta name="author" content="Grant Williams">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/qwen35/#page","url":"https://graphometer.ai/qwen35/","headline":"Qwen3.5 122B wrote nearly twice as fast as 397B on a desktop","mainEntityOfPage":"https://graphometer.ai/qwen35/","datePublished":"2026-08-08","dateModified":"2026-12-18","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"On one desktop, the 122B ran at about 26 to 38 tokens per second and the 397B at about 14 to 20, depending on the prompt.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/qwen35.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://graphometer.ai/#site","url":"https://graphometer.ai/","name":"Graphometer","inLanguage":"en","creator":{"@id":"https://grantwilliams.ai/#grant"},"publisher":{"@id":"https://grantwilliams.ai/#grant"}},{"@type":"Article","@id":"https://graphometer.ai/qwen35/#page","url":"https://graphometer.ai/qwen35/","headline":"Qwen3.5 122B wrote nearly twice as fast as 397B on a desktop","mainEntityOfPage":"https://graphometer.ai/qwen35/","datePublished":"2026-08-08","dateModified":"2026-12-19","publisher":{"@id":"https://grantwilliams.ai/#grant"},"description":"On one desktop, the 122B ran at about 26 to 38 tokens per second and the 397B at about 14 to 20, depending on the prompt.","inLanguage":"en","isPartOf":{"@id":"https://graphometer.ai/#site"},"author":{"@id":"https://grantwilliams.ai/#grant"},"image":"https://graphometer.ai/og/qwen35.png"},{"@type":"Person","@id":"https://grantwilliams.ai/#grant","name":"Grant Williams","url":"https://grantwilliams.ai/"}]}</script>
 </head>
 <body>
 
@@ -257,9 +257,10 @@
           <li><strong>Give the thinking room.</strong> With too small an output-token cap, the request succeeds and the answer comes back empty. <a href="#thinking">Thinking and empty answers</a></li>
         </ul>
       </div>
-      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-08">8 August 2026</time><meta itemprop="dateModified" content="2026-12-18"></p>
+      <div class="note" id="correction-2026-12-19-speed"><span class="label">Corrected 19 December 2026</span><p>Our own recheck found we measured roughly twice the speed of generating text using different prompts and answer lengths. We could not say the whole job took half the time. We also had not established how many layers the graphics card could hold at most.</p></div>
+      <p class="byline">By <span itemprop="author" itemscope itemtype="https://schema.org/Person"><a href="../about/" rel="author" itemprop="url"><span itemprop="name">Grant Williams</span></a></span> · Published <time itemprop="datePublished" datetime="2026-08-08">8 August 2026</time><meta itemprop="dateModified" content="2026-12-19"></p>
       <p class="see-also" style="margin-top:12px">For a plain summary of this model, see the <a href="../models/qwen3-5-122b-397b/">Qwen3.5-122B and 397B model guide</a>.</p>
-      <p class="fineprint"><a href="#zh" lang="zh-Hans">中文摘要</a> (Chinese summary, synced 2026-08-11)</p>
+      <p class="fineprint"><a href="#zh" lang="zh-Hans">中文摘要</a> (Chinese summary, corrected 2026-12-19)</p>
     </div>
 
     <section id="what-to-do">
@@ -272,7 +273,7 @@
         <li><strong>Set a generous output-token cap when thinking is on.</strong> 2,000 to 4,096 output tokens is a starting range that worked for our jobs on these two models, not a safe number, because the floor depends on the task; hard problems need far more. No universal safe number exists. Measure the floor for your own task (<a href="../empty-answer/">Empty Answer</a> carries the method). Short factual replies with thinking off are fine small.</li>
         <li><strong>For long prompts, read the prompt in bigger chunks</strong> (<code>-b 4096 -ub 4096</code> instead of the defaults <code>-b 2048 -ub 512</code>). At a 131,072-token context with no memory mapping, prompt reading rose on a 48,029-token prompt from 224.5 to <strong>932.2</strong> tokens a second on the 397B, and on a 48,027-token prompt from 520.2 to <strong>2,101.7</strong> on the 122B. The <a href="../batch-size/">batch-size study</a> carries the full sweep, including the 8,192 setting that did not load. The full command below uses 65,536.</li>
         <li><strong>Use a current llama.cpp.</strong> The caching fixes this design needs postdate July mainline builds, by our account; on an old build multi-turn caching misbehaves. With the fixes, the second turn re-read only 4 to 37 tokens instead of the whole history.</li>
-        <li><strong>Leave graphics-memory headroom.</strong> <code>--n-cpu-moe N</code> keeps the routed experts of the first N blocks on the CPU. One block too many loads all its weights, then fails minutes later. The guessing head costs +2.6 GiB on the 122B and +3.8 on the 397B.</li>
+        <li><strong>Leave graphics-memory headroom.</strong> <code>--n-cpu-moe N</code> keeps the routed experts of the first N blocks on the CPU. A setup can load all its weights and still run out of room for working memory. The guessing head costs +2.6 GiB on the 122B and +3.8 on the 397B.</li>
         <li><strong>Wait for the health check, not the start message.</strong> Load time is mostly cache state; do not read a 100-second load as a failure.</li>
         <li><strong>Keep the checksum output, not just the checksums.</strong> Check file count and checksums against the repository listing and save the output. One of our two checks survives as a saved file; the other does not.</li>
       </ol>
@@ -293,17 +294,17 @@
           <thead><tr><th>What</th><th>122B</th><th>397B</th></tr></thead>
           <tbody>
             <tr><td class="t">Real thinking replies, sustained</td><td class="t">27 to 29 t/s (four long recorded generations)</td><td class="t">14 to 17 t/s (twelve recorded tasks)</td></tr>
-            <tr><td class="t">Structured test prompt, with the cutoff</td><td class="t">38.25 t/s</td><td class="t">19.5 t/s</td></tr>
+            <tr><td class="t">Structured replies, with the cutoff</td><td class="t">38.25 t/s</td><td class="t">19.51 t/s</td></tr>
             <tr><td class="t">No speculation at all</td><td class="t">24.5 t/s</td><td class="t">10.4 t/s</td></tr>
             <tr><td class="t">Prompt reading (no memory mapping, August)</td><td class="t">865 t/s short, 717 t/s across a 29.7K prompt</td><td class="t">374 to 417 t/s</td></tr>
             <tr><td class="t">Load, to answering</td><td class="t">20 to 24 s warm foreground; 99 to 107 s on a managed restart (restart by the service manager) with a cooler cache</td><td class="t">160 to 215 s across all recorded starts</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tablenote">Speeds are end to end. Prompt reading declines with depth. One configuration per model, not a benchmark of the models.</p>
+      <p class="tablenote">The first three rows measure how fast each model wrote once it had read the prompt. On different structured requests the 122B wrote 82 tokens at 38.25 a second and the 397B wrote 200 at 19.51 a second. The 397B had 57 expert blocks on the CPU. That is nearly twice the writing speed. These runs cannot tell us how long the two models would take to finish the same job. The last two rows cover reading and startup separately.</p>
 
       <h3>The guessing feature: faster with a cutoff, slower on creative text without one</h3>
-      <p>At identical placements (the same blocks on the card), the guessing head took the 397B from 10.35 to <strong>19.55 t/s</strong> on the structured test prompt, an 89 percent gain, and the 122B from 24.5 to 26.1 on prose and from 24.6 to <strong>38.25</strong> on structured output. The bigger model pays more per step, so saving steps pays more.</p>
+      <p>We also compared each model with its guessing head on and off, keeping the same blocks on the card for each pair of runs. With 55 expert blocks on the CPU, the 397B went from 10.35 to <strong>19.55 t/s</strong> on the structured prompt, an 89 percent gain. The 122B went from 24.5 to 26.1 on prose and from 24.6 to <strong>38.25</strong> on structured output. The bigger model pays more per step, so saving steps pays more.</p>
       <p>Without the cutoff, our placement tests (moving more or fewer blocks onto the card) accepted 82 to 90 percent of guesses and gave the fastest numbers. But on the 122B's set of fifteen test prompts, the two open-ended persona prompts accepted only 25 and 30 percent of drafted tokens, and writing fell to <strong>16.1 and 18.2 t/s, below the 24.5 with speculation switched off</strong>. When three quarters of guesses are thrown away, checking them is pure overhead. The same server was fine on reasoning, lists and code.</p>
       <p>With the cutoff at 0.75, acceptance rose to 88 to 95 percent on every shape measured. On the 122B, speculation with the cutoff beat no speculation on prose as well as structured output; on the 397B that win is measured on the structured prompt only. The cutoff cost almost nothing on predictable text (the 397B: 20.4 without it, 19.5 with it, same prompt).</p>
       <p>Where the weights live decides whether guessing pays. On these two models, whose weights fit in RAM, speculation paid 7 to 89 percent. On GLM-5.2, a 744B model on the same machine whose CPU-side weights exceed RAM, the same flags were <em>slower</em> (1.5 to 3.7 t/s against 4.0 to 6.0 without): with weights partly on the SSD, checking a batch multiplies disk reads. On the dense <a href="../mistral-medium-35/">Mistral Medium 3.5</a>, the same idea with a separate draft model pays about fourfold.</p>
@@ -318,15 +319,15 @@
           <thead><tr><th>Setup</th><th>VRAM used</th><th>Free</th></tr></thead>
           <tbody>
             <tr><td class="t">122B default (64K, with the guessing head)</td><td>25,215 MiB (24.62 GiB)</td><td>7.22 GiB</td></tr>
-            <tr><td class="t">122B max-GPU (most blocks on the card)</td><td>27,807 MiB (27.16 GiB)</td><td>4.69 GiB</td></tr>
+            <tr><td class="t">122B with 36 expert blocks on the CPU</td><td>27,807 MiB (27.16 GiB)</td><td>4.69 GiB</td></tr>
             <tr><td class="t">122B at 128K context</td><td>27,007 MiB (26.37 GiB)</td><td>5.47 GiB</td></tr>
             <tr><td class="t">397B default (64K, with the guessing head)</td><td>24,070 MiB (23.51 GiB)</td><td>8.34 GiB</td></tr>
-            <tr><td class="t">397B max-GPU (most blocks on the card)</td><td>28,449 MiB (27.78 GiB)</td><td>4.06 GiB</td></tr>
+            <tr><td class="t">397B with 55 expert blocks on the CPU</td><td>28,449 MiB (27.78 GiB)</td><td>4.06 GiB</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tablenote">Whole-card readings, including roughly 0.7 to 1.0 GiB of desktop. The GiB conversions are exact.</p>
-      <p>The file headers predict each block's cost on the card (1.27 GiB on the 122B, 2.16 on the 397B); the measured slopes were 1,296 and 2,313 MiB per block (1.27 and 2.26 GiB), within five percent. One more GPU block than our 397B maximum loaded all its weights, then died minutes in, failing to allocate a 1,862 MiB compute buffer.</p>
+      <p class="tablenote">Whole-card readings, including roughly 0.7 to 1.0 GiB of desktop. GiB figures are rounded to two decimal places. Another 122B run with 34 expert blocks on the CPU also worked and used 30,399 MiB on the card.</p>
+      <p>The file headers predict each block's cost on the card (1.27 GiB on the 122B, 2.16 on the 397B); the measured slopes were 1,296 and 2,313 MiB per block (1.27 and 2.26 GiB), within five percent. With the 397B, leaving 55 expert blocks on the CPU worked. Moving two more to the card left 53 on the CPU. All the weights loaded, but the program ran out of room for a 1,862 MiB working buffer. We have no result for 54, so we cannot place the exact limit.</p>
 
       <h3 id="thinking">Thinking and empty answers</h3>
       <p>Both models think before answering, and the thinking counts against the output-token cap the client sets. Overrun is not an error: the request succeeds and the visible answer is empty. The 122B hit a 700-token cap three times in one evening. The 397B used up a 4,096 cap on the puzzle below. In the 397B's installation check, a 2,500-token cap produced exactly 2,500 tokens of reasoning and an empty answer; the retry at 8,192 answered cleanly. In a separate, later measurement on a different hosted model (not one of these two), that model gave its first visible text on a short prompt at a 256-token budget (cut off; its first complete answer came at 512) and had produced nothing visible at 12,000 tokens on a harder prompt the same day: more than 46 times apart, and a lower bound, because the second floor was never located.</p>
@@ -399,17 +400,17 @@
 
     <section id="zh" lang="zh-Hans"> <div class="secnum">06</div>
       <h2>中文摘要：Qwen3.5 现场记录卡（122B 与 397B）</h2>
-      <p><strong>本文是英文原始记录的摘要，英文版为准（English is canonical）。</strong>对应英文记录：graphometer.ai/qwen35/，日期 2026-08-08（测试运行 2026-08-05 至 08-06，文件于 2026-08-08 复核，既有研究更正于 2026-08-10，预算建议修订于 2026-08-11）。<strong>本摘要同步日期：2026-08-11。</strong>英文页面若有任何改动，本摘要在重新同步之前即告失效。英文页面第 04 节现有一条 2026-09-21 的读取速度更新说明，本摘要尚未收录；截至 2026-09-26，本摘要落后于英文页面。</p>
+      <p><strong>本文是英文原始记录的摘要，英文版为准（English is canonical）。</strong>对应英文记录：graphometer.ai/qwen35/，日期 2026-08-08（测试运行 2026-08-05 至 08-06，文件于 2026-08-08 复核，既有研究更正于 2026-08-10，预算建议修订于 2026-08-11）。<strong>本摘要上次全面同步日期：2026-08-11。2026-12-19 仅更正了速度和显存的说明。</strong>英文页面若有任何改动，本摘要在重新同步之前即告失效。英文页面第 04 节现有一条 2026-09-21 的读取速度更新说明，本摘要尚未收录；截至 2026-09-26，本摘要落后于英文页面。</p>
       <p><strong>这是什么。</strong>Qwen3.5 是一组混合专家（MoE）模型：总参数量很大，但每个 token 只激活其中一小部分。我们在同一台工作站、同一张 32 GB 显卡上，用同一套方法，在两天里把其中两个模型分别投入使用：122B（26 到 38 tokens/秒）与 397B（14 到 20 tokens/秒）。本页的核心发现是速度旁边的那个陷阱（见下）。页面上的每个数字都可追溯到一份有日期的记录或模型文件本身；凡属厂商说法而非我们的测量，文中均已注明。</p>
       <p><strong>规格（读自文件头，而非引自模型卡）。</strong>参数总量由张量形状求和得出：122B 为 122,111,526,912，397B 为 396,346,350,336。每 token 激活量：122B 在 256 个专家中路由 8 个，另加 1 个常驻共享专家，约 9.8B；397B 在 512 中路由 10 个，另加 1 个共享专家，约 17.4B，与厂商 A10B / A17B 标签是同一套算术。架构在两个文件中一致：每第四个块为带 KV cache 的完整注意力块，其间为线性注意力块（122B 为 48 块中的 12 块，397B 为 60 块中的 15 块）。上下文：两个文件都声明 262,144，我们默认以 65,536 提供服务；厂商另称经扩展可达 1M，此项不在文件中，我们也从未测试。词表 248,320。两者默认都会先思考再回答。权重开放，许可证 Apache 2.0。</p>
       <p><strong>我们实际运行的东西。</strong>Unsloth 的 MTP-enabled GGUF 构建，版本已固定：unsloth/Qwen3.5-122B-A10B-MTP-GGUF 的 UD-Q4_K_S，pinned revision 907becb3，3 个文件，73.43 GB（68.38 GiB）；unsloth/Qwen3.5-397B-A17B-MTP-GGUF 的 UD-IQ3_XXS，4 个文件，149.84 GB（139.54 GiB）。一处诚实的标签说明：名为 IQ3_XXS 的构建中并不包含该类型的任何张量，这是量化档位标签，不是逐张量的描述。机器：一张 NVIDIA GeForce RTX 5090（32,607 MiB VRAM）、Intel Core Ultra 9 285K（24 核）、188 GiB 系统内存，权重存放在 4 TB NVMe SSD 上。本页最关键的一条事实：两个模型的权重都能完整装进系统内存（73 和 150 GB 对 188 GiB）。运行时：mainline llama.cpp，commit c8e03ce8，为这一对模型所需的架构修复而重新构建。</p>
-      <p><strong>核心发现：猜测头（MTP）及其门限。</strong>两个文件都自带一个 multi-token-prediction 头：一个额外的块，用于低成本地起草接下来的几个 token，由完整模型一次性批量验证，只保留完整模型本来也会产生的 token。开启后的收益（在相同放置条件下测得）：397B 在结构化探针上从 10.35 提升到 19.55 tokens/秒，增幅 89%；122B 在结构化输出上从 24.6 提升到 38.25。</p>
+      <p><strong>核心发现：猜测头（MTP）及其门限。</strong>两个文件都自带一个 multi-token-prediction 头：一个额外的块，用于低成本地起草接下来的几个 token，由完整模型一次性批量验证，只保留完整模型本来也会产生的 token。开启后的收益（在相同放置条件下测得）：397B 在 CPU 上保留 55 个专家块时，结构化输出速度从 10.35 提升到 19.55 tokens/秒，增幅 89%。英文表中 19.51 tokens/秒的结果来自另一次测试，当时在 CPU 上保留了 57 个专家块。122B 在结构化输出上从 24.6 提升到 38.25。</p>
       <p>陷阱在于配套的置信度门限。命令行参数 <code>--spec-draft-p-min</code> 在我们使用的构建中默认值为 0.00，即不设门限。不设门限时，可预测的文本一切看起来都很好：我们不带该参数的逐级阶梯测试接受了 82% 到 90% 的草稿 token，并跑出全场最快的数字。但换成开放式创作型提示后，122B 记录在案的两个人格探针只接受了 25% 和 30% 的草稿 token，解码速度掉到 16.1 和 18.2 tokens/秒，低于完全关闭推测解码时的 24.5。每一个猜测都必须被验证；当四分之三被丢弃时，推测解码就是纯粹的开销，而创作型文本恰恰是下一个 token 最难预测的地方。这个陷阱在基准测试型的提示上完全看不出来。</p>
       <p>修复只是一个参数：把门限设为 0.75，接受率在所测的每种形状上都回到 88% 到 95%。需要说明的不对称：创作型文本的崩塌只在 122B 上测过，397B 的门限沿用同族证据，它自己不设门限时的创作型表现从未测量。</p>
       <p><strong>关于既有研究（2026-08-10 更正）。</strong>发表之后的中文检索找到了更早的公开测量：2026-05-12 的一篇中文评测在<em>稠密</em>的 Qwen3.6-27B 上先测得了这一效应；另有一篇 2026-05-22 的文章在 27B 上公布了加上 0.75 门限之后反超无推测基线的结果。我们不是最早的；我们的结果是在另一种部署条件下的独立复现：大型 MoE，且大部分专家块放在 CPU 上。英文页第 04 节列出全部出处与更正日期。</p>
       <p><strong>这不是模型家族的属性，而是字节所在位置的属性。</strong>同一套参数在 GLM-5.2（744B MoE，同一台机器，但 CPU 侧权重超出内存）上被测得更慢（1.5 到 3.7 tokens/秒，对不开推测时的 4.0 到 6.0），因而弃用。权重部分留在 SSD 上时，批量验证放大的是磁盘读取，而不是摊薄内存读取。</p>
       <p><strong>思考的代价，以及静默失败。</strong>思考过程与可见答案共用客户端设定的同一个输出 token 上限。超出上限不会报错：请求成功，可见答案为空。工作规则：2,000 到 4,096 个输出 token 是在我们的任务上行之有效的起始范围，不是安全值，因为下限取决于任务本身；难题需要远高于此。在其后一次记录在案的测量中，同一个托管模型、同一天，对一个简短提示，首个可见文字在 256 token 的输出预算下出现（被截断），首个完整回答在 512 token 时出现，对另一个更难的提示在 12,000 token 时仍无任何可见输出：两个提示之间相差超过 46 倍，且这只是下界（第二个下限从未找到，我们在 12,000 处停止了测量）。不存在普适的安全数字；请为你自己的任务实测下限（方法见英文页 graphometer.ai/empty-answer/）。一次记录在案的对照（15 分钟沙漏难题，7 分钟与 11 分钟两个沙漏、47 token 的提示）：397B 在 4,096 上限下失败，在 8,192 上限下用 7,608 tokens 完成；122B 在 8,192 下失败，在 16,384 下用 9,719 tokens 完成（比值 0.78，不是干净的一半）。但按 wall-clock，成功的那两次运行是 122B 更快（28.8 对 15.1 tokens/秒，5.6 分钟对 8.4 分钟）。两个模型运行在不同的压缩档位上，因此这是两套部署的比较，不是两个模型在同等精度下的比较。一道题，每个上限每个模型各跑一次：一个生动的记录点，不是缩放定律。</p>
-      <p><strong>其他要点。</strong>不要对能完整装进内存的模型使用 memory mapping：在 397B 上，开启后 prompt reading 损失 82%（从 396 降到 69.5 tokens/秒），解码损失 29%。VRAM 读数为整卡读数，含约 0.7 到 1.0 GiB 的桌面占用；我们的配置使用 32 GB 显卡中的 23 到 28 GiB。多放一个块不会立即报错，而是数分钟后才失败：权重全部载入之后数分钟才因计算缓冲区分配失败而退出，请在权重算术之外留出余量。</p>
+      <p><strong>其他要点。</strong>不要对能完整装进内存的模型使用 memory mapping：在 397B 上，开启后 prompt reading 损失 82%（从 396 降到 69.5 tokens/秒），解码损失 29%。VRAM 读数为整卡读数，含约 0.7 到 1.0 GiB 的桌面占用；我们的配置使用 32 GB 显卡中的 23 到 28 GiB。在 397B 测试中，留在 CPU 上的专家块为 55 个时运行成功，减到 53 个时，权重虽已载入，计算缓冲区却因显存不足而分配失败。没有 54 个块的测试记录，因此无法确定上限。上文所说的近两倍指不同提示下生成文字的速度，两次分别生成了 82 和 200 个 token，不能据此推断完成同一任务所需的总时间。</p>
       <p><strong>可复现的完整参数。</strong>两个模型的命令形状相同，差异值另注：</p> <pre class="log">llama-server --jinja --ctx-size 65536 --parallel 1 --n-gpu-layers 999 \
   --no-mmap --spec-type draft-mtp --spec-draft-n-max 6 --spec-draft-p-min 0.75 \
   --threads 24 --threads-batch 24 --flash-attn on --min-p 0.0 --top-p 0.95 --top-k 20 \

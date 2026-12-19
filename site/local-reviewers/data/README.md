@@ -6,6 +6,23 @@ page, the page's fuller sentence stands. In `review_uses.csv` read the split col
 testing log's "false passes"), and `false_all_clears` counts only reviews whose overall verdict was an all-clear. A
 false pass is not an all-clear: the security-change reviews have false passes and verdicts that matched.
 
+## How to check the table scores
+
+Corrected 19 December 2026. Our own recheck found we had described several row counts as counts of individual errors. We corrected the descriptions and kept the original scores, column names and values.
+
+Start at 100 and add each count in `trim_job_scores.csv` multiplied by its negative weight in `scoring_rules.csv`. Ignore blank scores and exclude the two runs marked `void` when comparing results. The planted draft is a control. The best local agent scored 74. It lost 15 points for one wrong archive, 3 for two rows missing all references and 8 for four entries over their length limits. Its repeat scored 60. The script with two models and a repair program scored 100.
+
+We kept these column names so existing readers of the CSV will still work.
+
+* `wrong_archives`, `missing_rows` and `wasted_keeps` count rows filed as done despite open work, rows left out and finished rows kept. We judged one of the 45 original rows finished.
+* `rows_over_300_chars` counts shortened text over 300 characters **and** titles of archived rows over 100 characters. The other checks below apply to kept rows only.
+* `links_lost` counts rows where the program recognised at least one reference in the original and found none of them in the shortened text. It recognised Markdown link targets and text in backticks that looked like a file path. One matching string anywhere in the shortened text after removing backticks was enough. The program did not test whether a link worked. The file gives neither the number of individual links lost nor the number of rows with recognised references.
+* `invented_rows` counts shortened rows containing at least one number absent from the original row. The program removed commas and ignored leading zeros on whole numbers. This check cannot identify invented rows or establish that a fact was false.
+* `mangled_rows` counts shortened rows containing a recognised link target or file path absent as text from the original row after removing backticks. The same row can incur both the number and the path penalties.
+* `open_items_untraceable` counts listed open items where fewer than 60 percent of the words checked matched the original row. The program compared the first five letters, ignoring case, short words and a list of common words. An item with no words to check passed. The program did not check for omitted items.
+
+The public counts let readers recalculate the scores. The original table and the drafts remain private, so readers cannot repeat the text comparisons.
+
 ## Where this package will look like it argues with itself
 
 1. **Two scores for the same model.** Qwen3.8-Flash-Next scored 74.0 and then 60.0 as an agent on an unchanged setup
